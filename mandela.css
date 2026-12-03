@@ -372,6 +372,31 @@
   }
 }
 
+@media (min-width: 80rem) {
+  .mandela-page .article-page {
+    --reading-width: 50rem;
+    --gallery-width: min(72rem, calc(100vw - 2 * var(--mandela-gutter)));
+    width: min(100%, 80rem);
+  }
+
+  .mandela-page .mandela-contents {
+    max-width: 74rem;
+    margin-inline: auto;
+  }
+
+  .mandela-page .mandela-archive > ul:has(.archive-grid) {
+    --archive-list-indent: 1.4rem;
+    max-width: var(--reading-width);
+    padding-inline-start: var(--archive-list-indent);
+  }
+
+  /* Centre each gallery on the article while keeping its introduction in the prose column. */
+  .mandela-page .mandela-archive .archive-grid {
+    width: var(--gallery-width);
+    margin-inline-start: calc((100% - var(--gallery-width) - var(--archive-list-indent)) / 2);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:has(> .mandela-page) {
     scroll-behavior: auto;
