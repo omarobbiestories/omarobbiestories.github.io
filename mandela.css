@@ -1,0 +1,379 @@
+.mandela-page .lightbox-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.mandela-page .lightbox-trigger:focus-visible {
+  outline: 3px solid var(--cg-navy);
+  outline-offset: -4px;
+}
+.mandela-page #archive-lightbox {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+.mandela-page #archive-lightbox::backdrop { background: rgb(1 24 68 / 86%); }
+.mandela-page #archive-lightbox img {
+  width: auto;
+  max-width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+}
+.mandela-page #archive-lightbox button {
+  display: block;
+  margin: 0 0 8px auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.mandela-page #archive-lightbox p { margin: 8px 0 0; }
+
+.mandela-page {
+  --cg-navy: #011844;
+  --cg-indigo: #2b2466;
+  --cg-teal: #136371;
+  --cg-lavender: #a585c1;
+  --cg-aqua: #a8dadc;
+  --cg-gold: #ffd684;
+  --cg-silver: #f0efee;
+  --bg-main: var(--cg-silver);
+  --bg-soft: var(--cg-aqua);
+  --bg-card: var(--cg-silver);
+  --bg-muted: var(--cg-silver);
+  --text-main: var(--cg-navy);
+  --text-soft: var(--cg-navy);
+  --text-heading: var(--cg-indigo);
+  --text-subtle: var(--cg-indigo);
+  --text-warm: var(--cg-indigo);
+  --link: var(--cg-teal);
+  --link-hover: var(--cg-indigo);
+  --border-soft: var(--cg-lavender);
+  --border-muted: var(--cg-lavender);
+  --mandela-gutter: clamp(1rem, 4vw, 3rem);
+  --reading-width: 36.85rem;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.mandela-page a {
+  text-underline-offset: 0.18em;
+}
+
+.mandela-page .article-page a {
+  text-decoration: underline;
+}
+
+.mandela-page :focus-visible {
+  outline: 3px solid var(--cg-navy);
+  outline-offset: 3px;
+}
+
+.mandela-page .mandela-skip {
+  position: fixed;
+  z-index: 4;
+  top: 0.5rem;
+  left: 1rem;
+  padding: 0.65rem 1rem;
+  background: var(--cg-silver);
+  color: var(--cg-navy);
+  transform: translateY(-180%);
+}
+
+.mandela-page .mandela-skip:focus {
+  transform: none;
+}
+
+.mandela-page .mandela-navigation,
+.mandela-page .mandela-footer {
+  background: var(--cg-navy);
+  color: var(--cg-silver);
+  padding: 0.3rem var(--mandela-gutter);
+}
+
+.mandela-page .mandela-navigation {
+  border-bottom: 1px solid var(--cg-lavender);
+}
+
+.mandela-page :is(.mandela-navigation, .mandela-footer) ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mandela-page :is(.mandela-navigation, .mandela-footer) a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: clamp(0.45rem, 1.6vw, 1rem);
+  color: var(--cg-silver);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.mandela-page :is(.mandela-navigation, .mandela-footer) a:hover {
+  color: var(--cg-gold);
+}
+
+.mandela-page :is(.mandela-navigation, .mandela-footer) a:focus-visible {
+  outline-color: var(--cg-gold);
+  outline-offset: -3px;
+}
+
+.mandela-page .mandela-masthead {
+  color: var(--cg-silver);
+  background:
+    radial-gradient(circle at 83% 13%, var(--cg-gold) 1px, transparent 2px),
+    radial-gradient(circle at 88% 8%, var(--cg-lavender) 1px, transparent 2px),
+    radial-gradient(circle at 90% 17%, var(--cg-lavender) 1px, transparent 2px),
+    var(--cg-navy);
+  border-bottom: 3px solid var(--cg-indigo);
+}
+
+.mandela-page .mandela-masthead-inner {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 4rem) var(--mandela-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(1.25rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.mandela-page .mandela-masthead img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--cg-lavender);
+  border-radius: 0.35rem;
+}
+
+.mandela-page .mandela-masthead-copy > * {
+  text-align: left;
+  margin: 0;
+}
+
+.mandela-page .mandela-masthead .page-subtitle {
+  color: var(--cg-gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mandela-page .page-title {
+  color: var(--cg-silver);
+  font-size: clamp(2.2rem, 5.15vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-block: 0.24em;
+  text-wrap: balance;
+}
+
+.mandela-page .mandela-tagline {
+  color: var(--cg-aqua);
+  font-size: clamp(1.15rem, 2.3vw, 1.65rem);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.mandela-page .page-author {
+  width: fit-content;
+  margin-top: 1rem;
+  padding-top: 0.65rem;
+  color: var(--cg-silver);
+  border-top: 1px solid var(--cg-lavender);
+}
+
+.mandela-page .article-page {
+  width: min(100%, 69rem);
+  max-width: none;
+  padding: clamp(1.4rem, 4vw, 2.75rem) var(--mandela-gutter) 2rem;
+}
+
+.mandela-page .article-page > :not(.mandela-contents, .mandela-archive) {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+}
+
+.mandela-page .mandela-archive > * {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+}
+
+.mandela-page .mandela-archive > ul:has(.archive-grid) {
+  max-width: 86ch;
+  padding-inline-start: 1.4rem;
+}
+
+.mandela-page .text-section:not(.mandela-archive) p {
+  max-width: 100%;
+}
+
+.mandela-page .part-heading {
+  text-align: left;
+  font-size: 0.97rem;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.mandela-page .part-heading + .text-section,
+.mandela-page .part-heading + .text-section > .section-title {
+  margin-top: 0.45rem;
+}
+
+.mandela-page .section-title {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+}
+
+.mandela-page .notice-box {
+  text-align: left;
+}
+
+.mandela-page :is(.notice-box, .quote) {
+  border: 0;
+  border-inline-start: 3px solid var(--cg-teal);
+  background: var(--cg-aqua);
+  color: var(--cg-navy);
+}
+
+.mandela-page :is(.notice-box, .quote) a {
+  color: var(--cg-navy);
+}
+
+.mandela-page .mandela-contents {
+  margin-block: clamp(2.75rem, 6vw, 4.25rem);
+}
+
+.mandela-page .mandela-contents > h2 {
+  margin: 0 0 1rem;
+}
+
+.mandela-page .mandela-contents-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.9rem;
+}
+
+.mandela-page .mandela-contents-panel {
+  padding: clamp(1rem, 2.6vw, 1.55rem);
+  border: 1px solid var(--cg-lavender);
+  border-radius: 0.45rem;
+}
+
+.mandela-page .mandela-contents-panel h3 {
+  margin: 0 0 0.75rem;
+  color: var(--cg-indigo);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.mandela-page .mandela-contents-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mandela-page .mandela-contents-panel li {
+  break-inside: avoid;
+}
+
+.mandela-page .mandela-contents-panel a {
+  display: block;
+  padding-block: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.mandela-page .mandela-contents-essay {
+  background: var(--cg-indigo);
+}
+
+.mandela-page .mandela-contents-essay :is(h3, a) {
+  color: var(--cg-silver);
+}
+
+.mandela-page .mandela-contents-essay a:hover {
+  color: var(--cg-gold);
+}
+
+.mandela-page .mandela-contents-essay a:focus-visible {
+  outline-color: var(--cg-gold);
+}
+
+.mandela-page .mandela-return {
+  font-size: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--cg-lavender);
+}
+
+.mandela-page .archive-item img {
+  object-fit: contain;
+}
+
+.mandela-page .archive-caption {
+  font-size: 0.95rem;
+}
+
+.mandela-page .mandela-footer {
+  text-align: center;
+  padding-block: 1.5rem;
+  border-top: 3px solid var(--cg-indigo);
+}
+
+.mandela-page h2[id] {
+  scroll-margin-top: 0.75rem;
+}
+
+@media (min-width: 64rem) and (min-height: 30rem) {
+  .mandela-page .mandela-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .mandela-page :is(main, h2[id], .article-page :focus) {
+    scroll-margin-top: 4.25rem;
+  }
+}
+
+@media (min-width: 58rem) {
+  .mandela-page .mandela-contents-essay ul {
+    columns: 2;
+    column-gap: 1.25rem;
+  }
+
+  .mandela-page .mandela-contents-essay li:nth-child(6) {
+    break-before: column;
+  }
+}
+
+@media (max-width: 42rem) {
+  .mandela-page :is(.mandela-masthead-inner, .mandela-contents-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mandela-page .mandela-masthead img {
+    width: min(100%, 29rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(> .mandela-page) {
+    scroll-behavior: auto;
+  }
+}
