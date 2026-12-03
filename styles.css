@@ -1375,3 +1375,279 @@ transition: transform 0.25s ease;
   padding: 0 3px;
   border-radius: 3px;
 }
+
+/* Oma Robbie Stories homepage */
+body.home-page {
+  --home-ink: #435d49;
+  --home-muted: #505d50;
+  --home-frame: #e9eee4;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.home-page :is(h1, h2, h3, a) {
+  color: var(--home-ink);
+}
+
+.home-page a:focus-visible,
+.home-page main:focus-visible {
+  outline: 3px solid var(--home-ink);
+  outline-offset: 3px;
+}
+
+.home-page .home-skip {
+  position: fixed;
+  z-index: 3;
+  inset: 0.5rem auto auto 1rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg-card);
+  transform: translateY(-150%);
+}
+
+.home-page .home-skip:focus {
+  transform: none;
+}
+
+.home-page .home-header {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--border-soft);
+  padding-block: 0.45rem;
+}
+
+.home-page :is(.home-header, .home-footer) ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.35rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.home-page :is(.home-header, .home-footer) a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  font-size: 1rem;
+}
+
+.home-page .home-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 37rem);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  margin-block: 1.5rem 0;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+
+.home-page .home-masthead img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.home-page h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2.1rem, 5vw, 4.1rem);
+  line-height: 1.05;
+}
+
+.home-page .home-subtitle {
+  color: var(--home-muted);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+}
+
+.home-page .home-masthead .home-author {
+  margin-bottom: 0.35rem;
+  font-size: 1.25rem;
+}
+
+.home-page .home-signature {
+  margin: 0;
+  color: var(--home-muted);
+  font-style: italic;
+}
+
+.home-page .home-section {
+  margin-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.home-page h2 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.home-page .home-research-feature {
+  margin-bottom: 1.25rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+
+.home-page .home-research-feature h3 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.home-page .home-research-feature p {
+  margin: 0;
+  color: var(--home-muted);
+  font-style: italic;
+}
+
+.home-page .home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.home-page a.card {
+  color: var(--text-main);
+}
+
+.home-page a.card:hover {
+  text-decoration: none;
+  transform: none;
+  box-shadow: var(--shadow-hover);
+}
+
+.home-page a.card h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.home-page div.card {
+  cursor: auto;
+  transition: none;
+}
+
+.home-page div.card:hover {
+  transform: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.home-page .card img,
+.home-page .card:hover img {
+  width: 100%;
+  aspect-ratio: auto;
+  height: clamp(11rem, 24vw, 16rem);
+  object-fit: contain;
+  padding: 0.65rem;
+  background: var(--home-frame);
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
+.home-page .card h3 {
+  margin-block: 1rem 0.45rem;
+  line-height: 1.25;
+}
+
+.home-page .card .coming-soon {
+  color: var(--home-muted);
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.home-page .home-research-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: 1fr auto auto 1fr;
+}
+
+.home-page .home-research-card img {
+  grid-row: 1 / -1;
+}
+
+.home-page .home-research-card h3 {
+  grid-row: 2;
+}
+
+.home-page .home-research-card p {
+  grid-row: 3;
+}
+
+.home-page .home-storytime {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+
+.home-page .home-storytime a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.home-page .home-reading {
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+.home-page .signature-quote .quote-author {
+  color: var(--home-muted);
+}
+
+.home-page .home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 0.8rem 1.2rem;
+  border-top: 1px solid var(--border-soft);
+  color: var(--home-ink);
+}
+
+@media (min-width: 64rem) and (min-height: 30rem) {
+  .home-page .home-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .home-page :is(main, section[id], a:focus) {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .home-page :is(.home-masthead, .home-grid, .home-research-card) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-page .home-masthead img {
+    width: min(100%, 9rem);
+  }
+
+  .home-page .home-research-card {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(> .home-page) {
+    scroll-behavior: auto;
+  }
+
+  .home-page .card {
+    transition: none;
+  }
+}

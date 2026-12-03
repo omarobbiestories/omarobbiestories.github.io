@@ -7,157 +7,169 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="home-page">
+  <a class="home-skip" href="#main">Skip to main content</a>
+  <header class="home-header">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#literary-works">Literary Works</a></li>
+        <li><a href="#art-photography">Art &amp; Photography</a></li>
+        <li><a href="#storytime">Storytime</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <div class="notice-box">
-    This webpage is still growing — more stories, artwork, and creative projects will appear here over time.
-  </div>
-
- <section class="hero">
-  <div class="hero-inner">
-    <h1>Oma Robbie Stories</h1>
-    <p class="hero-subtitle">Creative works by Robin K</p>
-
-    <section class="artist-intro">
-  <img src="images/robin-k-portrait.jpg" alt="Portrait artwork of Robin K" class="artist-portrait">
-
-  <div class="artist-text">
-    <h2>Robin K</h2>
-    <p>
-      Writer, artist, storyteller, and creator of Oma Robbie Stories — a collection of poetry,
-      children’s stories, artwork, reflections, and family history.
-    </p>
-  </div>
-</section>
-
-    <p class="hero-line">
-      Stories, reflections, and a few unexpected turns along the way.
-    </p>
-  </div>
-</section>
-
-  <section class="intro-section">
-    <p class="intro-subtitle">Hello there</p>
-
-    <p class="intro-greeting">
-      Thanks for stopping by.
-    </p>
-
-    <p>
-      This is a collection of projects I’ve created over time — stories, poetry
-      (some poems are not that great...), some totally amateur photography,
-      artwork including mural projects and canvas work, and the occasional deep dive
-      into something a little curious.
-    </p>
-
-    <p>
-      Make of it what you will.
-    </p>
-
-    <p>
-      There’s a mix here. Some pieces are light, some more reflective,
-      and a few might make you stop and think for a moment.
-    </p>
-
-    <p>
-      Have a wander and see what catches your eye.
-    </p>
-  </section>
-
-  <div class="youtube-feature">
-  <p>Some children's stories are easier told out loud — you’ll find them here on my YouTube channel</p>
-  <a href="https://youtube.com/@OmaRobbieStorytime" target="_blank">
-    ▶ Oma Robbie Storytime
-  </a>
-</div>
-
- <section class="quote-section">
-  <blockquote class="signature-quote">
-    Be in the moment — in the <em>Now</em> — dance to the rhythm of life’s heartbeat.<br />
-    Hear the voice of your soul and know the quiet joy of creativity.
-    <span class="quote-author">— Robin K</span>
-  </blockquote>
-</section>
-  
-  <section class="container">
-    <h2 class="section-heading">Explore the collections</h2>
-
-    <div class="grid">
-
-      <a href="children.html" class="card">
-        <img src="images/childrens-stories.jpg" alt="Children’s stories" />
-        <h3>Children’s Stories</h3>
+  <main id="main" tabindex="-1">
+    <section class="home-masthead" id="home" aria-labelledby="home-title">
+      <img src="images/robin-k-portrait.jpg" alt="Portrait artwork of Robin K" width="512" height="731" />
+      <div>
+        <h1 id="home-title">Oma Robbie Stories</h1>
+        <p class="home-subtitle">Creative works by Robin K</p>
+        <h2 class="home-author">Robin K</h2>
         <p>
-          Stories for little ones, with warmth, imagination, and a bit of fun.
+          Writer, artist, storyteller, and creator of Oma Robbie Stories — a collection of poetry,
+          children’s stories, artwork, reflections, and family history.
         </p>
-        <p class="coming-soon">Currently under editorial review</p>
-      </a>
-
-      <!-- To restore access from this card after approval, change its div to an a with href="dads-autobiography.html" and remove the review note. -->
-      <div class="card">
-        <img src="images/dad.jpg" alt="Dad’s autobiography" />
-        <h3>Dad’s Autobiography</h3>
-        <p>
-          Travel logs and life stories, carefully edited to preserve voice and character.
-        </p>
-        <p class="coming-soon">Currently under editorial review</p>
+        <p class="home-signature">Stories, reflections, and a few unexpected turns along the way.</p>
       </div>
+    </section>
 
-      <a href="mandela.html" class="card">
-        <img src="images/mandela-lion-lamb.jpg" alt="Mandela Effect" />
+    <section class="home-section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research &amp; Perspectives</h2>
+      <div class="home-research-feature">
+        <h3>COVID-19 Perspectives</h3>
+        <p>Currently in development</p>
+      </div>
+      <a href="mandela.html" class="card home-research-card">
+        <img src="images/mandela-lion-lamb.jpg" alt="Mandela Effect" width="1536" height="1024" loading="lazy" />
         <h3>Mandela Effect</h3>
         <p>
           Reflections on memory, perception, and the stranger side of things.
         </p>
       </a>
+    </section>
 
-      <a href="poetry.html" class="card">
-        <img src="images/poetry.jpg" alt="Poetry collection" />
-        <h3>Poetry</h3>
-        <p>
-          A collection of poems — some thoughtful, some a bit odd,
-          and a few that probably should have stayed in the drawer.
-        </p>
+    <section class="home-section" id="literary-works" aria-labelledby="literary-title">
+      <h2 id="literary-title">Literary Works &amp; Family History</h2>
+      <div class="home-grid">
+        <div class="card">
+          <img src="images/dad.jpg" alt="Dad’s autobiography" width="367" height="373" loading="lazy" />
+          <h3>Dad’s Autobiography</h3>
+          <p>
+            Travel logs and life stories, carefully edited to preserve voice and character.
+          </p>
+          <p class="coming-soon">Currently under editorial review</p>
+        </div>
+        <a href="children.html" class="card">
+          <img src="images/childrens-stories.jpg" alt="Children’s stories" width="1024" height="1024" loading="lazy" />
+          <h3>Children’s Stories</h3>
+          <p>
+            Stories for little ones, with warmth, imagination, and a bit of fun.
+          </p>
+          <p class="coming-soon">Currently under editorial review</p>
+        </a>
+        <a href="poetry.html" class="card">
+          <img src="images/poetry.jpg" alt="Poetry collection" width="1544" height="1019" loading="lazy" />
+          <h3>Poetry</h3>
+          <p>
+            A collection of poems — some thoughtful, some a bit odd,
+            and a few that probably should have stayed in the drawer.
+          </p>
+        </a>
+        <a href="personal-reflections.html" class="card">
+          <img src="images/personal-reflections.jpg" alt="Personal Reflections artwork" width="1536" height="1024" loading="lazy" />
+          <h3>Personal Reflections</h3>
+          <p>
+            Reflective prose — moments of thought, faith, and feeling, written as they came.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section" id="art-photography" aria-labelledby="art-title">
+      <h2 id="art-title">Art &amp; Photography</h2>
+      <div class="home-grid">
+        <a href="art.html" class="card">
+          <img src="images/art1.jpg" alt="Art" width="442" height="739" loading="lazy" />
+          <h3>Art</h3>
+          <p>
+            Artwork collected over time, including paintings, creative pieces,
+            and mural projects.
+          </p>
+          <p class="coming-soon">Currently under editorial review</p>
+        </a>
+        <a href="photography.html" class="card">
+          <img src="images/photography.jpg" alt="Photography" width="3264" height="2448" loading="lazy" />
+          <h3>Photography</h3>
+          <p>
+            A collection of photographs gathered along the way — some better than others.
+          </p>
+          <p class="coming-soon">Currently under editorial review</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section home-storytime" id="storytime" aria-labelledby="storytime-title">
+      <h2 id="storytime-title">Oma Robbie Storytime</h2>
+      <p>Some children's stories are easier told out loud — you’ll find them here on my YouTube channel</p>
+      <a href="https://youtube.com/@OmaRobbieStorytime" target="_blank" rel="noopener">
+        ▶ Oma Robbie Storytime
       </a>
+    </section>
 
-      <a href="personal-reflections.html" class="card">
- <img src="images/personal-reflections.jpg"
-     alt="Personal Reflections artwork" />
-  <h3>Personal Reflections</h3>
-  <p>
-    Reflective prose — moments of thought, faith, and feeling, written as they came.
-  </p>
+    <section class="home-section home-reading" id="about" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">Hello there</h2>
 
-        
-</a>
+      <p class="intro-greeting">
+        Thanks for stopping by.
+      </p>
 
-      <a href="art.html" class="card">
-        <img src="images/art1.jpg" alt="Art" />
-        <h3>Art</h3>
-        <p>
-          Artwork collected over time, including paintings, creative pieces,
-          and mural projects.
-        </p>
-        <p class="coming-soon">currently under editorial review.</p>
-      </a>
+      <p>
+        This is a collection of projects I’ve created over time — stories, poetry
+        (some poems are not that great...), some totally amateur photography,
+        artwork including mural projects and canvas work, and the occasional deep dive
+        into something a little curious.
+      </p>
 
-      <a href="photography.html" class="card">
-        <img src="images/photography.jpg" alt="Photography" />
-        <h3>Photography</h3>
-        <p>
-          A collection of photographs gathered along the way — some better than others.
-        </p>
-        <p class="coming-soon"><strong>currently under editorial review.</strong></p>
-      </a>
+      <p>
+        Make of it what you will.
+      </p>
 
+      <p>
+        There’s a mix here. Some pieces are light, some more reflective,
+        and a few might make you stop and think for a moment.
+      </p>
+
+      <p>
+        Have a wander and see what catches your eye.
+      </p>
+    </section>
+
+    <div class="quote-section">
+      <blockquote class="signature-quote">
+        Be in the moment — in the <em>Now</em> — dance to the rhythm of life’s heartbeat.<br />
+        Hear the voice of your soul and know the quiet joy of creativity.
+        <span class="quote-author">— Robin K</span>
+      </blockquote>
     </div>
-  </section>
 
+    <div class="notice-box">
+      This webpage is still growing — more stories, artwork, and creative projects will appear here over time.
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <strong>Oma Robbie Stories</strong>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#storytime">Storytime</a></li>
+      </ul>
+    </nav>
+  </footer>
 </body>
 </html>
-
-
-
-
-
-
