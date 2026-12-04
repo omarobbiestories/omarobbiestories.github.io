@@ -1,19 +1,15 @@
-# CG07 — Homepage card image replacement (author clarification, 4 December 2026)
+# CG07 — Homepage card image replacement (author approved)
 
-## Scope — IMPORTANT
-The author **likes the current Crystal Journey page title/masthead**. Do not edit `crystal-journey.html` or `crystal-journey.css`.
+**Purpose:** Replace the teal illustration on the *Oma Robbie Stories homepage card only*. This is a direct implementation task, not a new design exploration.
 
-Change **only the illustrated image in the homepage card** for A Crystal Journey of Faith and Intuition, replacing the current teal CSS picture.
+**Approved artwork:** Attach/download `CG07_Crystal_Journey_Homepage_Card.jpg` (1672 × 941 pixels, high-quality JPEG, no lettering).
 
-## Source image
-Use Robin's approved illustrated title artwork from ChatGPT, saved as `CG07_Crystal_Journey_Title_Cover.webp` (1672×941). It has the title, byline and tagline embedded.
+## Codex instructions
+1. Work in `omarobbiestories/omarobbiestories.github.io`, branch `cg07-homepage-card-art-only`, draft PR #7.
+2. Add the supplied file, unchanged, to `images/crystal-journey/CG07_Crystal_Journey_Homepage_Card.jpg`.
+3. The card markup in `index.html` already points to that exact image. Keep the title “A Crystal Journey of Faith and Intuition” and its descriptive paragraph **below** the photograph, matching the other homepage cards.
+4. Keep the complete image with its original proportions; no embedded text, overlay titles, artificial crop, distortion or replacement illustration.
+5. Check the homepage on desktop and mobile; verify image loading and no overflow. No modifications to other page content.
+6. Provide screenshots and report checks before merging. Once verified, this change may be merged as the requested homepage image replacement.
 
-## Codex completion
-1. Upload the supplied artwork to the existing GitHub branch `cg07-homepage-card-art-only`, path `images/crystal-journey/title-cover.webp`.
-2. The branch already changes only `index.html` and `styles.css` to display this exact file in the homepage card.
-3. Keep the picture uncropped, scaled proportionally, with the same title and description beneath it. No new image generation.
-4. Verify the image path loads, mobile and desktop layout, no horizontal overflow, keyboard use and no visual changes to the actual Crystal Journey title page.
-5. Provide desktop/mobile screenshots for Robin's approval before merging. Do not merge while the image is absent.
-6. No unrelated changes, no original historical photographs modified.
-
-PR superseded by this change: #6 (closed because it changed the wrong masthead).
+The present draft PR does not yet contain the binary image; upload it before merging.
