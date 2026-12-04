@@ -1651,3 +1651,13 @@ body.home-page {
     transition: none;
   }
 }
+
+
+/* CG07 homepage cover: water-led design without substituting photographs */
+.home-crystal-card .home-crystal-cover{
+  min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  gap:1rem;padding:2rem 1rem;color:#F7F3E9;
+  background:radial-gradient(ellipse at 75% 15%,#BBDDD980 0,transparent 42%),repeating-radial-gradient(ellipse at 65% 100%,transparent 0 25px,#BBDDD945 26px 28px,transparent 29px 57px),linear-gradient(135deg,#234F50,#467F80 70%,#79B5B5);
+}
+.home-crystal-card .home-crystal-cover span{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.home-crystal-card .home-crystal-cover strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45}
