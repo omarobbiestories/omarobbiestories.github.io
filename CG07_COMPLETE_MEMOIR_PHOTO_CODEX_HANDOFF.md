@@ -31,3 +31,9 @@ Captions and source images inherited from already-reviewed PR #8. Do not invent 
 
 ## Navigation
 All navigation anchors resolve and the CG07-A4 visible keyboard focus rule is preserved in the CSS.
+
+## Editorial QA findings — 5 December 2026
+- The opening `A Reflection Before My Journey` is Robin's **approved revised version**. Its uncertainty about the Seed Crystal and explicit present-day Christian stance must remain exactly as approved; do not soften or reinterpret.
+- The November 2026 456 purchased / 460 delivered-or-given / 46 remaining counts have been laid out as two accessible tables, with all numbers unchanged. A short explanatory sentence distinguishes purchase and delivery totals. Check this presentation on narrow phones.
+- GitHub reports **PR #8 mergeable=false** after main acquired PR #9/#10 title art and PR #11 water-led CSS. Resolve the branch conflict with current `main` *without losing the approved Kariong image, CG07-A4 colours, keyboard focus correction, full manuscript, or 14 photos*. Prefer a fresh integration branch or controlled conflict resolution; do not force merge or rewrite public main.
+- Do not update Word manuscript or any prose apart from corrections Robin explicitly approves. Do not publish before the author approves the final site preview and third-party permissions.
