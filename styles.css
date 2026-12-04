@@ -1661,6 +1661,3 @@ body.home-page {
 }
 .home-crystal-card .home-crystal-cover span{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
 .home-crystal-card .home-crystal-cover strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45}
-
-/* CG07: author-approved illustrated artwork on homepage card ONLY; existing collection masthead unchanged. */
-.home-crystal-card .home-crystal-cover-art{display:block;width:100%;height:auto;aspect-ratio:1672 / 941;object-fit:contain;background:#234F50}
