@@ -41,3 +41,11 @@
   height: auto;
   border-radius: 4px;
 }
+
+.journey-photo-wide {
+  grid-column: 1 / -1;
+}
+
+.journey-photo-credit {
+  font-size: 1rem;
+}
