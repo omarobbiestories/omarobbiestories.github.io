@@ -77,3 +77,13 @@ a:focus-visible{outline-color:var(--deep)}
 .memoir-photos{margin:1.2rem 0 2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
 .memoir-photos figure{min-width:0}
 @media(max-width:640px){.memoir-photos{grid-template-columns:1fr}}
+
+/* November 2026 archive counts: two accessible, responsive tables. */
+.crystal-counts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.25rem 0 1.5rem}
+.crystal-counts-grid table{width:100%;border-collapse:collapse;font-size:0.91rem;line-height:1.55}
+.crystal-counts-grid caption{text-align:left;font-weight:700;color:var(--deep);font-size:1.05rem;margin-bottom:.45rem}
+.crystal-counts-grid th,.crystal-counts-grid td{padding:.5rem .4rem;text-align:left;border-bottom:1px solid var(--riverstone);vertical-align:top}
+.crystal-counts-grid td:last-child,.crystal-counts-grid tr th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.crystal-counts-grid thead th{color:var(--deep)}
+.crystal-counts-grid tfoot th,.crystal-counts-grid tfoot td{font-weight:700}
+@media(max-width:700px){.crystal-counts-grid{grid-template-columns:minmax(0,1fr)}}
