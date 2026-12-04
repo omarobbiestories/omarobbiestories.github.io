@@ -1,30 +1,30 @@
-# CG07-A3 — Golden Eucalyptus — Approved creative palette
-Author approval: 5 December 2026
+# CG07-A4 — Waters of Creation — author review trial
+5 December 2026
 
-## Governing intent
-Retain **Earth, Water, Light & Creation** and the current illustrated personal Kariong eucalyptus title page.
-Bring only this collection's surrounding colours into visual harmony with the warm golden, earthy green, riverstone and bark colours in the approved picture.
+## Intent
+The Crystal Journey's **central theme is water**, while the existing personal Kariong eucalyptus title artwork remains a moment of reflection and grace. Use a calm, water-led atmosphere with natural earth and sunlight as supporting accents.
 
-## Approved colours
-- Eucalyptus Shadow #394335 — navigation, footer, surrounding title image background, headings
-- Olive Leaf #66734F — accents and chapter kickers
-- Soft Sage #B6BE95 — gentle tonal accent
-- Golden Sunlight #C69B57 — dividers and restrained highlights
-- Warm Bark #A57554 — secondary earth accent
-- Riverstone #D6C3A5 — borders
-- Warm Ivory #F8F3E8 — reading background
-- Soft Parchment #EEE5D3 — editorial notes
-- Earth Charcoal #342F29 — narrative text
+## Proposed colours (A4 trial)
+- Deep River #315C60 — site navigation, footer, picture surround and headings
+- River Teal #54898A — water identity accents
+- Aquamarine #8DBFC0 — softer water accents
+- Water Reflection #D7EAE5 — light water tint
+- Eucalyptus Leaf #66734F — supporting nature accent
+- Golden Sunlight #C69B57 — decorative highlights
+- Warm Riverstone #D6C3A5 — borders
+- Quartz Ivory #F8F3E8 — reading background
+- Earth Charcoal #342F29 — readable story text
+- Warm Bark #A57554 and Soft Parchment #EEE5D3 — sparing supporting tones
 
-## Implementation prepared
-The branch `cg07-a3-golden-eucalyptus` already updates **only** `crystal-journey.css`.
-Keep `crystal-journey.html`, all stories, photographs, the original image file and other website collections untouched.
-The title image remains uncropped and responsive. Do not replace it or overlay new text.
-A CSS-only change to this collection is intentional: do not change shared `styles.css` or homepage colours.
+## Implementation and scope
+Branch `cg07-a3-golden-eucalyptus`, draft PR #11. The branch name is historic; the proposal and colour code now represent A4.
+Only `crystal-journey.css` has styling changes. **Do not edit other collections, titles, photographs, or manuscript.** The title image retains its complete proportions and embedded lettering.
 
-## Codex quality review
-1. Compare main and this branch at desktop 1440px, tablet 768px, phone 390px and narrow phone 320px.
-2. Check contrast/readability, visible keyboard focus, image legibility and scroll/navigation, horizontal overflow.
-3. Show before/after screenshots of header/title page and a text section.
-4. Keep draft PR unmerged until Robin's review. Report any technical concern without changing approved colours or memoir content.
-5. PR #8 is a separate photographic draft; avoid conflicting changes and reconcile branches only when separately authorised.
+The lake photograph visible in an earlier mock-up was **conceptual only**: this task does not insert or replace any photograph. A lake photo can be considered separately when arranging the full memoir.
+
+## Codex review
+- Test desktop 1440px, tablet 768px, phone 390px and 320px.
+- Compare PR #11 against live main, including title page and narrative below.
+- Verify contrast and keyboard focus, no broken links, no horizontal overflow.
+- Provide screenshots before merging; leave PR in draft pending Robin's approval of actual appearance.
+- Do not merge PR #8; it is a separate unpublished photograph collection.
