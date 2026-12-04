@@ -18,3 +18,6 @@
 .note{border-left-color:var(--gold);background:var(--parchment)}
 a:focus-visible{outline-color:var(--deep)}
 .cg07-title-image{background:var(--deep)}
+
+/* Accessible keyboard focus against Deep River navigation/footer backgrounds. */
+.site-header a:focus-visible,footer a:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
