@@ -96,3 +96,19 @@ a:focus-visible{outline-color:var(--deep)}
 .journey-complete-gallery .crystal-scrapbook{grid-column:1 / -1}
 .journey-complete-gallery figure{min-width:0}
 @media(max-width:640px){.journey-complete-gallery .crystal-scrapbook{grid-column:auto}}
+
+/* CG07 gentle editorial polish — stage 1. No changes to prose or gallery. */
+#opening-reflection{padding-top:clamp(54px,6vw,86px);padding-bottom:clamp(50px,5vw,76px)}
+#opening-reflection > h2{margin-bottom:.35rem}
+#opening-reflection > .chapter-kicker{margin-bottom:2rem}
+#opening-reflection > .chapter-kicker + p{font-size:1.06em;line-height:1.85}
+#opening-reflection > .memoir-key-line{font-family:"Libre Baskerville",Georgia,serif;font-style:italic;font-size:clamp(17px,2vw,20px);line-height:1.8;border-left:3px solid var(--gold);padding:.35rem 0 .35rem 1.25rem;margin:1.6rem 0 2rem}
+#authors-note{padding-top:clamp(38px,5vw,58px)}
+#authors-note > h2{margin-bottom:1.5rem}
+#beginning > h2{margin-bottom:1.5rem}
+@media(max-width:640px){#opening-reflection > .memoir-key-line{padding-left:.85rem}}
+
+/* Keep the italic reflection sentence balanced at tablet widths; no text edits. */
+@media(min-width:641px) and (max-width:850px){
+  #opening-reflection > .memoir-key-line{text-wrap:balance}
+}
