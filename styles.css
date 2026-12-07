@@ -1661,3 +1661,26 @@ body.home-page {
 }
 .home-crystal-card .home-crystal-cover span{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
 .home-crystal-card .home-crystal-cover strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45}
+
+/* CG06 — Dad's Autobiography homepage card only.
+   Matches the approved private Dutch Heritage & Legacy palette.
+   The card remains non-clickable while under editorial review. */
+.home-page .home-dad-heritage-card {
+  background: #FFF9EB;
+  border: 2px solid #BB9658;
+  border-top: 7px solid #70262C;
+  color: #342923;
+}
+.home-page .home-dad-heritage-card h3 {
+  color: #21468B;
+}
+.home-page .home-dad-heritage-card img,
+.home-page .home-dad-heritage-card:hover img {
+  background: #FFF9EB;
+  border: 1px solid #BB9658;
+}
+.home-page .home-dad-heritage-card .coming-soon {
+  color: #70262C;
+  border-top: 1px solid #BB9658;
+  padding-top: 0.65rem;
+}
