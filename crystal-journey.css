@@ -87,3 +87,12 @@ a:focus-visible{outline-color:var(--deep)}
 .crystal-counts-grid thead th{color:var(--deep)}
 .crystal-counts-grid tfoot th,.crystal-counts-grid tfoot td{font-weight:700}
 @media(max-width:700px){.crystal-counts-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* CG07 gallery and editorial hierarchy review, December 2026. */
+.memoir-section > h2{font-size:clamp(24px,2.7vw,30px)}
+.memoir-section > h3{font-size:clamp(20px,2.25vw,24px)}
+.memoir-section:has(> h2:only-child){padding-top:30px;padding-bottom:10px;border-bottom:0}
+.journey-complete-gallery{margin-top:1.4rem}
+.journey-complete-gallery .crystal-scrapbook{grid-column:1 / -1}
+.journey-complete-gallery figure{min-width:0}
+@media(max-width:640px){.journey-complete-gallery .crystal-scrapbook{grid-column:auto}}
