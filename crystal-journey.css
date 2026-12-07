@@ -107,3 +107,8 @@ a:focus-visible{outline-color:var(--deep)}
 #authors-note > h2{margin-bottom:1.5rem}
 #beginning > h2{margin-bottom:1.5rem}
 @media(max-width:640px){#opening-reflection > .memoir-key-line{padding-left:.85rem}}
+
+/* Keep the italic reflection sentence balanced at tablet widths; no text edits. */
+@media(min-width:641px) and (max-width:850px){
+  #opening-reflection > .memoir-key-line{text-wrap:balance}
+}
