@@ -1,0 +1,72 @@
+body { overflow-wrap: anywhere; }
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  padding: .75rem;
+  background: white;
+  color: #011844;
+}
+.skip:focus { top: 1rem; }
+body :is(a, button, summary, input):focus-visible {
+  outline: 3px solid #136371;
+  outline-offset: 3px;
+}
+body header a:focus-visible { outline-color: #ffd684; }
+button {
+  background: #136371;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  margin-top: .75rem;
+  font-size: 1rem;
+}
+summary { padding-block: .45rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  .skip, button { display: none; }
+}
+/* Keep the chapter panels proportional within the book's height limit. */
+main .cp81-art img { width: auto; margin-inline: auto; max-width: 100%; }
+
+
+@media screen {
+  .literary-entrance { max-width: 1120px; background: #fffdf8; }
+  .entrance-spread { display: grid; gap: .8rem 2.2rem; align-items: start; }
+  .entrance-spread > p { margin: 0; }
+  .entrance-spread > .cp83-cover { margin: .5rem auto 1rem; max-width: min(100%, 400px); }
+  .entrance-choices { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .entrance-choices .card { padding: .85rem 1rem; background: #fff; border: 1px solid #ded5c7; border-left: 3px solid #a67b35; border-radius: 6px; }
+  .entrance-choices .card h2 { margin: 0 0 .3rem; font-size: 1.3rem; color: #011844; }
+  .entrance-choices .card p { margin: 0 0 .35rem; font-size: 1rem; line-height: 1.5; }
+  .entrance-choices .card a { display: inline-block; padding: .3rem 0; font-weight: bold; text-underline-offset: 3px; }
+  header.proof { padding-block: clamp(1.8rem, 4vw, 3rem); }
+  header.proof h1 { max-width: 25ch; font-size: clamp(2rem, 4.8vw, 3.6rem); }
+  header.proof nav { margin-top: 1rem; }
+  .reading { background: #fffdf8; }
+  .reading .toc { columns: 1; max-width: 74ch; border-top: 1px solid #ded5c7; padding: .5rem 0; }
+  .reading .toc li.h2 { margin-top: 1rem; border-top: 1px solid #e5ddd2; padding-top: .55rem; font-weight: bold; }
+  .reading .toc li.h2:first-child { border-top: 0; margin-top: 0; }
+  .reading .toc li.h3 { margin-left: .5rem; border-left: 2px solid #d8cebf; padding-left: .8rem; }
+  .reading .toc li.h4 { margin-left: 1.4rem; border-left: 1px solid #d8cebf; padding-left: .8rem; }
+  .reading .toc a { text-underline-offset: 3px; }
+  .reading main .supplement { border-left-color: #a67b35; background: #f8f5ee; }
+  .reading main .cp75-note { background: #f8f5ee; border-left-color: #d0b98f; }
+}
+@media screen and (min-width: 760px) {
+  .entrance-spread { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; }
+  .entrance-spread > .cp83-cover { grid-column: 1; grid-row: 1 / 4; align-self: start; margin-top: 0; }
+  .entrance-spread > p { grid-column: 2; }
+  .entrance-spread > .entrance-choices { grid-column: 2; }
+}
+@media screen and (max-width: 600px) {
+  .entrance-spread > .cp83-cover { max-width: min(100%, 350px); }
+  header.proof nav { display: flex; gap: .35rem 1rem; }
+  header.proof nav a { margin: .2rem 0; }
+  .reading .toc li.h3 { margin-left: .2rem; }
+  .reading .toc li.h4 { margin-left: .9rem; }
+}

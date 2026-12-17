@@ -18,6 +18,7 @@
         <li><a href="#opening-reflection">Reflective Essay</a></li>
         <li><a href="#archive">Example Archive</a></li>
         <li><a href="#media">Media &amp; References</a></li>
+        <li><a id="edition" href="/mandela/">Literary edition</a></li>
       </ul>
     </nav>
   </header>
@@ -1526,6 +1527,45 @@
     });
 
     lightbox.addEventListener('close', () => opener?.focus());
+  </script>
+  <script>
+    (() => {
+      const link = document.getElementById('edition');
+      const destinations = new Map([
+        ["", "/mandela/"],
+        ["#top", "/mandela/book.html#top"],
+        ["#mandela-main", "/mandela/book.html#mandela-main"],
+        ["#contents", "/mandela/book.html#cp70-contents"],
+        ["#examples", "/mandela/book.html#examples"],
+        ["#what-is", "/mandela/book.html#what-is"],
+        ["#opening-reflection", "/mandela/book.html#opening-reflection"],
+        ["#starting-reference", "/mandela/book.html#starting-reference"],
+        ["#social-contagion", "/mandela/book.html#social-contagion"],
+        ["#archive", "/mandela/book.html#archive"],
+        ["#perception-identity", "/mandela/book.html#perception-identity"],
+        ["#theories", "/mandela/book.html#theories"],
+        ["#personal-reflection", "/mandela/book.html#personal-reflection"],
+        ["#lest-we-forget", "/mandela/book.html#lest-we-forget"],
+        ["#cern", "/mandela/book.html#cern"],
+        ["#quantum", "/mandela/book.html#quantum"],
+        ["#collective", "/mandela/book.html#collective"],
+        ["#bible", "/mandela/book.html#bible"],
+        ["#media", "/mandela/book.html#media"],
+        ["#reflection", "/mandela/book.html#reflection"],
+        ["#references", "/mandela/book.html#references"]
+      ]);
+
+      function updateEditionLink() {
+        const destination = destinations.get(location.hash);
+        link.parentElement.hidden = !destination;
+        if (destination) link.href = destination;
+        else link.removeAttribute('href');
+      }
+
+      window.addEventListener('hashchange', updateEditionLink);
+      window.addEventListener('pageshow', updateEditionLink);
+      updateEditionLink();
+    })();
   </script>
 </body>
 </html>
