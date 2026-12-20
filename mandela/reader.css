@@ -1,0 +1,208 @@
+body { overflow-wrap: anywhere; }
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  padding: .75rem;
+  background: white;
+  color: #011844;
+}
+.skip:focus { top: 1rem; }
+body :is(a, button, summary, input):focus-visible {
+  outline: 3px solid #136371;
+  outline-offset: 3px;
+}
+body header a:focus-visible { outline-color: #ffd684; }
+button {
+  background: #136371;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  margin-top: .75rem;
+  font-size: 1rem;
+}
+summary { padding-block: .45rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  .skip, button { display: none; }
+}
+/* Keep the chapter panels proportional within the book's height limit. */
+main .cp81-art img { width: auto; margin-inline: auto; max-width: 100%; }
+
+
+@media screen {
+  .literary-entrance { max-width: 1120px; background: #fffdf8; }
+  .entrance-spread { display: grid; gap: .8rem 2.2rem; align-items: start; }
+  .entrance-spread > p { margin: 0; }
+  /* Keep the cover grid and the 2:1 entrance triptych stable as images load. */
+  .literary-entrance .cp81-hero img { width: 100%; aspect-ratio: auto 2 / 1; }
+  .entrance-spread > .cp83-cover { width: 100%; margin: .5rem auto 1rem; max-width: min(100%, 400px); }
+  .entrance-choices { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .entrance-choices .card { padding: .85rem 1rem; background: #fff; border: 1px solid #ded5c7; border-left: 3px solid #a67b35; border-radius: 6px; }
+  .entrance-choices .card h2 { margin: 0 0 .3rem; font-size: 1.3rem; color: #011844; }
+  .entrance-choices .card p { margin: 0 0 .35rem; font-size: 1rem; line-height: 1.5; }
+  .entrance-choices .card a { display: inline-block; padding: .3rem 0; font-weight: bold; text-underline-offset: 3px; }
+  header.proof { padding-block: clamp(1.8rem, 4vw, 3rem); }
+  header.proof h1 { max-width: 25ch; font-size: clamp(2rem, 4.8vw, 3.6rem); }
+  header.proof nav { margin-top: 1rem; }
+  .reading { background: #fffdf8; }
+  .reading .toc { columns: 1; max-width: 74ch; border-top: 1px solid #ded5c7; padding: .5rem 0; }
+  .reading .toc li.h2 { margin-top: 1rem; border-top: 1px solid #e5ddd2; padding-top: .55rem; font-weight: bold; }
+  .reading .toc li.h2:first-child { border-top: 0; margin-top: 0; }
+  .reading .toc li.h3 { margin-left: .5rem; border-left: 2px solid #d8cebf; padding-left: .8rem; }
+  .reading .toc li.h4 { margin-left: 1.4rem; border-left: 1px solid #d8cebf; padding-left: .8rem; }
+  .reading .toc a { text-underline-offset: 3px; }
+  .reading main .supplement { border-left-color: #a67b35; background: #f8f5ee; }
+  .reading main .cp75-note { background: #f8f5ee; border-left-color: #d0b98f; }
+}
+@media screen and (min-width: 760px) {
+  .entrance-spread { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; }
+  .entrance-spread > .cp83-cover { grid-column: 1; grid-row: 1 / 4; align-self: start; margin-top: 0; }
+  .entrance-spread > p { grid-column: 2; }
+  .entrance-spread > .entrance-choices { grid-column: 2; }
+}
+@media screen and (max-width: 600px) {
+  .entrance-spread > .cp83-cover { max-width: min(100%, 350px); }
+  header.proof nav { display: flex; gap: .35rem 1rem; }
+  header.proof nav a { margin: .2rem 0; }
+  .reading .toc li.h3 { margin-left: .2rem; }
+  .reading .toc li.h4 { margin-left: .9rem; }
+}
+
+/* CP94B private survey restoration */
+.cp94b-prompt{padding:1rem 0}.cp94b-answer-label{display:block;font: .9rem/1.5 system-ui,sans-serif;margin:.75rem 0 .35rem}.cp94b-answer{box-sizing:border-box;width:100%;max-width:100%;resize:vertical;font:1rem/1.5 system-ui,sans-serif;border:1px solid #8995a7;border-radius:5px;padding:.65rem;background:#fff;color:#182b44}.cp94b-answer:focus-visible{outline:3px solid #136371;outline-offset:2px}.cp94b-comparison{margin:.8rem 0;background:#f8f5ee;border-left:3px solid #a67b35;padding:.75rem}.cp94b-survey-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin:1rem 0}.cp94b-survey-gallery figure{margin:0;min-width:0}.cp94b-survey-gallery img{display:block;max-width:100%;max-height:420px;object-fit:contain;margin:0 auto}.cp94b-survey-gallery figcaption{font:.85rem/1.5 system-ui,sans-serif;color:#425568;margin:.5rem 0}.cp94b-skip{margin-left:.5rem;background:#fff;color:#136371;border:1px solid #136371}@media(max-width:360px){.cp94b-skip{margin-left:0;display:block}}
+
+/* CP94E proposed survey refinement: original resolution retained */
+.cp94b-survey-gallery{width:100%;max-width:700px;margin:1rem auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem;align-items:start}
+.cp94b-survey-gallery:has(>figure:only-child){max-width:520px;grid-template-columns:minmax(0,1fr)}
+.cp94b-survey-gallery img{display:block;height:auto;object-fit:contain;margin:0 auto}
+.cp94b-survey-gallery a.cp94e-full-image{display:block;text-align:center;cursor:zoom-in}
+.cp94b-survey-gallery a.cp94e-full-image:focus-visible{outline:3px solid #136371;outline-offset:3px}
+.cp94e-image-hint{font:.8rem/1.5 system-ui,sans-serif;color:#526273;margin:.25rem 0 .75rem;text-align:center}
+@media(max-width:600px){.cp94b-survey-gallery{grid-template-columns:minmax(0,1fr);max-width:100%;gap:1rem}.cp94b-survey-gallery img{--image-limit:360px}}
+@media print{.cp94e-image-hint{display:none}}
+
+/* CP94F: wide original editorial art and proportionate film comparisons. */
+.reading main .cp94f-landscape{max-width:100%;margin:1.5rem auto 2rem}
+.reading main .cp94f-landscape img{width:100%;height:auto;max-height:none;object-fit:contain}
+.cp94-archive-gallery.cp94f-film-gallery{max-width:700px;margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cp94-archive-gallery.cp94f-film-gallery:has(>figure:only-child){max-width:520px;grid-template-columns:minmax(0,1fr)}
+/* Reserve the displayed size before a lazy original arrives. The HTML
+   dimensions cap the width at the native size, even on larger screens. */
+.cp94-archive-gallery.cp94f-film-gallery img,
+.cp94b-survey-gallery img {
+  height: auto;
+  max-height: var(--image-limit, 320px);
+  max-width: 100%;
+}
+.cp94-archive-gallery.cp94f-film-gallery img[style*="--image-ratio"],
+.cp94b-survey-gallery img[style*="--image-ratio"] {
+  max-width: min(100%, calc(var(--image-limit, 320px) * var(--image-ratio)));
+}
+.cp94-archive-gallery.cp94f-film-gallery a{display:block;cursor:zoom-in}
+@media(max-width:600px){.cp94-archive-gallery.cp94f-film-gallery{grid-template-columns:minmax(0,1fr)}}
+@media print{.reading main .cp94f-landscape{max-width:100%}.reading main .cp94f-landscape img{max-height:10cm;width:auto}}
+
+/* Match the book's private notice on the other three reader pages. */
+.cp94-private-notice {
+  font: .9rem/1.5 system-ui,sans-serif;
+  padding: 1rem;
+  background: #f6eddb;
+  color: #463815;
+  border: 1px solid #c5b182;
+  margin: 0 0 1rem;
+}
+
+/* Reserve each earlier book image at its existing screen size. A height
+   cap can constrain a portrait before its intrinsic ratio is available. */
+@media screen {
+  .reading main img.sized-preview {
+    width: var(--preview-width);
+    max-width: 100%;
+  }
+}
+
+/* CP94G.7 — author-approved, separately credited factual references */
+.cp94g7-reference{box-sizing:border-box;min-width:0;max-width:100%;margin:.65rem 0;padding:.75rem;border:1px solid #b0c7c6;border-radius:7px;background:#f5f8f6;break-inside:avoid;align-self:start}
+.cp94g7-reference img{display:block;max-width:100%;width:auto;height:auto;max-height:300px;object-fit:contain;margin:0 auto}
+.cp94g7-reference figcaption{font:14px/1.5 system-ui,sans-serif;color:#253f40;margin:.6rem 0 0}
+.cp94g7-reference figcaption strong{color:#155f62}.cp94g7-reference figcaption p{margin:.35rem 0 0;font-size:12px}.cp94g7-reference a{overflow-wrap:anywhere}
+@media(max-width:620px){.cp94g7-reference img{max-height:245px}}
+
+/* CP94G21 private release scope preview */
+.archival-description{font-size:.9rem;color:inherit;margin:.5rem 0;padding:.4rem .6rem;border-left:2px solid #abb9b6;background:transparent;box-shadow:none}.archival-description p{margin:0}.archival-caption{font-size:inherit}.cp94-archive-gallery:has(.archival-description),.archive-grid:has(.archival-description),.comparison-grid:has(.archival-description){display:block}.cp94-private-notice{position:static}
+
+/* CP94G27 proposed review only */
+.cp94-archive-gallery:has(.archival-description),.cp94b-survey-gallery:has(.archival-description){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.archival-description{grid-column:1/-1}.cp94-archive-figure img{object-fit:contain}.cp94-private-notice{position:static}
+
+/* CP94G30 — reader-facing descriptions, not missing-image placeholders */
+.rights-text {grid-column:1/-1; margin:.1rem 0; padding:.4rem .7rem; border-left:2px solid #baaa8e; background:transparent; font-size:.9em; max-width:100%}
+.rights-text p {margin:0; overflow-wrap:anywhere}
+.release-note {padding:.8rem 1rem;border:1px solid #baaa8e;border-radius:.3rem}
+.release-credit {display:block;font-size:.85em;overflow-wrap:anywhere;margin-top:.35em}
+.memory-word-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.memory-word-pair>div {padding:.7rem;border:1px solid #baaa8e;border-radius:.3rem;overflow-wrap:anywhere}
+.memory-word-pair small,.memory-word-pair strong {display:block}
+.memory-word-pair p {grid-column:1/-1;font-size:.8em;margin:0}
+
+.cp31-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.cp31-panel{border:1px solid #baaa8e;border-radius:8px;padding:.75rem;min-width:0}
+.cp31-panel small{font-weight:bold;display:block}
+.cp31-panel p{font-size:.9rem;margin:0;overflow-wrap:anywhere}
+.cp31-diagram{height:86px;position:relative;display:flex;align-items:center;justify-content:center;margin:.5rem auto;color:#115e65;max-width:200px}
+.cp31-diagram.arms span{position:absolute;font-size:.85rem;border-radius:6px;padding:.3rem .5rem;border:1px solid #115e65}
+.cp31-adam{left:2%;bottom:6px}.cp31-god{right:2%;top:6px}
+.arms.recorded .cp31-adam{top:6px;bottom:auto}.arms.recorded .cp31-god{bottom:6px;top:auto}
+.ford span{position:absolute;background:#115e65}
+.cp31-stem{height:62px;width:6px;left:39%;top:10px}.cp31-cross{width:29px;height:6px;left:39%;top:34px}.cp31-top{height:6px;width:42px;left:39%;top:10px}
+.ford.recorded .cp31-cross{height:19px;width:23px;background:none;border:5px solid #115e65;border-radius:50%;top:26px;left:39%}
+.vw{flex-direction:column;font-size:2rem;font-weight:700;line-height:.78}.vw.recorded{gap:10px}
+.cp31-caption{grid-column:1/-1;font-size:.8rem;margin:0}
+.cp31-reference{max-width:560px;margin:1rem auto}.cp31-reference img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain}.cp31-source-links{font-size:.9rem;overflow-wrap:anywhere}
+
+.entry [data-cp94g45-from-book="true"]{margin-block:1rem;max-width:100%;min-width:0}.entry [data-cp94g45-from-book] img{max-width:100%;height:auto;object-fit:contain}.entry [data-cp94g45-from-book] figure{min-width:0;overflow-wrap:anywhere}.entry [data-cp94g45-from-book] a{overflow-wrap:anywhere}.entry [data-cp94g45-from-book] .archive-grid,.entry [data-cp94g45-from-book].archive-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+
+.reader-end{max-width:980px;margin:auto;padding:2rem 5%;text-align:center;font: .9rem/1.55 system-ui,sans-serif}
+.reader-end p{margin:.7rem auto}
+.release-credit{display:block;font: .82rem/1.55 system-ui,sans-serif;margin-top:.65rem;overflow-wrap:anywhere}
+main,header{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Illustrated reader */
+html {scroll-padding-top:4.4rem}
+body .bookmark,body .return-links{display:flex;align-items:center;justify-content:space-between;gap:.8rem;font:600 .9rem/1.35 system-ui,sans-serif}
+body .bookmark{position:sticky;top:0;z-index:20;background:#fffaf0;border-bottom:1px solid #d6c8ad;box-shadow:0 3px 12px #14233912;padding:.95rem max(4vw,calc(50% - 445px))}
+.bookmark a{white-space:nowrap;text-decoration:none}
+.bookmark a:hover,.bookmark a:focus{text-decoration:underline}
+#location{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#172c49;font-weight:500}
+.bookmark span{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#b38b45;transform:scaleX(0);transform-origin:left}
+body .return-links{margin:2.5rem 0 1rem;padding-top:1rem;border-top:1px solid #c8d8d5}
+main .mandela-masthead-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.25rem}
+main .mandela-masthead img.lion{display:block;width:100%;border-radius:.35rem}
+main .mandela-masthead-copy>*{margin:.35rem 0}
+main .plate{display:block;max-width:690px;width:100%;margin:1.4rem auto;min-width:0;padding:0;border:0;background:transparent}
+main .plate>a{display:block;border-radius:5px;overflow:hidden}
+main .plate img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0}
+main .plate figcaption{display:block;margin:.55rem 0 0;color:#435567;font: .9rem/1.5 system-ui,sans-serif;text-align:center}
+main .plate figcaption b{display:block;margin-bottom:.2rem;font:italic 1.2rem/1.35 Georgia,serif;color:#162b46}
+main .portrait{max-width:235px}
+main .wrapper{max-width:540px}
+main .cabinet,main .dolly{max-width:610px}
+main .duck{max-width:330px}
+.hand-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem auto;max-width:820px}
+main .hand-pair .plate{margin:0}
+main .hand-pair .plate>a{aspect-ratio:1.8;background:#f4efe6;position:relative}
+main .hand-pair .plate img{width:100%;height:100%;object-fit:cover}
+main .hand-pair .engraving img{position:absolute;width:370%;height:auto;max-width:none;max-height:none;left:-98%;top:50%;transform:translateY(-40%)}
+main .more{margin:1rem 0 1.6rem;padding:.75rem 1rem;background:#f5f7f6;border-left:3px solid #30716f;font: .92rem/1.55 system-ui,sans-serif}
+main .more summary{cursor:pointer;color:#115e65;font-weight:600}
+main .closer{display:block;text-align:center;margin-bottom:1.5rem;font:.95rem/1.5 system-ui,sans-serif}
+main .perception{max-width:680px;margin:2rem auto}
+main .perception h3{text-align:center}
+@media(max-width:640px){main .mandela-masthead-inner,.hand-pair{grid-template-columns:1fr}body .bookmark{font-size:.8rem;gap:.6rem}main .hand-pair .plate{max-width:440px;margin:auto}main .mandela-list{padding-left:1.1rem}}
+@media print{body .bookmark,body .return-links{display:none}}
