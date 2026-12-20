@@ -1,0 +1,11 @@
+main .entrance-spread{display:block}
+main .entrance-spread>.entrance-choices{margin:2rem auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem}
+main header#book-cover{background:transparent;padding:0}
+main figure.time-cover{max-width:900px;margin:0 auto 2rem;background:#101f40;box-shadow:0 9px 25px #07163330}
+main .time-cover a,main .time-cover img,main .biblical-banner img{display:block;width:100%;height:auto;max-height:none}
+main .time-cover figcaption{box-sizing:border-box;margin:0;padding:1.3rem .6rem;max-width:100%;border-top:3px solid #d3a24c;text-align:center;color:#fff9ed;font:normal clamp(1.65rem,4vw,2.9rem)/1.15 Georgia,serif}
+main .time-cover figcaption strong{font-weight:400}
+main .time-cover em{display:block;color:#ffdb92;font-size:.7em;margin:.18em 0 .55em}
+main .time-cover span{display:block;font: .93rem/1.4 system-ui,sans-serif;letter-spacing:.08em}
+main figure.biblical-banner{max-width:700px;margin:1.5rem auto}
+main .biblical-banner figcaption{text-align:center}
