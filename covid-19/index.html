@@ -62,9 +62,21 @@
 .body .plates.pair .figure{min-width:0;max-width:calc(50% - 6px)}.body .plates.pair .figure img{max-width:100%;max-height:440px}
 .body .plates+aside{margin:.6em auto 1.65em;max-width:34rem;white-space:normal;line-height:1.45;font-size:15px;text-wrap:pretty}
 @media(max-width:620px){.body .plates.pair .figure{max-width:100%}}
-header .return-site{background:#ffdf93;color:#172e31;padding:9px 14px;border-radius:6px;font:650 14px/1.35 system-ui,sans-serif;letter-spacing:normal}
-header .return-site:hover{background:#ffd06a;text-decoration:underline}
+.return-site{display:inline-block;text-decoration:none;background:#ffdf93;color:#172e31;padding:9px 14px;border-radius:6px;font:650 14px/1.35 system-ui,sans-serif;letter-spacing:normal}
+.return-site:hover{background:#ffd06a;text-decoration:underline}
 @media(max-width:620px){header{display:grid;grid-template-columns:1fr auto;gap:12px 6px}header .return-site{grid-area:1 / 1 / 2 / 3;justify-self:start}header nav{gap:9px}}
+@media screen{
+html{scroll-padding-top:76px}
+header{position:sticky;top:0;z-index:10;background:#f8f6ef;padding:12px 0}
+progress{z-index:11;pointer-events:none}
+footer{flex-wrap:wrap}
+@media(max-width:620px){
+ html{scroll-padding-top:104px}
+ header{padding:8px 0;row-gap:5px}
+ header .return-site{justify-self:center}
+ footer{justify-content:center}
+}
+}
 </style>
 <header><a href="#home">Robin Kommer</a><nav><a href="#contents">Contents</a><a href="#search">Search</a></nav><a class="return-site" href="/#research">← Back to main website</a></header>
 <main><section id="shelf"><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p>
@@ -72,7 +84,7 @@ header .return-site:hover{background:#ffd06a;text-decoration:underline}
 <div class="entry"><a class="btn" href="#01">Begin reading &nbsp; →</a><a href="#contents">Explore chapters</a></div></div>
 <section id="contents"><div class="bar"><h2>Contents</h2><input id="query" type="search" placeholder="Search the book" aria-label="Search the book"></div><p class="note">This working edition brings together 19 chapters. The numbering follows the manuscript as it develops. Open “Images in this chapter” to jump to an illustration or screenshot, then select it to see it at full size. Some personal accounts and case material remain under review.</p><div id="list"></div></section></section>
 <article class="reading" hidden><progress max="100" value="0" aria-label="Reading progress"></progress><div class="tools"><a href="#contents">← All chapters</a><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button onclick="print()">Print</button></div><div id="page"></div></article></main>
-<footer><span>© Robin Kommer &nbsp; · &nbsp; 21 December 2026</span><a href="#home">Back to cover ↑</a></footer>
+<footer><a class="return-site" href="/#research">← Back to main website</a><span>© Robin Kommer &nbsp; · &nbsp; 21 December 2026</span><a href="#home">Back to cover ↑</a></footer>
 <script>
 const book=[];</script>
 <script src="chapters/01.js"></script>
