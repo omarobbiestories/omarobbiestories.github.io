@@ -5,6 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oma Robbie Stories | Creative Works by Robin K</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .home-page .home-research-feature.covid-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2rem);
+      padding: clamp(1rem, 2.4vw, 1.75rem);
+    }
+    .covid-feature .cover-link, .covid-feature .cover-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.65rem;
+    }
+    .covid-feature .read-link { display: inline-block; margin-top: 0.7rem; }
+    @media (max-width: 700px) {
+      .home-page .home-research-feature.covid-feature { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 
 <body class="home-page">
@@ -39,10 +58,15 @@
 
     <section class="home-section" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research &amp; Perspectives</h2>
-      <div class="home-research-feature">
-        <h3><a href="/covid-19/">COVID-19 — A System Under Scrutiny</a></h3>
-        <p>Evidence, Ethics, Human Rights and Accountability · Robin Kommer</p>
-        <a href="/covid-19/#contents">Read the working edition →</a>
+      <div class="home-research-feature covid-feature">
+        <a class="cover-link" href="/covid-19/">
+          <img src="/covid-19/the-human-cost.webp" width="1670" height="942" alt="The Human Cost — AI-generated cover illustration for COVID-19 — A System Under Scrutiny" />
+        </a>
+        <div>
+          <h3><a href="/covid-19/">COVID-19 — A System Under Scrutiny</a></h3>
+          <p>Evidence, Ethics, Human Rights and Accountability · Robin Kommer</p>
+          <a class="read-link" href="/covid-19/#contents">Read the working edition →</a>
+        </div>
       </div>
       <a href="/mandela/" class="card home-research-card">
         <img src="images/mandela-lion-lamb.jpg" alt="Mandela Effect" width="1536" height="1024" loading="lazy" />

@@ -54,7 +54,9 @@
 .body .plates{margin:1.2em auto .45em;align-items:center}
 .body .plates .figure{width:fit-content;max-width:100%}
 .body .plates .figure img{display:block;width:auto;height:auto;max-width:min(350px,76vw);max-height:min(315px,45vh);object-fit:contain}
-.body .plates .figure img[src^="figure-"],.body .plates .figure img[src="plates/19-51-0.webp"]{max-width:min(490px,84vw);max-height:min(400px,50vh)}
+.body .plates .figure img[src="figure-27-2.webp"]{max-width:min(490px,84vw);max-height:min(400px,50vh)}
+.body .plates .figure img:is([src^="figure-08-"],[src^="figure-15-"],[src="plates/19-51-0.webp"],[src="plates/10-69-0.webp"]){max-width:100%;max-height:850px}
+@media print{.body .plates .figure img:is([src^="figure-08-"],[src^="figure-15-"],[src="plates/19-51-0.webp"],[src="plates/10-69-0.webp"]){max-height:65vh}}
 .body .plates .figure img[src="plates/04-104-0.webp"]{max-width:min(210px,56vw);max-height:220px}
 .body .plates .figure img[src="plates/04-129-0.webp"]{max-width:min(290px,71vw);max-height:250px}
 .body .plates.pair .figure img{max-width:min(275px,40vw);max-height:255px}
