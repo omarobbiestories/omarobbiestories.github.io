@@ -53,17 +53,20 @@
 /* The reading column stays focused on the text. The link opens the original. */
 .body .plates{margin:1.2em auto .45em;align-items:center}
 .body .plates .figure{width:fit-content;max-width:100%}
-.body .plates .figure img{display:block;width:auto;height:auto;max-width:min(350px,76vw);max-height:min(315px,45vh);object-fit:contain}
-.body .plates .figure img[src="figure-27-2.webp"]{max-width:min(490px,84vw);max-height:min(400px,50vh)}
+.body .plates .figure img{display:block;width:auto;height:auto;max-width:min(560px,100%);max-height:600px;object-fit:contain}
+.body .plates .figure img[src="figure-27-2.webp"]{max-width:min(560px,100%);max-height:520px}
 .body .plates .figure img:is([src^="figure-08-"],[src^="figure-15-"],[src="plates/19-51-0.webp"],[src="plates/10-69-0.webp"]){max-width:100%;max-height:850px}
 @media print{.body .plates .figure img:is([src^="figure-08-"],[src^="figure-15-"],[src="plates/19-51-0.webp"],[src="plates/10-69-0.webp"]){max-height:65vh}}
-.body .plates .figure img[src="plates/04-104-0.webp"]{max-width:min(210px,56vw);max-height:220px}
-.body .plates .figure img[src="plates/04-129-0.webp"]{max-width:min(290px,71vw);max-height:250px}
-.body .plates.pair .figure img{max-width:min(275px,40vw);max-height:255px}
+.body .plates .figure img[src="plates/04-104-0.webp"]{max-width:min(360px,100%);max-height:380px}
+.body .plates .figure img[src="plates/04-129-0.webp"]{max-width:min(460px,100%);max-height:420px}
+.body .plates.pair .figure{min-width:0;max-width:calc(50% - 6px)}.body .plates.pair .figure img{max-width:100%;max-height:440px}
 .body .plates+aside{margin:.6em auto 1.65em;max-width:34rem;white-space:normal;line-height:1.45;font-size:15px;text-wrap:pretty}
-@media(max-width:620px){.body .plates.pair .figure img{max-width:min(260px,69vw)}}
+@media(max-width:620px){.body .plates.pair .figure{max-width:100%}}
+header .return-site{background:#ffdf93;color:#172e31;padding:9px 14px;border-radius:6px;font:650 14px/1.35 system-ui,sans-serif;letter-spacing:normal}
+header .return-site:hover{background:#ffd06a;text-decoration:underline}
+@media(max-width:620px){header{display:grid;grid-template-columns:1fr auto;gap:12px 6px}header .return-site{grid-area:1 / 1 / 2 / 3;justify-self:start}header nav{gap:9px}}
 </style>
-<header><a href="#home">Robin Kommer</a><nav><a href="#contents">Contents</a><a href="#search">Search</a></nav></header>
+<header><a href="#home">Robin Kommer</a><nav><a href="#contents">Contents</a><a href="#search">Search</a></nav><a class="return-site" href="/#research">← Back to main website</a></header>
 <main><section id="shelf"><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p>
 <figure><a href="the-human-cost.webp" target="_blank" rel="noopener"><img src="the-human-cost.webp" width="1670" height="942" alt="A fractured clock above a closed business, a child being swabbed, an older person at a window and an empty playground."></a><figcaption><em>The Human Cost</em> &nbsp; · &nbsp; AI-generated illustration</figcaption></figure>
 <div class="entry"><a class="btn" href="#01">Begin reading &nbsp; →</a><a href="#contents">Explore chapters</a></div></div>
