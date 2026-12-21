@@ -77,14 +77,58 @@ footer{flex-wrap:wrap}
  footer{justify-content:center}
 }
 }
+.hero .intro{margin-bottom:10px}.byline{margin:0 auto 24px;font:500 17px/1.5 system-ui;color:#40585b}.byline strong{display:block;color:#813e23;margin-top:5px}
+#pages{border:none;border-radius:6px;background:#183f41;color:white;padding:9px 10px;font:600 15px/1.4 system-ui;max-width:100%;cursor:pointer}
+header{width:100%;padding:10px max(5%,(100% - 1160px)/2);gap:10px;flex-wrap:wrap}
+.pageflag{display:block;clear:both;font:600 14px/1.4 system-ui;color:#824528;letter-spacing:.025em;border-top:1px solid #cbc7bb;padding-top:8px;margin:32px 0 14px;break-after:avoid}
+.pageflag+h2{margin-top:12px}
+span.pageflag{display:inline-block;border:none;margin:0 4px;padding:2px 6px;border-radius:4px;background:#ede9dd;vertical-align:middle}
+.cv{display:inline;color:#145c60!important;text-underline-offset:3px;font-weight:600;cursor:pointer}
+#cvlist{margin-top:24px}.sourceRow{padding:12px 0;border-top:1px solid #cdd7cf}.sourceRow a{display:inline-block;margin-right:12px}
+#outline details,#sources{padding:14px 0}
+dialog{color:inherit;background:#fcfaf4;border:none;border-radius:12px;width:min(560px,94vw);padding:22px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#071b20e8}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:1.65rem;margin:12px 0 8px}dialog button{min-height:44px;min-width:44px}dialog nav{justify-content:center;gap:8px;flex-wrap:wrap}
+#viewer{width:fit-content;max-width:96vw;max-height:96vh;max-height:96dvh;padding:10px}
+#viewer nav{margin:0 auto 10px}#viewer div{overflow:auto;max-height:calc(94vh - 92px);max-height:calc(94dvh - 92px);max-width:calc(96vw - 20px);overscroll-behavior:contain}
+#viewer img{display:block;margin:auto;max-width:100%;max-height:calc(94vh - 92px);max-height:calc(94dvh - 92px);object-fit:contain}
+#viewer button:last-child,#sourceClose{background:#183f41;color:white}
+#sourceClose{float:right}#sourceTitle{clear:both;padding-top:12px}#sourceLinks a{display:block;padding:7px 0}
+.chart{display:block;margin:24px auto 10px;width:100%;max-width:690px;padding:0;border:0;cursor:zoom-in;background:transparent}.chart img{width:100%;height:auto;display:block}
+.chart:hover{outline:2px solid #29726d}.chartnote{font:14px/1.45 system-ui;color:#4a6061;text-align:center;margin-bottom:20px}
+#page nav{flex-wrap:wrap}.reading h1,.hero h1,nav a,.row strong{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #b26824;outline-offset:3px}
+@media(max-width:800px){
+header{display:grid;grid-template-columns:1fr auto;gap:7px;padding:7px 4%}
+header .return-site{grid-area:1/1;justify-self:start;font-size:13px;padding:10px 8px}
+header nav{grid-area:1/2;font-size:14px;gap:10px}
+header>a:first-child{font-size:18px}
+#pages{justify-self:end;padding:9px;font-size:14px}
+header:has(#pages[hidden])>a:first-child{grid-column:1/3;text-align:center}
+.tools button{min-height:44px;min-width:44px}.tools{gap:6px}.tools a{font-size:14px}
+.reading h1{font-size:clamp(30px,8vw,40px)}.byline{font-size:15px}.hero h1{font-size:clamp(32px,9.6vw,48px)}
+.body .scroll{max-width:100%;overflow-x:auto}.body th,.body td{min-width:106px}
+.body .plates .figure{min-width:0}.body .plates .figure img{min-width:0}
+#page nav{font-size:14px;gap:10px}#page nav a{padding:8px 0}
+footer{flex-direction:column;gap:13px}footer .return-site{order:-1}
+}
+@media(max-width:370px){header nav{font-size:12px;gap:7px}header .return-site{font-size:12px;padding:10px 6px}.tools{gap:4px}.tools button{padding:8px}.tools a{font-size:13px}}
+@media print{dialog,.chartnote{display:none}.chart{break-inside:avoid}}
+header>a:first-child{font:600 15px/1.35 system-ui;letter-spacing:0;color:#365756}
+#viewer{width:min(96vw,1250px)}#viewer div{width:100%}
+.sourceRow:target{background:#ffedc8}
+@media(max-width:800px){header>a:first-child{font-size:14px}}
 </style>
-<header><a href="#home">Robin Kommer</a><nav><a href="#contents">Contents</a><a href="#search">Search</a></nav><a class="return-site" href="/#research">← Back to main website</a></header>
-<main><section id="shelf"><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p>
+<header><a href="#home">Robin Kommer</a><select hidden id="pages" aria-label="Go to manuscript page"></select><nav><a href="#contents">Contents</a><a href="#search">Search</a></nav><a class="return-site" href="/#research">← Back to main website</a></header>
+<main><section id="shelf"><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p><p class="byline">An independent scientific and humanitarian investigation<strong>Robin Kommer</strong></p>
 <figure><a href="the-human-cost.webp" target="_blank" rel="noopener"><img src="the-human-cost.webp" width="1670" height="942" alt="A fractured clock above a closed business, a child being swabbed, an older person at a window and an empty playground."></a><figcaption><em>The Human Cost</em> &nbsp; · &nbsp; AI-generated illustration</figcaption></figure>
 <div class="entry"><a class="btn" href="#01">Begin reading &nbsp; →</a><a href="#contents">Explore chapters</a></div></div>
-<section id="contents"><div class="bar"><h2>Contents</h2><input id="query" type="search" placeholder="Search the book" aria-label="Search the book"></div><p class="note">This working edition brings together 19 chapters. The numbering follows the manuscript as it develops. Open “Images in this chapter” to jump to an illustration or screenshot, then select it to see it at full size. Some personal accounts and case material remain under review.</p><div id="list"></div></section></section>
+<section id="contents"><div class="bar"><h2>Contents</h2><input id="query" type="search" placeholder="Search the book" aria-label="Search the book"></div><p class="note">This working edition brings together 19 chapters. The numbering follows the manuscript as it develops. Open “Images in this chapter” to jump to an illustration or screenshot, then select it to see it at full size. Choose a manuscript page at the top of a chapter or select a CV reference for a source description. Page numbers follow the working manuscript and may skip unpublished pages. Some personal accounts and case material remain under review.</p><div id="list"></div></section></section>
 <article class="reading" hidden><progress max="100" value="0" aria-label="Reading progress"></progress><div class="tools"><a href="#contents">← All chapters</a><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button onclick="print()">Print</button></div><div id="page"></div></article></main>
 <footer><a class="return-site" href="/#research">← Back to main website</a><span>© Robin Kommer &nbsp; · &nbsp; 21 December 2026</span><a href="#home">Back to cover ↑</a></footer>
+<dialog id="viewer" aria-label="Enlarged illustration"><nav><button id="smaller" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="larger" aria-label="Zoom in">+</button><button class="dismiss">Close ×</button></nav><div><img alt=""></div></dialog>
+<dialog id="sourceCard" aria-labelledby="sourceTitle"><button class="dismiss" id="sourceClose">Close ×</button><div class="k">Source note</div><h2 id="sourceTitle"></h2><p id="sourceInfo"></p><div id="sourceLinks"></div></dialog>
 <script>
 const book=[];</script>
 <script src="chapters/01.js"></script>
@@ -115,12 +159,147 @@ book.push(...endings);
 const txt=book.map(([n,title,a,b])=>{const e=document.createElement('template');e.innerHTML=a+b;return (n+' '+title+' '+e.content.textContent).toLowerCase()});
 function list(){const q=field.value.trim().toLowerCase();$('#list').innerHTML=book.map(([n,t],i)=>txt[i].includes(q)?'<a class="row" href="#'+n+'"><span>'+(n.length>2?'✦':n)+'</span><strong>'+t+'</strong> →</a>':'').join('')||'<p>No matches. Try another word or clear your search.</p>'}
 field.oninput=list;
-let size=innerWidth<741?18:20;function resize(x){size=Math.max(15,Math.min(30,size+x));article.style.setProperty('--size',size+'px')}
+let size=innerWidth<741?18:20;function resize(x){size=Math.max(15,Math.min(30,size+x));article.style.setProperty('--size',size+'px');track()}
 $('#sm').onclick=()=>resize(-1);$('#lg').onclick=()=>resize(1);
-function progress(){$('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}
+const proof={"01":{"1":[0,0],"2":[8,25],"3":[17,56],"4":[24,47],"5":[28,28],"6":[36,0],"7":[43,22],"8":[55,0],"9":[72,56],"10":[81,30],"11":[86,0],"12":[102,0],"13":[119,0]},"02":{"1":[0,0],"2":[8,63],"3":[21,0],"4":[27,0],"5":[37,35],"6":[47,0],"7":[56,26],"8":[61,0],"9":[68,0],"10":[79,0],"11":[87,0],"12":[97,0],"13":[110,0],"14":[122,0],"15":[132,0],"16":[142,0],"17":[153,0],"18":[164,0]},"03":{"1":[0,0],"2":[8,0],"3":[15,0],"4":[22,0],"5":[31,0],"6":[38,0],"7":[49,58],"8":[55,144],"9":[66,0],"10":[77,25],"11":[84,78],"12":[91,47],"13":[98,0],"14":[106,0],"15":[113,0],"16":[125,0],"17":[135,43],"18":[142,0],"19":[149,0],"20":[158,0],"21":[173,0],"22":[185,0],"23":[203,0],"24":[227,0]},"04":{"1":[0,0],"2":[6,34],"3":[17,0],"4":[29,0],"5":[37,0],"6":[38,0],"7":[48,0],"8":[59,25],"9":[67,27],"10":[76,0],"11":[85,0],"12":[88,0],"13":[96,0],"14":[104,0],"15":[112,0],"16":[118,0],"17":[126,0],"18":[134,0],"19":[140,0],"20":[147,0],"21":[155,0],"22":[161,0],"23":[174,0],"24":[181,0],"25":[194,0],"26":[204,0],"27":[213,0],"28":[230,0],"29":[250,0],"30":[277,0]},"05":{"1":[0,0],"2":[8,46],"3":[18,0],"4":[23,69],"5":[30,0],"6":[36,0],"7":[43,0],"8":[49,0],"9":[56,0],"10":[63,0],"11":[69,0],"12":[85,0],"13":[99,23],"14":[105,0],"15":[112,0],"16":[133,0]},"06":{"1":[0,0],"2":[9,0],"3":[17,27],"4":[28,41],"5":[37,24],"6":[44,0],"7":[52,0],"8":[60,62],"9":[70,37],"10":[75,87],"11":[76,0],"12":[84,37],"13":[94,0],"14":[100,0],"15":[114,0],"16":[127,0],"17":[133,0],"18":[139,0],"19":[145,0],"20":[151,0],"21":[157,0],"22":[177,0],"23":[199,0]},"07":{"1":[0,0],"2":[8,0],"3":[17,0],"4":[26,0],"5":[36,34],"6":[47,52],"7":[57,0],"8":[69,0],"9":[75,0],"10":[80,0],"11":[87,32],"12":[94,0],"13":[113,0],"14":[131,0]},"08":{"1":[0,0],"2":[9,59],"3":[19,15],"4":[29,2],"5":[35,0],"6":[48,0],"7":[57,0],"8":[65,141],"9":[76,0],"10":[86,66],"11":[95,55],"12":[106,16],"13":[111,110],"14":[127,0],"15":[140,0],"16":[156,16],"17":[180,16]},"09":{"1":[0,0],"2":[6,0],"3":[13,0],"4":[20,0],"5":[30,0],"6":[36,0],"7":[42,0],"8":[49,0],"9":[54,0],"10":[65,0],"11":[68,0],"12":[75,0],"13":[82,0],"14":[88,0],"15":[97,0],"16":[111,0],"17":[115,0],"18":[120,0],"19":[128,0],"20":[134,0],"21":[139,0],"22":[153,27],"23":[164,0],"24":[187,0],"25":[217,0]},"10":{"1":[0,0],"2":[6,0],"3":[10,0],"4":[14,0],"5":[22,0],"6":[28,0],"7":[35,0],"8":[47,0],"9":[53,120],"10":[60,0],"11":[67,0],"12":[77,0],"13":[84,0],"14":[90,0],"15":[95,0],"16":[101,0],"17":[106,0],"18":[113,0],"19":[119,0],"20":[130,0],"21":[137,0],"22":[142,0],"23":[150,0],"24":[154,0],"25":[163,0],"26":[171,0],"27":[177,57],"28":[178,0],"29":[183,0],"30":[189,0],"31":[197,0],"32":[204,0],"33":[209,0],"34":[237,0],"35":[265,0],"36":[275,0],"37":[291,0],"38":[306,0],"39":[322,0],"40":[337,0],"41":[351,0],"42":[366,0]},"11":{"1":[0,0],"2":[4,0],"3":[11,0],"4":[19,0],"5":[24,0],"6":[30,0],"7":[37,0],"8":[44,0],"9":[50,0],"10":[58,0],"11":[65,0],"12":[74,0],"13":[80,0],"14":[86,0],"15":[88,0],"16":[115,0]},"12":{"1":[0,0],"2":[7,0],"3":[14,0],"4":[22,0],"5":[30,0],"6":[38,0],"7":[46,0],"8":[53,0],"9":[64,0],"10":[77,0],"11":[85,0],"12":[95,0],"13":[102,0],"14":[111,0],"15":[121,0],"16":[131,0],"17":[136,0],"18":[143,0],"19":[150,0],"20":[158,0],"21":[165,0],"22":[174,0],"23":[195,0]},"13":{"1":[0,0],"2":[3,0],"3":[10,0],"4":[16,0]},"15":{"1":[0,0],"2":[8,48],"3":[18,0],"4":[23,0],"5":[32,32],"6":[43,0],"7":[56,0],"8":[64,0],"9":[70,0],"10":[82,0],"11":[93,0],"12":[112,0],"13":[117,0],"14":[125,0],"15":[131,0],"16":[138,0],"17":[146,0],"18":[153,0],"19":[163,0],"20":[174,0],"21":[199,0],"22":[218,0]},"16":{"1":[0,0],"2":[7,0],"3":[11,0],"4":[21,0],"5":[29,0],"6":[36,0],"7":[45,0],"8":[58,0],"9":[65,0],"10":[80,0]},"19":{"1":[0,0],"2":[8,0],"3":[16,0],"4":[21,0],"5":[37,0],"6":[47,0],"7":[52,0]},"22":{"1":[0,0],"2":[4,0],"3":[16,0],"4":[22,0],"5":[26,0]},"25":{"1":[0,0],"2":[10,0],"3":[25,0],"4":[35,0],"5":[45,0],"6":[56,0],"7":[66,0],"8":[79,0],"9":[89,0],"10":[99,0],"11":[107,0]},"27":{"1":[0,0],"2":[4,0],"3":[11,0],"4":[16,0],"5":[26,0],"6":[35,0],"7":[38,0],"8":[47,0],"9":[60,0],"10":[68,0],"11":[78,0],"12":[88,0],"13":[95,0],"14":[103,0],"15":[111,0],"16":[118,0],"17":[129,0],"18":[134,0],"19":[142,0],"20":[150,0],"21":[159,0],"22":[168,0],"23":[174,0],"24":[181,0],"25":[188,0],"26":[198,0],"27":[210,0],"28":[224,0],"29":[235,0],"30":[246,0],"31":[257,0],"32":[268,0],"33":[282,0],"34":[295,0],"35":[305,0],"36":[317,0],"37":[327,0],"38":[337,0],"39":[351,0],"40":[366,0],"42":[376,0],"43":[386,0],"44":[394,0],"45":[403,0],"46":[411,0],"47":[423,0],"48":[432,0]}},labels={"CV001": "Childhood vaccination paper, extended edition", "CV002": "Childhood vaccination paper, second version", "CV003": "Australian letter about economic pressure", "CV004": "Commentary on boosters and immunity", "CV005": "Correspondence about mandates", "CV006": "Pfizer batch analysis", "CV007": "Vaccination commentary", "CV008": "Tasmanian nurses and midwives", "CV010": "Healthcare worker objection letter", "CV013": "Pregnancy safety study by Shimabukuro and colleagues", "CV014": "SDA delegation on vaccine hesitancy", "CV015": "TGA report of 21 August 2021", "CV016": "FactCheck.org discussion of the Nuremberg Code", "CV017": "September 2021 compilation of TGA material", "CV018": "US booster statement", "CV019": "NSW Supreme Court challenge", "CV023": "Western Australian vaccination requirements and FAQs", "CV025": "Victorian mandatory vaccination directions", "CV026": "Kelly Wong’s independent review", "CV027": "Concerned Lawyers Network material", "CV029": "TGA report of 30 August 2021", "CV030": "Healthcare workers’ action plan", "CV032": "Clinical trial neurological event material", "CV033": "Ahpra position statement, March 2021", "CV034": "ABC campaign suggestions", "CV035": "Employer letter", "CV036": "US employee vaccination questionnaire", "CV039": "CDC excipient information", "CV040": "Submission on Australia’s draft digital identity proposal", "CV042": "United Nations Agenda 21", "CV044": "AustraliaOne policy objections", "CV046": "Australian national action plan", "CV049": "Commentary questioning mainstream media", "CV060": "Social media commentary about the World Bank", "CV061": "World Bank document PAD4185, cover", "CV062": "World Bank project closing date", "CV063": "World Bank vaccination targets", "CV064": "World Bank and AIIB financing", "CV065": "Pregnancy analysis by Brock and Thornley", "CV066": "ResearchGate entry for Brock and Thornley", "CV067": "Historical VAERS reporting chart", "CV068": "Commentary on neurological concerns", "CV069": "Vermont hospitalisation and mortality report", "CV071": "TGA material from September and October 2021", "CV072": "ABC report on Sweden, Denmark and Moderna", "CV074": "Report of a death", "CV075": "Further reporting of the same death", "CV076": "Allegations about injury reporting in Israel", "CV079": "Online ivermectin meta-analysis", "CV080": "Commentary on DNA geometry", "CV081": "Report of cancer complications", "CV082": "Panel on shedding and variants", "CV083": "Report on ivermectin in India", "CV085": "Pfizer paediatric formulation", "CV086": "Mask filtration infographic", "CV087": "Respiratory protective equipment", "CV088": "Media report on chemicals in masks", "CV090": "Autopsy presentation", "CV091": "Interview about ivermectin", "CV094": "Spike protein commentary", "CV096": "Booster commentary", "CV097": "The Light and Instagram removal", "CV098": "NZDSOS material on alleged magnetism", "CV101": "TGA safety report search, 24 June", "CV102": "TGA safety report figures, 24 June", "CV103": "TGA safety report heading, 24 June", "CV104": "Pharmaceutical industry financing", "CV105": "COVID testing patent screenshot", "CV106": "Pfizer financial commentary, second quarter of 2021", "CV107": "Australian aged care vaccination", "CV108": "Services Australia medical information", "CV109": "Israeli infections and boosters", "CV111": "Claims based on blood microscopy", "CV112": "Commentary on Japanese contamination reports", "CV113": "NSW Health information on unpaid leave", "CV115": "Pharmaceutical company history", "CV117": "COVID-19 commentary", "CV118": "Autoimmune conditions following vaccination", "CV119": "Thyroid dysfunction following vaccination", "CV120": "Medical exemption discussion guide", "CV121": "La Quinta Columna material", "CV122": "AVN human rights submission", "CV126": "Defiant America report", "CV128": "Canberra strike announcement", "CV131": "Victoria Against the Mandate material", "CV132": "Healthcare worker protest photograph", "CV133": "European Health Parliament campaign", "CV134": "Childhood vaccination and pharmaceutical interests", "CV137": "OpenVAERS dashboard, September", "CV138": "Earlier OpenVAERS social media post", "CV139": "Know the Heart Risks 4 Kids", "CV140": "COVID-19 vaccination questions and answers", "CV141": "Electron microscopy claims about vaccine contents", "CV142": "Australian adverse event notice, 18 October 2021", "CV144": "International vaccination mandates", "CV145": "The Independent article preview", "CV146": "Commentary on ownership in 2030", "CV147": "Claims about genetic modification", "CV148": "Attributed quotation on media influence", "CV149": "US patent 11107588 B2", "CV150": "NSW Police lockdown enforcement", "CV151": "Historical graphic on lobotomy", "CV152": "Image of apparent nasal sampling", "CV153": "Queensland restrictions at the 80 per cent threshold", "CV163": "The Exposé article on three studies", "CV166": "RT news report on WHO mortality projections", "CV168": "Commentary on coercion and the Nuremberg Code", "CV170": "Media ownership graphic", "CV172": "Commentary about Pope Francis and the Great Reset", "CV174": "Pandemic planning allegations", "CV177": "Exchange between Rand Paul and Xavier Becerra", "CV178": "9News report on Queensland Bunnings clinics", "CV179": "9News report on the Million Dollar Vax campaign", "CV180": "Pandemic amnesty article", "CV182": "CNN and Sesame Street vaccination coverage", "CV183": "Historical commentary on medical institutions", "CV184": "US senator’s roundtable", "CV185": "Expert panel announcement", "CV186": "Facebook boycott announcement", "CV192": "Operation Sea-Spray", "CV193": "Holmesburg Prison experiments", "CV196": "Experiments in Puerto Rico", "CV198": "Project MK-Ultra", "CV200": "Tuskegee syphilis study graphic", "CV204": "Open letter by Larry Kramer", "CV207": "Derren Brown shopping centre demonstration", "CV208": "Headline on individual rights attributed to Anthony Fauci", "CV209": "Lithuanian COVID passes and family life", "CV210": "Australian draft digital identity consultation", "CV211": "Same Fear, Different Year graphic", "CV212": "Handwritten claims about natural remedies", "CV213": "Sunday People report on vaccination incentives", "CV214": "Open letter attributed to NSW police officers", "CV215": "Allegations concerning polio and malaria programmes", "CV217": "Satire about mainstream media", "CV222": "2017 report on an anticipated infectious disease outbreak", "CV224": "Vaccination resistance in Aceh", "CV227": "Pfizer executive comments on regular vaccination", "CV230": "Israeli People’s Committee report and summary", "CV231": "Daily Mail preview about a Moderna trial volunteer", "CV232": "Oxford hydroxychloroquine correspondence", "CV233": "COVID-19 restrictions satire", "CV235": "Michigan breakthrough infection headline", "CV237": "Article alleging a rise in miscarriages", "CV238": "The Daily Expose miscarriage claim", "CV239": "Claims about swab fibres", "CV240": "Pfizer paediatric formulation", "CV241": "Mask filtration infographic", "CV242": "FLCCC I-MASK+ protocol from the Delta period", "CV243": "FDA Comirnaty vial composition table", "CV244": "Paper on childhood COVID-19 vaccination", "CV246": "Quercetin and lung antioxidants in mice with influenza", "CV247": "Report concerning a parent’s vaccination decision", "CV249": "Public discussion about mRNA technology", "CV250": "European adverse event reporting", "CV251": "Commentary on waning protection", "CV252": "Ivermectin and childhood vaccination post", "CV253": "Spike protein presentation", "CV254": "Our Voices Matter testimony", "CV256": "US Senate livestream about federal mandates", "CV257": "Panel on mandates and reported injuries", "CV261": "Online claims about the Lock Step scenario", "CV262": "Presentation on treatment approaches", "CV263": "Vaccination commentary", "CV266": "Handwritten chronology of fear", "CV267": "Claims about Facebook fact-checker funding", "CV268": "Jamaican prime minister’s pandemic remarks", "CV269": "Reporting on ivermectin use in Indian states", "CV270": "Report on the workforce crisis", "CV271": "Uttar Pradesh media claim", "CV273": "Nuremberg Code and UNESCO declaration", "CV274": "Presentation on planning and policy", "CV281": "Australian report concerning professional suspension", "CV282": "LifeSite pandemic commentary", "CV284": "Comparison graphic", "CV285": "Digital Transformation Agency draft guide", "CV286": "Before It’s News preview on Canadian protests", "CV288": "Police intervention at a protest", "CV289": "Public gatherings and healthcare workers", "CV290": "Kaiser Permanente campaign", "CV291": "New York Post report on New York firehouses", "CV292": "Perth healthcare worker protests", "CV293": "Melbourne protest reporting", "CV294": "Retrospective pandemic graphic", "CV295": "Melbourne police restraint footage", "CV297": "Commentary on pharmaceutical and technology companies", "CV310": "Bat coronavirus research grant", "CV315": "Interview challenging pandemic policy", "CV317": "Follow the science graphic", "CV318": "Illustration on obedience", "CV319": "Attributed quotation about individual freedom", "CV320": "Commentary about trust in science", "CV322": "Censorship quotation", "CV327": "Commentary on the freedom to criticise authority", "CV332": "Censorship and dissent", "CV339": "Graphic about coercive control", "CV344": "Independent commentary", "CV348": "Coronavirus press conference", "CV351": "Attributed quotation on historical memory", "CV355": "Material attributed to George Orwell", "CV357": "Collective resistance and professional action", "CV360": "Mask and vaccination mandates", "CV362": "Television news production", "CV363": "Protest slogan", "CV364": "Illustration of pandemic fatigue", "CV370": "Ben Garrison cartoon, A Dose of Deviltry", "CV373": "Political authority and vaccination", "CV374": "Satirical graphic", "CV378": "Vaccination pressure and testimony", "CV379": "Fresh air and face coverings", "CV387": "Online claims about homemade quinine", "CV388": "AAP FactCheck on the grapefruit recipe"};
+const pick=$('#pages'),viewer=$('#viewer'),photo=$('#viewer img'),panel=$('#sourceCard'),box=$('#viewer div');
+let markers=[],sourceMap={},lastFocus;
+function topSpace(){
+ const height=$('header').offsetHeight+10;
+ document.documentElement.style.scrollPaddingTop=height+'px';return height
+}
+function track(){
+ if(!markers.length||pick.hidden)return;
+ const y=$('header').offsetHeight+18;
+ let cur=markers[0];
+ for(let m of markers){if(m.getClientRects().length&&m.getBoundingClientRect().top<=y)cur=m}
+ if(cur)pick.value=cur.dataset.num
+}
+function goPage(num){
+ const m=markers.find(m=>m.dataset.num==num);if(!m)return;
+ const d=m.closest('details');if(d)d.open=true;
+ const offset=topSpace(),refs=page.querySelector('#sources');
+ if(refs&&!refs.open&&m.getBoundingClientRect().top+scrollY>document.documentElement.scrollHeight-innerHeight+offset)refs.open=true;
+ m.scrollIntoView();pick.value=num;requestAnimationFrame(track)
+}
+pick.onchange=()=>{const n=page.dataset.chapter;history.replaceState(null,'','#'+n+'-p'+pick.value);goPage(pick.value)};
+window.addEventListener('resize',()=>{topSpace();track()});
+function place(el,l,m){
+ if(l>0&&el.matches('p,aside')){
+  const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  let nd,i=0;
+  while(nd=walk.nextNode()){
+   for(let match of nd.data.matchAll(/[A-Za-z0-9]+/g)){
+    if(i++===l&&!nd.parentElement.closest('a')){
+     const r=document.createRange();r.setStart(nd,match.index);r.collapse(true);r.insertNode(m);return
+    }
+   }
+  }
+ }
+ el.before(m)
+}
+function setupReader(n){
+ markers=[];sourceMap={};$("header>a").textContent=proof[n]?"Chapter "+Number(n)+" · Cover":"Book cover";const data=proof[n];pick.replaceChildren();pick.hidden=!data;
+ topSpace();if(!data)return;
+ const blocks=[...page.querySelectorAll('.body > *,#sources > :not(summary)')];
+ for(let [num,[j,l]] of Object.entries(data)){
+  let el=blocks[j];if(!el)continue;
+  const m=document.createElement(l&&el.matches('p,aside')?'span':'div');
+  m.className='pageflag';m.dataset.num=num;m.textContent='Manuscript p. '+num;
+  place(el,l,m);markers.push(m);pick.add(new Option('Page '+num+' of '+Object.keys(data).at(-1),num))
+ }
+ const photos=[...page.querySelectorAll('.body .figure img')];
+ for(const im of photos){const w=Number(im.getAttribute("width")),h=Number(im.getAttribute("height"));if(w&&h){im.style.width=w+"px";im.style.aspectRatio=w+"/"+h}}
+ for(let el of blocks){
+  if(!el.matches('aside')||!el.previousElementSibling?.matches('.plates'))continue;
+  const ids=el.textContent.match(/\bCV\d{3}\b/g)||[],pics=[...el.previousElementSibling.querySelectorAll('img')];
+  for(const id of ids)sourceMap[id]=pics.map(img=>['View illustration '+(photos.indexOf(img)+1),'#'+n+'-pic'+(photos.indexOf(img)+1)])
+ }
+ let ids=new Set();
+ for(let el of blocks){
+  const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,found=[];
+  while(node=walk.nextNode())if(/\bCV\d{3}\b/.test(node.data))found.push(node);
+  for(node of found){
+   let chunks=node.data.split(/\b(CV\d{3})\b/g);
+   for(let id of chunks.filter(x=>labels[x]))ids.add(id);
+   const existing=node.parentElement.closest('a,button');
+   if(existing){
+    for(const id of chunks.filter(x=>labels[x])){
+     const extra=document.createElement('a');extra.className='cv';extra.href='#ref-'+id;extra.textContent='Source note';extra.setAttribute('aria-label',id+' · '+labels[id]);extra.onclick=e=>{e.preventDefault();openSource(id,extra)};existing.after(' · ',extra)
+    }
+    continue
+   }
+   node.replaceWith(...chunks.map((s,i)=>{
+    if(!(i%2)||!labels[s])return s;
+    let a=document.createElement('a');a.href='#ref-'+s;a.textContent=s;a.className='cv';a.setAttribute('aria-label',s+' · '+labels[s]);
+    a.onclick=e=>{e.preventDefault();openSource(s,a)};return a
+   }))
+  }
+ }
+ if(ids.size){
+  let refs=page.querySelector('#sources');
+  if(!refs){refs=document.createElement('details');refs.id='sources';refs.innerHTML='<summary>Sources and references</summary>';page.querySelector('.body').after(refs)}
+  const list=document.createElement('section');list.id='cvlist';list.innerHTML='<h3>CV references in this chapter</h3><p>These descriptions identify items in the research archive. A citation records the source of a claim. It does not establish that the claim is correct.</p>';
+  for(let id of [...ids].sort()){
+   let row=document.createElement('div');row.id='ref-'+id;row.className='sourceRow';row.textContent=id+' · '+labels[id];
+   if(id==='CV036')row.append(document.createElement('br'),formNote);
+   row.append(document.createElement('br'));linksFor(row,id);
+   list.append(row)
+  }
+  refs.append(list)
+ }
+ if(n==='02'||n==='04')addChart(n);
+ page.querySelectorAll('.figure,figure a').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();enlarge(a)}});
+}
+const formNote='This five-page American form asked an employer for written answers. Question 9 on page 3 concerns human research. Questions 12 and 13 on page 4 concern liability and possible civil proceedings. The form does not establish legal obligations in NSW.';
+function linksFor(container,id){
+ for(let [s,url] of sourceMap[id]||[]){let a=document.createElement('a');a.textContent=s;a.href=url;a.onclick=()=>{if(panel.open)panel.close()};container.append(a)}
+}
+function openSource(id,a){
+ lastFocus=a;$('#sourceTitle').textContent=id+' · '+labels[id];
+ $('#sourceInfo').textContent=id==='CV036'?formNote:'This is a reference to an item in the research archive. The chapter explains how it was used.';
+ const links=$('#sourceLinks');links.replaceChildren();linksFor(links,id);
+ const ref=document.createElement('a');ref.href='#ref-'+id;ref.textContent='Find in Sources and references';ref.onclick=e=>{e.preventDefault();panel.close();$('#sources').open=true;document.getElementById('ref-'+id).scrollIntoView()};links.append(ref);panel.showModal()
+}
+function enlarge(a){
+ const img=a.querySelector('img');lastFocus=a;photo.src=img.src;photo.alt=img.alt;photo.style.cssText='';viewer.showModal();box.scrollTo(0,0)
+}
+function zoom(f){
+ let w=photo.getBoundingClientRect().width;
+ photo.style.cssText='max-width:none;max-height:none;width:'+Math.min(6500,Math.max(100,w*f))+'px;height:auto'
+}
+$('#fit').onclick=()=>{photo.style.cssText='';box.scrollTo(0,0)};$('#larger').onclick=()=>zoom(1.5);$('#smaller').onclick=()=>zoom(1/1.5);
+for(const d of [panel,viewer]){
+ d.querySelector('.dismiss').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d)d.close()};
+ d.onclose=()=>lastFocus?.focus({preventScroll:true})
+}
+function addChart(n){
+ const fines=n==='02',tables=page.querySelectorAll('.body table'),t=tables[fines?2:4];
+ if(!t||!t.textContent.includes(fines?'1,566':'15,390'))return;
+ const rows=[...t.rows].slice(1,fines?7:3).map(r=>[r.cells[0].textContent,r.cells[1].textContent]);
+ const max=fines?1600:24000;
+ const title=fines?'COVID-19 fines issued to children':'Student vaccination appointments';
+ const sub=fines?'NSW · Selected categories at 31 January 2022':'Sydney, NSW · 9–14 August 2021';
+ const note=fines?'Notices, not individual children. Selected categories only.':'About 64% attended. The eligibility figure is rounded.';
+ const source=fines?'Adapted from NSW Ombudsman, Table 1, p. 69 · CC BY 4.0':'Source figures and definitions appear in the table above.';
+ const height=195+rows.length*80;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="'+2*height+'" viewBox="0 0 620 '+height+'" font-family="Arial,sans-serif" fill="#153c3d"><rect width="620" height="100%" rx="12" fill="#fffefa"/><text x="24" y="41" font-size="28" font-weight="bold">'+title+'</text><text x="24" y="74" font-size="21">'+sub+'</text>';
+ rows.forEach(([k,v],i)=>{
+  const y=118+i*80,val=Number(v.replace(/[^0-9]/g,''));
+  svg+='<text x="24" y="'+y+'" font-size="22">'+k+'</text><text x="596" y="'+y+'" text-anchor="end" font-size="22" font-weight="bold">'+v+'</text><rect x="24" y="'+(y+13)+'" width="572" height="18" fill="#dee9e6"/><rect x="24" y="'+(y+13)+'" width="'+572*val/max+'" height="18" fill="#216e64"/>'
+ });
+ svg+='<text x="24" y="'+(height-52)+'" font-size="19">'+note+'</text><text x="24" y="'+(height-22)+'" font-size="17">'+source+'</text></svg>';
+ const button=document.createElement('button'),img=new Image(),hint=document.createElement('div');
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);img.alt=title+' · '+sub+'. '+rows.map(r=>r.join(' ')).join('. ');img.width=1240;img.height=height*2;
+ button.className='chart';button.append(img);button.onclick=()=>enlarge(button);button.setAttribute('aria-haspopup','dialog');
+ hint.className='chartnote';hint.textContent='Select the chart to enlarge it.';t.parentElement.after(button,hint)
+}
+
+function progress(){track();$('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}
 function openBook(){
-const [id,sub]=location.hash.slice(1).split(/-(?=(?:pic)?[0-9]+$)/),i=book.findIndex(v=>v[0]===id);article.hidden=i<0;shelf.hidden=i>=0;document.title=original;
-if(i<0){field.value='';list();scrollTo(0,0);if(id==='search'||id==='contents')$('#contents').scrollIntoView();if(id==='search')field.focus();return}
+const [id,sub]=location.hash.slice(1).split(/-(?=(?:pic|p)?[0-9]+$)/),i=book.findIndex(v=>v[0]===id);article.hidden=i<0;shelf.hidden=i>=0;document.title=original;
+if(i<0){pick.hidden=true;markers=[];$('header>a').textContent='Book cover';topSpace();field.value='';list();scrollTo(0,0);if(id==='search'||id==='contents')$('#contents').scrollIntoView();if(id==='search')field.focus();return}
 const [n,t,a,b]=book[i],end=n.length>2;
 article.classList.toggle('end',end);
 document.title=(end?'':n+' · ')+t+' | Robin Kommer';
@@ -139,8 +318,8 @@ if(pics.length){
  tile.href='#'+n+'-pic'+(j+1);thumb.alt='';title.textContent=(j+1)+' · '+img.alt;tile.append(thumb,title);grid.append(tile)});
  details.append(summary,grid);$('#outline').append(details)
 }
-const q=field.value.trim().toLowerCase();if(q){for(const p of page.querySelectorAll('p,td,h2,aside'))if(p.textContent.toLowerCase().includes(q)){if(p.closest('details'))p.closest('details').open=true;p.style.background='#faeac6'}}}
-scrollTo(0,0);if(sub===undefined&&q)page.querySelector('[style*=background]')?.scrollIntoView({block:'center'});if(sub?.startsWith('pic'))page.querySelectorAll('.body .figure')[Number(sub.slice(3))-1]?.scrollIntoView();else if(sub!==undefined)page.querySelectorAll('.body h2')[Number(sub)]?.scrollIntoView();progress()}
+setupReader(n);const q=field.value.trim().toLowerCase();if(q){for(const p of page.querySelectorAll('p,td,h2,aside,.sourceRow'))if(p.textContent.toLowerCase().includes(q)){if(p.closest('details'))p.closest('details').open=true;p.style.background='#faeac6';p.classList.add('hit')}}}
+scrollTo(0,0);if(sub===undefined&&field.value.trim())page.querySelector('.hit')?.scrollIntoView({block:'center'});if(sub?.startsWith('pic'))page.querySelectorAll('.body .figure')[Number(sub.slice(3))-1]?.scrollIntoView();else if(sub?.startsWith('p'))goPage(Number(sub.slice(1)));else if(sub!==undefined)page.querySelectorAll('.body h2')[Number(sub)]?.scrollIntoView();progress()}
 document.addEventListener('click',ev=>{let el=ev.target.closest('a');if(el&&el.hash&&el.getAttribute('href')===location.hash){ev.preventDefault();openBook()}});
 window.onhashchange=openBook;window.onscroll=progress;openBook();
 </script></html>
