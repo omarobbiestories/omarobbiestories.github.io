@@ -140,6 +140,17 @@ a.pageflag:hover,a.pageflag.current{background:#ffdf94;color:#573013}
 .body h2.arrival{background:#ffedc8;box-shadow:-4px 0 #a66b30;padding-left:8px}
 td a.pageflag{margin:0 0 7px;font-size:13px;padding:3px 5px}
 @media(max-width:620px){.jump a{grid-template-columns:1fr auto;gap:3px 8px}.jump .topic{grid-row:2;grid-column:1/-1}header nav{gap:6px}}
+#viewer[open]{display:flex;flex-direction:column;overflow:hidden}
+#viewer nav{flex:none}
+#viewer div{min-height:0}
+#viewerNote,.evidenceNote{background:#eaf1ee;color:#163f40;border-left:4px solid #337473;padding:10px 14px;line-height:1.45;font-size:16px;overflow-wrap:anywhere;text-align:left}
+#viewerNote{margin:0 0 10px;max-height:32dvh;overflow:auto;flex:none}
+.gallery a.flagged span{display:block;overflow:visible;margin-bottom:8px}
+.gallery a.flagged{background:#eaf1ee;padding:10px;overflow-wrap:anywhere}
+.plates.reviewed{margin-top:.65em}
+
+.evidenceNote{margin:1.8em 0 .6em}
+@media(max-height:490px){#viewerNote{font-size:14px;max-height:26dvh;padding:4px 8px}}
 </style>
 <header><a href="#home">Robin Kommer</a><select hidden id="pages" aria-label="Go to manuscript page"></select><nav><a href="#contents">All chapters</a><a href="#search">Search</a></nav><a class="return-site" href="/#research">← Back to main website</a></header>
 <main><section id="shelf"><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p><p class="byline">An independent scientific and humanitarian investigation<strong>Robin Kommer</strong></p>
@@ -148,29 +159,29 @@ td a.pageflag{margin:0 0 7px;font-size:13px;padding:3px 5px}
 <section id="contents"><div class="bar"><h2>Contents</h2><input id="query" type="search" placeholder="Search the book" aria-label="Search the book"></div><p class="note">This working edition brings together 19 chapters. The chapter numbers come from the working manuscript. Gaps in the list mean those chapters are not yet available here. “In this chapter” lists sections and the page where each begins. The page menu follows the text at the top of your screen. Open “Images in this chapter” to jump to an illustration or screenshot, then select it to see it at full size. Choose a page from the menu at the top of a chapter. Each underlined “Manuscript p.” links to the start of that page, sometimes halfway through a sentence. Select a CV number for its source note. Select a graph or use “Enlarge table” for a closer look. Page numbers follow the working manuscript and may skip unpublished pages. Some personal accounts and case material remain under review.</p><div id="list"></div></section></section>
 <article class="reading" hidden><progress max="100" value="0" aria-label="Reading progress"></progress><div class="tools"><a href="#contents">← All chapters</a><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button onclick="print()">Print</button></div><div id="page"></div></article></main>
 <footer><a class="return-site" href="/#research">← Back to main website</a><span>© Robin Kommer &nbsp; · &nbsp; 21 December 2026</span><a href="#home">Back to cover ↑</a></footer>
-<dialog id="viewer" aria-label="Enlarged illustration"><nav><button id="smaller" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="larger" aria-label="Zoom in">+</button><button class="dismiss">Close ×</button></nav><div><img alt=""></div></dialog>
+<dialog id="viewer" aria-label="Enlarged illustration"><nav><button id="smaller" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="larger" aria-label="Zoom in">+</button><button class="dismiss">Close ×</button></nav><p id="viewerNote" hidden tabindex="0"></p><div><img alt=""></div></dialog>
 <dialog id="sourceCard" aria-labelledby="sourceTitle"><button class="dismiss" id="sourceClose">Close ×</button><div class="k">Source note</div><h2 id="sourceTitle"></h2><p id="sourceInfo"></p><div id="sourceLinks"></div></dialog>
 <script>
 const book=[];</script>
 <script src="chapters/01.js?v=13"></script>
 <script src="chapters/02.js?v=13"></script>
 <script src="chapters/03.js?v=13"></script>
-<script src="chapters/04.js?v=13"></script>
+<script src="chapters/04.js?v=15"></script>
 <script src="chapters/05.js?v=13"></script>
 <script src="chapters/06.js?v=13"></script>
-<script src="chapters/07.js?v=13"></script>
+<script src="chapters/07.js?v=15"></script>
 <script src="chapters/08.js"></script>
-<script src="chapters/09.js"></script>
-<script src="chapters/10.js?v=13"></script>
+<script src="chapters/09.js?v=15"></script>
+<script src="chapters/10.js?v=15"></script>
 <script src="chapters/11.js?v=13"></script>
 <script src="chapters/12.js?v=12"></script>
-<script src="chapters/13.js"></script>
-<script src="chapters/15.js?v=13"></script>
-<script src="chapters/16.js?v=12"></script>
+<script src="chapters/13.js?v=15"></script>
+<script src="chapters/15.js?v=15"></script>
+<script src="chapters/16.js?v=15"></script>
 <script src="chapters/19.js"></script>
 <script src="chapters/22.js?v=13"></script>
 <script src="chapters/25.js"></script>
-<script src="chapters/27.js?v=13"></script>
+<script src="chapters/27.js?v=15"></script>
 <script>const $=s=>document.querySelector(s), shelf=$('#shelf'), article=$('article'), field=$('#query'), page=$('#page'), original=document.title;
 const endings=[
  ['looking-back','Looking Back','<figure><a href="looking-back.webp" target="_blank" rel="noopener"><img width="1536" height="1024" src="looking-back.webp" alt="A lone figure sits on coastal rocks beneath gum leaves, watching the sun set over the sea."></a><figcaption>AI-generated illustration</figcaption></figure>',''],
@@ -308,7 +319,10 @@ function openSource(id,a){
  const links=$('#sourceLinks');links.replaceChildren();linksFor(links,id);
  const ref=document.createElement('a');ref.href='#ref-'+id;ref.textContent='Find in Sources and references';ref.onclick=e=>{e.preventDefault();panel.close();$('#sources').open=true;document.getElementById('ref-'+id).scrollIntoView()};links.append(ref);panel.showModal()
 }
+const flagged=new Set(["CV147", "CV174", "CV261", "CV149", "CV067", "CV250", "CV074", "CV075", "CV096", "CV238", "CV237"]);
+const note=document.getElementById('viewerNote');
 function clearTable(){
+ note.hidden=true;note.textContent='';viewer.removeAttribute('aria-describedby');
  box.querySelector('table')?.remove();photo.hidden=false;viewer.setAttribute('aria-label','Enlarged illustration')
 }
 function tableViewer(t){
@@ -325,7 +339,9 @@ function tableViewer(t){
 }
 function enlarge(a){
  clearTable();
- const img=a.querySelector('img');lastFocus=a;photo.src=img.src;photo.alt=img.alt;photo.style.cssText='';viewer.showModal();box.scrollTo(0,0)
+ const img=a.querySelector('img');note.textContent=img.alt;note.hidden=!img.alt;
+ if(img.alt)viewer.setAttribute('aria-describedby','viewerNote');
+ lastFocus=a;photo.src=img.src;photo.alt=img.alt;photo.style.cssText='';viewer.showModal();box.scrollTo(0,0)
 }
 function zoom(f){
  const t=box.querySelector('table');if(t){t.style.fontSize=Math.min(54,Math.max(12,parseFloat(getComputedStyle(t).fontSize)*Math.pow(f,.6)))+'px';return}
@@ -380,15 +396,22 @@ if(pics.length){
  summary.textContent='Images in this chapter ('+pics.length+')';
  grid.className='gallery';
  pics.forEach((img,j)=>{const tile=document.createElement('a'),thumb=img.cloneNode(),title=document.createElement('span');
- tile.href='#'+n+'-pic'+pictureId(n,j+1);thumb.alt='';title.textContent=(j+1)+' · '+img.alt;tile.append(thumb,title);grid.append(tile)});
+ tile.href='#'+n+'-pic'+pictureId(n,j+1);thumb.alt='';title.textContent=(j+1)+' · '+img.alt;if(flagged.has(img.alt.slice(0,5))){tile.className='flagged';tile.append(title,thumb)}else tile.append(thumb,title);grid.append(tile)});
  details.append(summary,grid);$('#outline').append(details)
 }
-setupReader(n);const q=field.value.trim().toLowerCase();if(q){for(const p of page.querySelectorAll('p,td,h2,aside,.sourceRow'))if(p.textContent.toLowerCase().includes(q)){if(p.closest('details'))p.closest('details').open=true;p.style.background='#faeac6';p.classList.add('hit')}}}
+setupReader(n);
+ for(const img of pics){
+  if(!flagged.has(img.alt.slice(0,5)))continue;
+  const plates=img.closest('.plates'),cap=plates.nextElementSibling;
+  if(!cap?.matches('aside'))continue;
+  cap.classList.add('evidenceNote');plates.before(cap);plates.classList.add('reviewed');
+ }
+ const q=field.value.trim().toLowerCase();if(q){for(const p of page.querySelectorAll('p,td,h2,aside,.sourceRow'))if(p.textContent.toLowerCase().includes(q)){if(p.closest('details'))p.closest('details').open=true;p.style.background='#faeac6';p.classList.add('hit')}}}
 scrollTo(0,0);if(sub===undefined&&field.value.trim())page.querySelector('.hit')?.scrollIntoView({block:'center'});if(sub?.startsWith('pic')){
  const num=Number(sub.slice(3));
  if(n==='12'&&[11,12].includes(num))goPage(15);
  else if(n==='15'&&num===6)$('#family-note')?.scrollIntoView();
- else page.querySelectorAll('.body .figure')[num-1-(n==='15'&&num>=7?1:n==='12'&&num>=13?2:0)]?.scrollIntoView()
+ else {const target=page.querySelectorAll('.body .figure')[num-1-(n==='15'&&num>=7?1:n==='12'&&num>=13?2:0)];(target?.closest('.reviewed')?.previousElementSibling||target)?.scrollIntoView()}
 }else if(sub?.startsWith('p'))goPage(Number(sub.slice(1)));
 else if(sub!==undefined){
  const j=Number(sub),h=page.querySelectorAll('.body h2')[j-(n==='12'&&j>=20?1:0)];
