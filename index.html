@@ -6,22 +6,22 @@
   <title>Oma Robbie Stories | Creative Works by Robin K</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    .home-page .home-research-feature.covid-feature {
+    .home-page .home-research-feature:is(.covid-feature, .mandela-feature) {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       align-items: center;
       gap: clamp(1rem, 3vw, 2rem);
       padding: clamp(1rem, 2.4vw, 1.75rem);
     }
-    .covid-feature .cover-link, .covid-feature .cover-link img {
+    :is(.covid-feature, .mandela-feature) .cover-link, :is(.covid-feature, .mandela-feature) .cover-link img {
       display: block;
       width: 100%;
       height: auto;
       border-radius: 0.65rem;
     }
-    .covid-feature .read-link { display: inline-block; margin-top: 0.7rem; }
+    :is(.covid-feature, .mandela-feature) .read-link { display: inline-block; margin-top: 0.7rem; }
     @media (max-width: 700px) {
-      .home-page .home-research-feature.covid-feature { grid-template-columns: minmax(0, 1fr); }
+      .home-page .home-research-feature:is(.covid-feature, .mandela-feature) { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -68,13 +68,16 @@
           <a class="read-link" href="/covid-19/?v=8#contents">Read the working edition →</a>
         </div>
       </div>
-      <a href="/mandela/" class="card home-research-card">
-        <img src="/mandela/art/reflections-of-time.webp" alt="A woman and her reflection beneath two clocks showing different times." width="1672" height="941" loading="lazy" />
-        <h3>Mandela Effect</h3>
-        <p>
-          Reflections on memory, perception, and the stranger side of things.
-        </p>
-      </a>
+      <div class="home-research-feature mandela-feature">
+        <a class="cover-link" href="/mandela/">
+          <img src="/mandela/art/reflections-of-time.webp" alt="The Mandela Effect — a woman and her reflection beneath two clocks showing different times." width="1672" height="941" loading="lazy" />
+        </a>
+        <div>
+          <h3><a href="/mandela/">The Mandela Effect — Memory and Mystery</a></h3>
+          <p>Reflections on memory, perception and the stranger side of things · Robin Kommer</p>
+          <a class="read-link" href="/mandela/explore.html">Play the memory game →</a>
+        </div>
+      </div>
     </section>
 
     <section class="home-section" id="literary-works" aria-labelledby="literary-title">

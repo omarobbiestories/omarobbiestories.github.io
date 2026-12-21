@@ -8,7 +8,7 @@
     pending = false;
     let current, number = 0;
     for (const h of headings) {
-      if (h.getBoundingClientRect().top > 140) break;
+      if (h.getBoundingClientRect().top > (document.getElementById('tools')?.offsetHeight || 0) + 110) break;
       if (h.tagName === 'H2') number++;
       current = h;
     }
