@@ -4,9 +4,10 @@ let active=null,revealed=false,pool=[],order=[],cursor=0
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’' .:–—-]/g,'')
 function make(t,txt,cls){let el=document.createElement(t);el.textContent=txt;if(cls)el.className=cls;return el}
 function btn(label,fn,cls){let b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
+const questions=D.filter(e=>e.q)
 const alphabet=new Intl.Collator('en-AU',{numeric:true,sensitivity:'base'})
 let mode='',category='',historyStack=[],selection=null
-for(let cat of ['',...new Set(D.map(e=>e.cat))].sort(alphabet.compare)){
+for(let cat of ['',...new Set(questions.map(e=>e.cat))].sort(alphabet.compare)){
  let button=btn(cat||'All categories',()=>{category=cat;if(!['Products','Shops & Restaurants'].includes(cat))country.value='';filter();$('results').scrollIntoView({block:'nearest'})})
  button.dataset.category=cat
  $('try').append(button)
@@ -33,7 +34,7 @@ function backButton(){
 }
 function filter(){
  const q=fold($('query').value)
- pool=D.filter(e=>local(e)&&(!category||e.cat===category)&&(!q||fold(e.search).includes(q)))
+ pool=questions.filter(e=>local(e)&&(!category||e.cat===category)&&(!q||fold(e.search).includes(q)))
  pool.sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
  for(let b of $('try').children)b.setAttribute('aria-pressed',String(b.dataset.category===category&&(category!==''||!country.value)))
  $('random').disabled=!pool.some(e=>e.q)
@@ -44,6 +45,7 @@ function hide(){active=null;revealed=false;$('panel').replaceChildren();$('panel
 function browse(){remember();hide();category='';country.value='';$('query').value='';filter();$('search').scrollIntoView();$('query').focus({preventScroll:true})}
 function focus(){let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
 function catalogue(e){
+ if(!e.q){location.replace('book.html#'+e.book);return}
  if(!local(e))country.value=""
  const group=D.filter(x=>local(x)&&x.cat===e.cat&&!!x.q===!!e.q).sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
  start(e.id,group.map(x=>x.id),country.value||'A–Z')
@@ -98,6 +100,6 @@ $('clear').onclick=()=>{hide();$('query').value='';category='';country.value='';
 $('play').onclick=()=>start(quick[0],quick,'Favourites')
 $('random').onclick=()=>{let ids=pool.filter(e=>e.q).map(e=>e.id);if(!ids.length)return;for(let i=ids.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}start(ids[0],ids,country.value?'Random · '+country.value:'Random')}
 
-function direct(){let key=location.hash.slice(1);let item=key&&D.find(e=>e.alias.includes(key));if(item){country.value='';catalogue(item)}}
+function direct(){let key=location.hash.slice(1);if(key==='essays'){hide();return}let item=key&&D.find(e=>e.alias.includes(key));if(item){country.value='';catalogue(item)}}
 filter();addEventListener('hashchange',direct);direct()
 })()
