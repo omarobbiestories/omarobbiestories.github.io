@@ -60,3 +60,16 @@ button:hover,.solid{background:var(--teal);color:white}
 #grid button{min-height:78px}
 #grid{margin-bottom:2rem}
 @media(max-width:390px){#try button{padding:9px 10px}}
+
+#try button{font-size:.9rem;min-height:44px;padding:.46rem .8rem;border-radius:1.4rem}
+#try button[aria-pressed=true]{background:var(--teal);color:white}
+#try button[aria-pressed=true]::before{content:"✓ ";font-weight:bold}
+#results{scroll-margin-top:6rem}
+#panel>.hline button{padding:.65em .75em}
+.shell button:disabled{color:#68736f;background:#f5f5ef;cursor:default;border-color:#ccd4ce}
+@media(max-width:600px){
+ #panel>.hline{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #panel>.hline small{grid-column:1/-1}
+ #panel>.hline button{font-size:.88rem;padding:8px 3px}
+ #try button{font-size:.84rem;padding:.4rem .65rem}
+}
