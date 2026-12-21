@@ -151,11 +151,16 @@ td a.pageflag{margin:0 0 7px;font-size:13px;padding:3px 5px}
 
 .evidenceNote{margin:1.8em 0 .6em}
 @media(max-height:490px){#viewerNote{font-size:14px;max-height:26dvh;padding:4px 8px}}
+#principles{max-width:760px;margin:2.2em auto 3.2em;padding:1.4em 0 1.5em;border-block:1px solid #a9bcb6;scroll-margin-top:116px}
+#principles h2{color:#794329;font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 .6em}
+#principles p{font:clamp(17px,1.6vw,20px)/1.55 Georgia,serif;margin:0}
+#principles p+p{margin-top:1em;color:#164543}
 </style>
 <header><a href="#home">Robin Kommer</a><select hidden id="pages" aria-label="Go to manuscript page"></select><nav><a href="#contents">All chapters</a><a href="#search">Search</a></nav><a class="return-site" href="/#research">← Back to main website</a></header>
 <main><section id="shelf"><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p><p class="byline">An independent scientific and humanitarian investigation<strong>Robin Kommer</strong></p>
 <figure><a href="the-human-cost.webp" target="_blank" rel="noopener"><img src="the-human-cost.webp" width="1670" height="942" alt="A fractured clock above a closed business, a child being swabbed, an older person at a window and an empty playground."></a><figcaption><em>The Human Cost</em> &nbsp; · &nbsp; AI-generated illustration</figcaption></figure>
 <div class="entry"><a class="btn" href="#01">Begin reading &nbsp; →</a><a href="#contents">Explore chapters</a></div></div>
+<section id="principles" aria-labelledby="principles-title"><h2 id="principles-title">Our responsibility as researchers</h2><p>Our responsibility is to preserve the historical record faithfully, investigate without prejudice, distinguish evidence from interpretation, acknowledge the limitations of our own research and remain willing to correct the record whenever further reliable evidence becomes available.</p><p><strong>Accountability must extend to our own work as much as it does to the institutions and individuals whose conduct we examine.</strong></p></section>
 <section id="contents"><div class="bar"><h2>Contents</h2><input id="query" type="search" placeholder="Search the book" aria-label="Search the book"></div><p class="note">This working edition brings together 19 chapters. The chapter numbers come from the working manuscript. Gaps in the list mean those chapters are not yet available here. “In this chapter” lists sections and the page where each begins. The page menu follows the text at the top of your screen. Open “Images in this chapter” to jump to an illustration or screenshot, then select it to see it at full size. Choose a page from the menu at the top of a chapter. Each underlined “Manuscript p.” links to the start of that page, sometimes halfway through a sentence. Select a CV number for its source note. Select a graph or use “Enlarge table” for a closer look. Page numbers follow the working manuscript and may skip unpublished pages. Some personal accounts and case material remain under review.</p><div id="list"></div></section></section>
 <article class="reading" hidden><progress max="100" value="0" aria-label="Reading progress"></progress><div class="tools"><a href="#contents">← All chapters</a><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button onclick="print()">Print</button></div><div id="page"></div></article></main>
 <footer><a class="return-site" href="/#research">← Back to main website</a><span>© Robin Kommer &nbsp; · &nbsp; 21 December 2026</span><a href="#home">Back to cover ↑</a></footer>
@@ -380,7 +385,7 @@ function progress(){track();$('progress').value=100*scrollY/Math.max(1,document.
 function pictureId(n,i){return n==='15'&&i>=6?i+1:n==='12'&&i>=11?i+2:i}
 function openBook(){
 const [id,sub]=location.hash.slice(1).split(/-(?=(?:pic|p)?[0-9]+$)/),i=book.findIndex(v=>v[0]===id);article.hidden=i<0;shelf.hidden=i>=0;document.title=original;
-if(i<0){pick.hidden=true;markers=[];$('header>a').textContent='Book cover';topSpace();field.value='';list();scrollTo(0,0);if(id==='search'||id==='contents')$('#contents').scrollIntoView();if(id==='search')field.focus();return}
+if(i<0){pick.hidden=true;markers=[];$('header>a').textContent='Book cover';topSpace();field.value='';list();scrollTo(0,0);if(id==='principles')$('#principles').scrollIntoView();if(id==='search'||id==='contents')$('#contents').scrollIntoView();if(id==='search')field.focus();return}
 const [n,t,a,b]=book[i],end=n.length>2;
 article.classList.toggle('end',end);
 document.title=(end?'':n+' · ')+t+' | Robin Kommer';
