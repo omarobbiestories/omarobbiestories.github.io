@@ -73,3 +73,11 @@ button:hover,.solid{background:var(--teal);color:white}
  #panel>.hline button{font-size:.88rem;padding:8px 3px}
  #try button{font-size:.84rem;padding:.4rem .65rem}
 }
+
+.where9{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;border-bottom:1px solid #cedbd4;padding-bottom:.65rem;margin-bottom:.8rem;color:#305650;font:600 .9rem/1.45 system-ui,sans-serif}
+.where9 span:first-child{flex:1 1 auto}
+.where9 span:nth-child(2){background:#e1efe9;padding:.16rem .55rem;border-radius:.35rem}
+.where9 a{padding:.3rem 0}
+#reveal .source9{font-size:.95rem}
+#reveal .memory-word-pair small{color:#16524c;font-weight:bold;margin-bottom:.5rem}
+@media(max-width:620px){.where9{justify-content:space-between;font-size:.85rem;gap:.15rem .45rem}.where9 span:first-child{flex-basis:100%}#reveal .memory-word-pair>div{padding:.55rem}#reveal .memory-word-pair small{font-size:.8rem}}

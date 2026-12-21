@@ -5,7 +5,7 @@ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’' .:–
 function make(t,txt,cls){let el=document.createElement(t);el.textContent=txt;if(cls)el.className=cls;return el}
 function btn(label,fn,cls){let b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
 const alphabet=new Intl.Collator('en-AU',{numeric:true,sensitivity:'base'})
-let category='',historyStack=[],selection=null
+let mode='',category='',historyStack=[],selection=null
 for(let cat of ['',...new Set(D.map(e=>e.cat))].sort(alphabet.compare)){
  let button=btn(cat||'All categories',()=>{category=cat;filter();$('results').scrollIntoView({block:'nearest'})})
  button.dataset.category=cat
@@ -14,11 +14,11 @@ for(let cat of ['',...new Set(D.map(e=>e.cat))].sort(alphabet.compare)){
 function previous(){
  if(!historyStack.length)return
  let old=historyStack.pop()
- order=old.order;cursor=old.cursor
+ mode=old.mode;order=old.order;cursor=old.cursor
  ask(order[cursor],old.selection)
 }
 function remember(){
- if(active)historyStack.push({order,cursor,selection})
+ if(active)historyStack.push({mode,order,cursor,selection})
 }
 function backButton(){
  let b=btn('← Previous',previous)
@@ -32,18 +32,30 @@ function filter(){
  for(let b of $('try').children)b.setAttribute('aria-pressed',String(b.dataset.category===category))
  $('random').disabled=!pool.some(e=>e.q)
  $('results').textContent=pool.length?pool.length+' '+(pool.length===1?'subject':'subjects')+' · A–Z':'No matches. Try another subject or clear the search.'
- $('grid').replaceChildren(...pool.map(e=>{let b=btn(e.title,()=>start(e.id,pool.map(x=>x.id)));b.append(make('small',e.cat+(e.q?'':' · Reading')));return b}))
+ $('grid').replaceChildren(...pool.map(e=>{let b=btn(e.title,()=>catalogue(e));b.append(make('small',e.cat+(e.q?'':' · Reading')));return b}))
 }
 function hide(){active=null;revealed=false;$('panel').replaceChildren();$('panel').hidden=true;document.body.classList.remove('playing')}
 function browse(){remember();hide();category='';$('query').value='';filter();$('search').scrollIntoView();$('query').focus({preventScroll:true})}
 function focus(){let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
-function start(id,ids){remember();order=ids;cursor=ids.indexOf(id);ask(id)}
+function catalogue(e){
+ const group=D.filter(x=>x.cat===e.cat&&!!x.q===!!e.q).sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
+ start(e.id,group.map(x=>x.id),'A–Z')
+}
+function locationLine(e){
+ const line=make('div','','where9')
+ line.append(make('span',mode+' · '+e.cat),make('span','Explorer page '+(cursor+1)+' of '+order.length))
+ const link=make('a','Book · Chapter '+e.chapter+' ↗')
+ link.href='book.html#'+e.book;link.target='_blank';link.rel='noopener'
+ link.title='Open the book at this section in a new tab'
+ line.append(link);return line
+}
+function start(id,ids,label){remember();mode=label;order=ids;cursor=ids.indexOf(id);ask(id)}
 function next(){if(cursor+1<order.length){remember();ask(order[++cursor])}else browse()}
 function ask(id,choice=null){
  selection=choice
  hide();active=byId.get(id);if(!active)return
  let e=active, panel=$('panel');panel.hidden=false;document.body.classList.add("playing")
- panel.append(make('span',e.cat+'   ·   '+(cursor+1)+' of '+order.length,'kick'),make('h2',e.title))
+ panel.append(locationLine(e),make('h2',e.title))
  if(choice!==null){reveal(choice);return}
  if(!e.q){reveal(-1);return}
  panel.append(make('p',e.q,'question'))
@@ -54,19 +66,19 @@ function ask(id,choice=null){
 }
 function reveal(i){
  let e=active;selection=i;revealed=true
- let panel=$('panel');panel.replaceChildren(make('span',e.q?'Your comparison':'Further reading','kick'),make('h2',e.title))
+ let panel=$('panel');panel.replaceChildren(locationLine(e),make('h2',e.title))
  if(i>=0)panel.append(make('p','You chose “'+[e.a,e.b,'Something else or unsure'][i]+'”.','meta'))
  function actions(){
   let bar=make('div','','hline no-print')
   bar.append(backButton())
-  if(cursor+1<order.length)bar.append(btn('Next →',next,'solid'))
+  if(cursor+1<order.length){let forward=btn('Next →',next,'solid');forward.title='Next · '+byId.get(order[cursor+1]).title;bar.append(forward)}
   if(e.q)bar.append(btn('Try again',()=>ask(e.id)))
   bar.append(btn('Browse all',browse));return bar
  }
  panel.append(actions())
  let answer=make('div');answer.id='reveal'
- answer.append($('answer-'+e.id).content.cloneNode(true));panel.append(answer,actions())
- answer.querySelectorAll('a[href^="#"]').forEach(a=>{let n=D.find(t=>t.alias.includes(a.getAttribute('href').slice(1)));if(n)a.onclick=ev=>{ev.preventDefault();if(e===n){let d=answer.querySelector('.extra');if(d){d.open=true;d.scrollIntoView()}}else start(n.id,[n.id])}})
+ answer.append($('answer-'+e.id).content.cloneNode(true));panel.append(answer);if(answer.querySelector("img,svg")||answer.textContent.length>450)panel.append(actions())
+ answer.querySelectorAll('a[href^="#"]').forEach(a=>{let n=D.find(t=>t.alias.includes(a.getAttribute('href').slice(1)));if(n)a.onclick=ev=>{ev.preventDefault();if(e===n){let d=answer.querySelector('.extra');if(d){d.open=true;d.scrollIntoView()}}else catalogue(n)}})
  focus()
 }
 document.addEventListener('keydown',ev=>{
@@ -76,9 +88,9 @@ document.addEventListener('keydown',ev=>{
 })
 $('query').oninput=()=>{hide();filter()}
 $('clear').onclick=()=>{hide();$('query').value='';category='';filter()}
-$('play').onclick=()=>start(quick[0],quick)
-$('random').onclick=()=>{let ids=pool.filter(e=>e.q).map(e=>e.id);if(!ids.length)ids=quick.slice();for(let i=ids.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}start(ids[0],ids)}
+$('play').onclick=()=>start(quick[0],quick,'Favourites')
+$('random').onclick=()=>{let ids=pool.filter(e=>e.q).map(e=>e.id);if(!ids.length)ids=quick.slice();for(let i=ids.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}start(ids[0],ids,'Random')}
 
-function direct(){let key=location.hash.slice(1);let item=key&&D.find(e=>e.alias.includes(key));if(item)start(item.id,[item.id,...quick.filter(k=>k!==item.id)])}
+function direct(){let key=location.hash.slice(1);let item=key&&D.find(e=>e.alias.includes(key));if(item)catalogue(item)}
 filter();addEventListener('hashchange',direct);direct()
 })()
