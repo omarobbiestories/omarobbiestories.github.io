@@ -190,7 +190,7 @@ td a.pageflag{margin:0 0 7px;font-size:13px;padding:3px 5px}
 const book=[];</script>
 <script src="chapters/01.js?v=37"></script>
 <script src="chapters/02.js?v=38"></script>
-<script src="chapters/03.js?v=37"></script>
+<script src="chapters/03.js?v=39"></script>
 <script src="chapters/04.js?v=37"></script>
 <script src="chapters/05.js?v=37"></script>
 <script src="chapters/06.js?v=37"></script>
@@ -265,7 +265,7 @@ function place(el,l,m){
 function setupReader(n){
  markers=[];sourceMap={};$("header>a").textContent=proof[n]?"Chapter "+Number(n)+" · Cover":"Book cover";const data=proof[n];pick.replaceChildren();pick.hidden=!data;
  topSpace();if(!data)return;
- const blocks=[...page.querySelectorAll('.body > :not(.comparisons):not(.wa-follow):not(details):not(.cv364-account):not(.clinical-intro),#sources > :not(summary)')];
+ const blocks=[...page.querySelectorAll('.body > :not(.comparisons):not(.wa-follow):not(details):not(.cv364-account):not(.clinical-intro),#sources > :not(summary):not(.additional-reference)')];
  for(let [num,[j,l]] of Object.entries(data)){
   let el=blocks[j];if(!el)continue;
   const m=document.createElement('a');m.href='#'+n+'-p'+num;m.title='Go to manuscript page '+num;
