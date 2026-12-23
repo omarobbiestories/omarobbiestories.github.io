@@ -69,8 +69,16 @@ function ask(id,choice=null){
  panel.append(locationLine(e),make('h2',e.title))
  if(choice!==null){reveal(choice);return}
  if(!e.q){reveal(-1);return}
- if(e.cat==='Animals'&&$('animal54'))panel.append($('animal54').content.cloneNode(true))
- if(e.choices){
+ if(e.cat==='Animals'&&!e.revealOnly&&$('animal54')){
+ const intro=$('animal54').content.cloneNode(true)
+ if(e.compactIntro){
+  const detail=make('details','','context63')
+  const title=intro.querySelector('strong')
+  detail.append(make('summary',title.textContent));title.remove()
+  detail.append(intro);panel.append(detail)
+ }else panel.append(intro)
+ }
+ if(e.choices&&!e.revealOnly){
  const pic=$('answer-'+id).content.querySelector('.ani55>figure')
  if(pic){let box=make('div','','portrait55');box.append(pic.cloneNode(true));panel.append(box)}
  }
@@ -78,7 +86,7 @@ function ask(id,choice=null){
  if(e.id===54&&$('maps54'))panel.append($('maps54').content.cloneNode(true))
  ;labels55(e).forEach((label,i)=>{let b=btn(label,()=>reveal(i),'option');b.prepend(make('b','ABCDE'[i]));b.setAttribute('aria-keyshortcuts',(i+1)+' '+'ABCDE'[i]);panel.append(b)})
  let bar=make('div','','hline no-print')
- bar.append(backButton(),btn('Skip',next),btn('Browse all',browse),make('small',e.choices?'No right or wrong answers. Choose A–E or 1–5.':'Tap a choice or press A, B, C or 1, 2, 3.'))
+ bar.append(backButton(),btn('Skip',next),btn('Browse all',browse),make('small',e.choices?'No right or wrong answers. Choose A–'+'ABCDE'[e.choices.length-1]+' or 1–'+e.choices.length+'.':'Tap a choice or press A, B, C or 1, 2, 3.'))
  panel.append(bar);focus()
 }
 function reveal(i){
