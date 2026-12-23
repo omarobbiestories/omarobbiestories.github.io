@@ -1,0 +1,141 @@
+/* Shared book and Explorer reading. */
+#alan-guth {
+ --ocean:#071b25;--ink:#132c33;--gold:#f8cc8a;--sea:#0b5955;--muted:#455f65;--edge:#c6d0c9;
+ --ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:#f9f6ef;color:var(--ink);border:1px solid #d1d9d3;border-radius:12px;
+ font:1.12rem/1.58 Georgia,serif;container-type:inline-size;overflow-wrap:anywhere;
+ margin:1.4rem auto;max-width:100%;scroll-margin-top:2rem;text-align:left
+}
+#alan-guth *,#alan-guth *::before,#alan-guth *::after{box-sizing:border-box}
+#alan-guth :is(div,figure,section,article,figcaption,p,h4,h5,details,header){margin:0;padding:0;border:0;max-width:none;min-width:0;background:none;color:inherit}
+#alan-guth :is(h4,h5){font:400 2.15rem/1.12 Georgia,serif;letter-spacing:-.032em;text-wrap:balance;margin:.3em 0 .55em;text-align:left}
+#alan-guth p{font:inherit;text-indent:0}
+#alan-guth p+p{margin-top:.85em}
+#alan-guth a{color:var(--sea);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+#alan-guth button{display:block;margin:0;min-height:0;border:0;padding:0;font:inherit;color:inherit;background:none;cursor:pointer;max-width:100%}
+#alan-guth :is(a,button,summary,input):focus-visible{outline:3px solid #d98b28;outline-offset:3px}
+#alan-guth :is(img,svg){display:block;width:100%;max-height:none;height:auto;margin:0 auto;max-width:100%}
+#alan-guth .wrap{width:90%;margin-inline:auto}
+#alan-guth .section{padding-block:clamp(24px,4.5cqw,48px)}
+#alan-guth .narrow{max-width:40em;margin-inline:auto}
+#alan-guth :is(.k,.hint,.chapterline,figcaption,.legend,.ref,.control,.ghost,summary,.dCaption,output){font:500 .89rem/1.52 var(--ui)}
+#alan-guth .k{color:#874a24;font-size:.74rem;font-weight:720;letter-spacing:.145em;text-transform:uppercase}
+#alan-guth .flex{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#alan-guth .dark{background:var(--ocean);color:#f9f5ed}
+#alan-guth .dark .k,#alan-guth .gold{color:var(--gold)}
+#alan-guth figcaption{font-size:.85rem;color:var(--muted);margin-top:12px;text-align:left}
+#alan-guth :is(.dark,.interactive) figcaption{color:#c3d9d7}
+#alan-guth .hero{position:relative;isolation:isolate;overflow:hidden;background:#040f19;display:grid;align-items:center;color:white;border-radius:11px 11px 0 0;min-height:clamp(303px,43cqw,438px)}
+#alan-guth .hero>img,#alan-guth .hero::after{position:absolute;inset:0;height:100%;width:100%;z-index:-1;object-fit:cover;object-position:50% 66%}
+#alan-guth .hero::after{content:"";background:linear-gradient(90deg,#020f1af5 0%,#03111ec4 28%,#03111e00 66%)}
+#alan-guth .hero .wrap{padding:36px 0 56px}
+#alan-guth .hero .k{color:#c0e3de;font-size:.7rem}
+#alan-guth .hero h4{font-size:clamp(2.35rem,6.4cqw,4.6rem);line-height:1.04;margin:.34em 0 .12em}
+#alan-guth h4 i{color:#ffdcaa}
+#alan-guth .expand,#alan-guth .ghost{font:600 .82rem/1.35 var(--ui);padding:10px 15px;border:1px solid #83a4a299;border-radius:30px}
+#alan-guth .hero .expand{position:absolute;bottom:14px;right:4%;background:#03121ccf;color:#faf3e4}
+#alan-guth .hero .expand:hover,#alan-guth .ghost:hover{background:#184247}
+#alan-guth .intro,#alan-guth .views,#alan-guth .twin,#alan-guth .horizon{display:grid;align-items:center;gap:5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#alan-guth .intro{grid-template-columns:36% 59%;align-items:start}
+#alan-guth .intro .lead{font-size:1.34em;line-height:1.34;letter-spacing:-.018em}
+#alan-guth .chapterline{font-weight:620}
+#alan-guth .views{display:block}
+#alan-guth button.figure{position:relative;display:block;width:100%;overflow:hidden;cursor:zoom-in;border-radius:8px;text-align:left}
+#alan-guth .plus{position:absolute;right:10px;bottom:10px;color:white;border:1px solid #f6f4e45c;border-radius:50%;width:34px;height:34px;font:21px/31px var(--ui);background:#071923c7;text-align:center}
+#alan-guth button.frame{aspect-ratio:2.03;background:#000}
+#alan-guth .frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transform:scale(1.2);transform-origin:50% 50%;transition:transform .45s ease}
+#alan-guth .frame[data-stage="1"] img{transform:scale(3.35);transform-origin:18% 45%}
+#alan-guth .frame[data-stage="2"] img{transform:scale(4.3);transform-origin:25% 45%}
+#alan-guth .frame[data-stage="3"] img{transform:scale(2.3);transform-origin:41% 49%}
+#alan-guth .frame[data-stage="4"] img{transform:scale(2);transform-origin:100% 51%}
+#alan-guth .steps{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+#alan-guth .steps button{border:1px solid #69878e;border-radius:24px;padding:9px 15px;font:600 .9rem/1.42 var(--ui);min-height:42px}
+#alan-guth .steps button[aria-pressed=true],#alan-guth .steps button:hover{color:#071b25;background:#ffda9e;border-color:#ffda9e}
+#alan-guth .stepTxt{margin-top:18px;min-height:7.7em}
+#alan-guth .stepTxt strong,#alan-guth .printSteps strong{font-weight:400;color:var(--gold);display:block;font-size:1.27em;line-height:1.34;margin-bottom:7px}
+#alan-guth .printSteps{display:none}
+#alan-guth button.heat{border-radius:50%;background:#071923}
+#alan-guth .heat img{aspect-ratio:2;object-fit:contain}
+#alan-guth .legend{display:flex;align-items:center;justify-content:center;gap:9px;font-size:.8rem;color:var(--muted);margin-top:10px}
+#alan-guth .gradient{width:40%;background:linear-gradient(90deg,#11147d,#0184b9,#02a471,#9abf00,#ffdf1d,#ef4106);height:5px;border-radius:3px}
+#alan-guth .inset{margin-block:21px 0}
+#alan-guth .plate{border-top:1px solid var(--edge);margin-top:32px;padding-top:32px}
+#alan-guth figure.interactive{background:linear-gradient(155deg,#061723,#123949);border-radius:10px;padding:20px;color:white;overflow:hidden}
+#alan-guth .control{color:#ffdcaa}
+#alan-guth .control input{display:block;background:transparent;accent-color:var(--gold);width:100%;height:38px;border:0;padding:0;min-height:38px;margin:4px 0 0;cursor:pointer}
+#alan-guth .control label{font-weight:650}
+#alan-guth .control small{color:#cce0dd;font:400 .8rem/1.5 var(--ui)}
+#alan-guth summary{color:var(--sea);font-weight:650;cursor:pointer;padding:16px 0;border-block:1px solid var(--edge)}
+#alan-guth details[open] summary{border-bottom:0}
+#alan-guth .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#alan-guth .tri article{background:#e5eeec;border-radius:7px;overflow:hidden;text-align:center;padding:0 0 14px}
+#alan-guth .tri b{display:block;margin:10px 0 2px;font-size:1.14em;font-weight:500}
+#alan-guth .tri p{font:500 .88rem/1.5 var(--ui);padding:0 5px}
+#alan-guth .tri article:nth-child(2){background:#f4e4c9}
+#alan-guth .horizon{align-items:start}
+#alan-guth .multi66{margin-top:0;font-size:1.8rem}
+#alan-guth .sign{border-left:3px solid var(--gold);padding-left:18px;margin-top:24px}
+#alan-guth .closing{font-size:1.18em;font-style:italic;line-height:1.5;color:#fce0b0;margin-top:12px}
+#alan-guth .sources66{padding-block:14px 22px}
+#alan-guth .ref{color:var(--muted);padding-left:1.3em;font-size:.94rem;line-height:1.67}
+#alan-guth .ref li{padding:4px 0}
+#alan-guth dialog{border:0;border-radius:10px;background:#061822;color:white;max-width:96vw;max-height:95vh;max-height:95dvh;padding:0;width:max-content}
+#alan-guth dialog::backdrop{background:#051217e6}
+#alan-guth dialog .flex{padding:12px 18px}
+#alan-guth .dimg{max-width:94vw;max-height:72vh;max-height:72dvh;overflow:auto;background:#000}
+#alan-guth .dimg img{width:auto;max-width:94vw;max-height:72vh;max-height:72dvh;object-fit:contain}
+#alan-guth .dimg.big img{max-width:none;max-height:none;width:max(1320px,130vw)}
+#alan-guth .dCaption{max-width:76ch;padding:14px 20px;color:#d8e6e6}
+#panel:has(#alan-guth)>h2{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#reveal #alan-guth{margin-block:1rem}
+#alan-guth[aria-label] figure{scroll-margin-block-start:1.7rem}
+#alan-guth-sources{scroll-margin-top:1.5rem}
+@container (max-width:740px){
+ #alan-guth .twin,#alan-guth .horizon,#alan-guth .intro{grid-template-columns:minmax(0,1fr);gap:21px}
+ #alan-guth .interactive{order:2}
+ #alan-guth .quote h5 br{display:none}
+ #alan-guth .quote h5{margin-bottom:.35em}
+ #alan-guth .stepTxt{min-height:10.5em}
+ #alan-guth .twin figure{max-width:490px;margin-inline:auto;width:100%}
+ #alan-guth .interactive svg{max-height:215px}
+}
+@container (max-width:550px){
+ #alan-guth h5{font-size:1.78rem}
+ #alan-guth .hero{align-items:start;min-height:22rem}
+ #alan-guth .hero .wrap{margin-top:0;padding:22px 0 9.8rem}
+ #alan-guth .hero .k{letter-spacing:.095em;font-size:.66rem;max-width:19rem}
+ #alan-guth .hero h4{font-size:clamp(1.76rem,10cqw,2.75rem)}
+ #alan-guth .hero>img{height:67%;top:auto;object-position:57% center}
+ #alan-guth .hero::after{background:linear-gradient(180deg,#030d17 34%,#030d17c4 43%,#030d1700 62%)}
+ #alan-guth .hero .expand{font-size:.76rem;bottom:11px;padding:8px 12px}
+ #alan-guth .intro .lead{font-size:1.21em}
+ #alan-guth button.frame{aspect-ratio:1.57}
+ #alan-guth .frame img{transform:scale(1.16)}
+ #alan-guth .steps button{font-size:.85rem;padding:8px 11px}
+ #alan-guth .tri{gap:5px}
+ #alan-guth .tri b{font-size:clamp(.9rem,4.35cqw,1.2rem)}
+ #alan-guth .tri p{font-size:.76rem}
+ #alan-guth figure.interactive{padding:14px}
+ #alan-guth .sign{padding-left:14px}
+ #alan-guth .k{font-size:.68rem;letter-spacing:.12em}
+}
+@container (max-width:290px){#alan-guth .tri{display:block}#alan-guth .tri article{margin-bottom:12px}#alan-guth .tri svg{max-height:147px;background:#0a2430}}
+@media(prefers-reduced-motion:reduce){#alan-guth .frame img{transition:none}}
+@media print{
+ #alan-guth{font-size:11pt;overflow:visible;container-type:normal;background:white;color:black}
+ #alan-guth :is(.dark,.hero,.interactive,.k,.closing,.gold,.printSteps strong,figcaption,.interactive figcaption,.dark figcaption,.hero h4 i,.hero .k,.dark .k){color:#132c33;background:white}
+ #alan-guth .hero{display:block;min-height:0}
+ #alan-guth .hero>img{position:static;height:auto;max-height:220px;object-fit:contain}
+ #alan-guth .hero::after,#alan-guth .steps,#alan-guth .stepTxt,#alan-guth .control,#alan-guth .plus,#alan-guth .expand,#alan-guth dialog{display:none!important}
+ #alan-guth .twin,#alan-guth .horizon,#alan-guth .intro,#alan-guth .printSteps,#alan-guth button.figure{display:block!important}
+ #alan-guth .printSteps p,#alan-guth .tri,#alan-guth figure,#alan-guth .hero{break-inside:avoid}
+ #alan-guth .printSteps strong{font-size:1.1em}
+ #alan-guth .hero .wrap,#alan-guth .section{padding:10px 0}
+ #alan-guth .hero h4{font-size:24pt}
+ #alan-guth h5{font-size:18pt}
+ #alan-guth .interactive svg{max-height:165px;background:#102b37;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #alan-guth .frame,#alan-guth .heat{max-width:460px;margin:0 auto}
+ #alan-guth .frame img{transform:scale(1.2)!important}
+ #alan-guth .wrap{width:94%}
+ #alan-guth .tri svg{max-height:115px}
+}

@@ -5,6 +5,7 @@ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’' .:–
 function make(t,txt,cls){let el=document.createElement(t);el.textContent=txt;if(cls)el.className=cls;return el}
 function btn(label,fn,cls){let b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
 const questions=D.filter(e=>e.q)
+const inlineReadings=D.filter(e=>e.inlineReading)
 const alphabet=new Intl.Collator('en-AU',{numeric:true,sensitivity:'base'})
 let mode='',category='',historyStack=[],selection=null
 for(let cat of ['',...new Set(questions.map(e=>e.cat))].sort(alphabet.compare)){
@@ -35,6 +36,7 @@ function backButton(){
 function filter(){
  const q=fold($('query').value)
  pool=questions.filter(e=>local(e)&&(!category||e.cat===category)&&(!q||fold(e.search).includes(q)))
+ if(q&&!category&&!country.value)pool.push(...inlineReadings.filter(e=>fold(e.keywords).includes(q)))
  pool.sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
  for(let b of $('try').children)b.setAttribute('aria-pressed',String(b.dataset.category===category&&(category!==''||!country.value)))
  $('random').disabled=!pool.some(e=>e.q)
@@ -45,6 +47,7 @@ function hide(){active=null;revealed=false;$('panel').replaceChildren();$('panel
 function browse(){remember();hide();category='';country.value='';$('query').value='';filter();$('search').scrollIntoView();$('query').focus({preventScroll:true})}
 function focus(){let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
 function catalogue(e){
+ if(e.inlineReading){start(e.id,[e.id],'Reading');return}
  if(!e.q){location.replace('book.html#'+e.book);return}
  if(!local(e))country.value=""
  const group=D.filter(x=>local(x)&&x.cat===e.cat&&!!x.q===!!e.q).sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
@@ -52,7 +55,7 @@ function catalogue(e){
 }
 function locationLine(e){
  const line=make('div','','where9')
- line.append(make('span',mode+' · '+e.cat),make('span','Explorer page '+(cursor+1)+' of '+order.length))
+ line.append(make('span',mode+' · '+e.cat),make('span',e.inlineReading?'Illustrated essay':'Explorer page '+(cursor+1)+' of '+order.length))
  const link=make('a','Book · Chapter '+e.chapter+' ↗')
  link.href='book.html#'+e.book;link.target='_blank';link.rel='noopener'
  link.title='Open the book at this section in a new tab'
@@ -107,7 +110,9 @@ function reveal(i){
  note.rows=2;note.maxLength=800;note.autocomplete='off';note.value=notes55.get(e.id)||'';note.oninput=()=>notes55.set(e.id,note.value)
  label.append(note);answer.append(label)
  }
- panel.append(answer);if(answer.querySelector("img,svg")||answer.textContent.length>450)panel.append(actions())
+ panel.append(answer)
+ if(e.inlineReading)answer.dispatchEvent(new CustomEvent('readingopened',{bubbles:true}))
+ if(answer.querySelector("img,svg")||answer.textContent.length>450)panel.append(actions())
  answer.querySelectorAll('a[href^="#"]').forEach(a=>{let n=D.find(t=>t.alias.includes(a.getAttribute('href').slice(1)));if(n)a.onclick=ev=>{ev.preventDefault();if(e===n){let d=answer.querySelector('.extra');if(d){d.open=true;d.scrollIntoView()}}else catalogue(n)}})
  focus()
 }
@@ -122,5 +127,12 @@ $('play').onclick=()=>start(quick[0],quick,'Favourites')
 $('random').onclick=()=>{let ids=pool.filter(e=>e.q).map(e=>e.id);if(!ids.length)return;for(let i=ids.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}start(ids[0],ids,country.value?'Random · '+country.value:'Random')}
 
 function direct(){let key=location.hash.slice(1);if(key==='essays'){hide();return}let item=key&&D.find(e=>e.alias.includes(key));if(item){country.value='';catalogue(item)}}
+for(const link of document.querySelectorAll('#essays a[href^="#"]')){
+ link.addEventListener('click',ev=>{
+  if(ev.ctrlKey||ev.shiftKey||ev.altKey||ev.metaKey)return
+  $('essays').open=false
+  if(location.hash===link.hash){ev.preventDefault();direct()}
+ })
+}
 filter();addEventListener('hashchange',direct);direct()
 })()
