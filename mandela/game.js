@@ -60,6 +60,8 @@ function locationLine(e){
 }
 function start(id,ids,label){remember();mode=label;order=ids;cursor=ids.indexOf(id);ask(id)}
 function next(){if(cursor+1<order.length){remember();ask(order[++cursor])}else browse()}
+const labels55=e=>e.choices||[e.a,e.b,'Something else or unsure']
+const notes55=new Map()
 function ask(id,choice=null){
  selection=choice
  hide();active=byId.get(id);if(!active)return
@@ -68,17 +70,21 @@ function ask(id,choice=null){
  if(choice!==null){reveal(choice);return}
  if(!e.q){reveal(-1);return}
  if(e.cat==='Animals'&&$('animal54'))panel.append($('animal54').content.cloneNode(true))
+ if(e.choices){
+ const pic=$('answer-'+id).content.querySelector('.ani55>figure')
+ if(pic){let box=make('div','','portrait55');box.append(pic.cloneNode(true));panel.append(box)}
+ }
  panel.append(make('p',e.q,'question'))
  if(e.id===54&&$('maps54'))panel.append($('maps54').content.cloneNode(true))
- ;[e.a,e.b,'Something else or unsure'].forEach((label,i)=>{let b=btn(label,()=>reveal(i),'option');b.prepend(make('b','ABC'[i]));b.setAttribute('aria-keyshortcuts',(i+1)+' '+'ABC'[i]);panel.append(b)})
+ ;labels55(e).forEach((label,i)=>{let b=btn(label,()=>reveal(i),'option');b.prepend(make('b','ABCDE'[i]));b.setAttribute('aria-keyshortcuts',(i+1)+' '+'ABCDE'[i]);panel.append(b)})
  let bar=make('div','','hline no-print')
- bar.append(backButton(),btn('Skip',next),btn('Browse all',browse),make('small','Tap a choice or press A, B, C or 1, 2, 3.'))
+ bar.append(backButton(),btn('Skip',next),btn('Browse all',browse),make('small',e.choices?'No right or wrong answers. Choose A–E or 1–5.':'Tap a choice or press A, B, C or 1, 2, 3.'))
  panel.append(bar);focus()
 }
 function reveal(i){
  let e=active;selection=i;revealed=true
  let panel=$('panel');panel.replaceChildren(locationLine(e),make('h2',e.title))
- if(i>=0)panel.append(make('p','You chose “'+[e.a,e.b,'Something else or unsure'][i]+'”.','meta'))
+ if(i>=0)panel.append(make('p','You chose “'+labels55(e)[i]+'”.','meta'))
  function actions(){
   let bar=make('div','','hline no-print')
   bar.append(backButton())
@@ -88,14 +94,19 @@ function reveal(i){
  }
  panel.append(actions())
  let answer=make('div');answer.id='reveal'
- answer.append($('answer-'+e.id).content.cloneNode(true));panel.append(answer);if(answer.querySelector("img,svg")||answer.textContent.length>450)panel.append(actions())
+ answer.append($('answer-'+e.id).content.cloneNode(true));if(e.choices){
+ let label=make('label','Your memory (optional) · Only on this page until you refresh or close it.','note55'),note=make('textarea')
+ note.rows=2;note.maxLength=800;note.autocomplete='off';note.value=notes55.get(e.id)||'';note.oninput=()=>notes55.set(e.id,note.value)
+ label.append(note);answer.append(label)
+ }
+ panel.append(answer);if(answer.querySelector("img,svg")||answer.textContent.length>450)panel.append(actions())
  answer.querySelectorAll('a[href^="#"]').forEach(a=>{let n=D.find(t=>t.alias.includes(a.getAttribute('href').slice(1)));if(n)a.onclick=ev=>{ev.preventDefault();if(e===n){let d=answer.querySelector('.extra');if(d){d.open=true;d.scrollIntoView()}}else catalogue(n)}})
  focus()
 }
 document.addEventListener('keydown',ev=>{
  if(!active||revealed||ev.repeat||ev.metaKey||ev.ctrlKey||ev.altKey||ev.target.matches('input,select,textarea')||!$('panel').contains(document.activeElement))return
- let k=ev.key.toLowerCase(),i=['1','2','3','a','b','c'].indexOf(k)
- if(i>=0){ev.preventDefault();reveal(i%3)}
+ let k=ev.key.toLowerCase(),n=labels55(active).length,i=('12345'.slice(0,n)+'abcde'.slice(0,n)).indexOf(k)
+ if(i>=0){ev.preventDefault();reveal(i%n)}
 })
 $('query').oninput=()=>{hide();filter()}
 $('clear').onclick=()=>{hide();$('query').value='';category='';country.value='';filter()}
