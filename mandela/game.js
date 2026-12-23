@@ -67,7 +67,9 @@ function ask(id,choice=null){
  panel.append(locationLine(e),make('h2',e.title))
  if(choice!==null){reveal(choice);return}
  if(!e.q){reveal(-1);return}
+ if(e.cat==='Animals'&&$('animal54'))panel.append($('animal54').content.cloneNode(true))
  panel.append(make('p',e.q,'question'))
+ if(e.id===54&&$('maps54'))panel.append($('maps54').content.cloneNode(true))
  ;[e.a,e.b,'Something else or unsure'].forEach((label,i)=>{let b=btn(label,()=>reveal(i),'option');b.prepend(make('b','ABC'[i]));b.setAttribute('aria-keyshortcuts',(i+1)+' '+'ABC'[i]);panel.append(b)})
  let bar=make('div','','hline no-print')
  bar.append(backButton(),btn('Skip',next),btn('Browse all',browse),make('small','Tap a choice or press A, B, C or 1, 2, 3.'))
