@@ -1,0 +1,239 @@
+/* CERN chapter and Explorer reading */
+#cern-reading{--ink:#122f39;--dim:#435e62;--sea:#13635e;--night:#0b2634;--sand:#f8f5ed;--teal:#b5e4d9;--gold:#ffd38b;--line:#cdd7d0;--ui:system-ui,sans-serif;
+ font:1.18rem/1.6 Georgia,serif;container-type:inline-size;display:block;overflow-wrap:anywhere;
+ background:var(--sand);border:1px solid var(--line);border-radius:13px;overflow:hidden;color:var(--ink);
+ margin:.95rem auto 1.4rem;text-align:left;max-width:100%
+}
+#cern-reading *{box-sizing:border-box}
+#cern-reading :is(div,section,figure,figcaption,h3,h4,h5,p,aside,blockquote,details){
+ padding:0;margin:0;border:none;max-width:none;min-width:0;color:inherit;background:none;text-align:inherit
+}
+#cern-reading :is(p,blockquote){font:inherit}
+#cern-reading :is(h3,h4,h5,.ctitle){font-family:Georgia,serif}
+#cern-reading :is(svg,img){max-width:100%;max-height:none;height:auto;display:block;margin:0}
+#cern-reading button{margin:0;min-width:0;min-height:0;text-transform:none;white-space:normal;box-shadow:none}
+#cern-reading details summary{padding:0}
+#cern-reading summary::marker{color:var(--sea)}
+#cern-reading figure figcaption{font: .82rem/1.5 system-ui,sans-serif;box-shadow:none}
+#cern-reading :is(figure,details,section){clear:none}
+#cern-reading li{list-style:disc}
+#panel:has(#cern-reading)>h2,#cern{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;border:0;margin:0;padding:0}
+#cern{scroll-margin-top:12rem}
+#cern-reading [hidden]{display:none!important}
+#cern-reading .ctitle,#cern-reading h3,#cern-reading h4,#cern-reading h5,#cern-reading p,#cern-reading figure,#cern-reading blockquote{margin:0}
+#cern-reading .kicker{font:700 0.75rem/1.5 var(--ui);letter-spacing:1.55px;text-transform:uppercase;color:var(--sea)}
+#cern-reading .controls,#cern-reading .row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#cern-reading button{font:650 0.875rem/1.25 var(--ui);cursor:pointer;border-radius:6px;background:transparent;color:inherit;border:1px solid #72948f;min-height:2.75rem;padding:0.625rem 0.9375rem;touch-action:manipulation}
+#cern-reading button:hover{background:#cfe3df;color:#12363b}
+#cern-reading button[aria-pressed=true]{background:#104846;color:white;border-color:transparent}
+#cern-reading button:focus-visible,#cern-reading summary:focus-visible,#cern-reading a:focus-visible,#cern-reading input:focus-visible{outline:3px solid #e09b36;outline-offset:3px}
+#cern-reading .lead,#cern-reading .night{color:#f6f3eb;background:var(--night)}
+#cern-reading .lead{display:grid;grid-template-columns:40% 60%;grid-template-areas:'intro pic' 'det det';align-items:center;background:linear-gradient(130deg,#071d29,#0f3843)}
+#cern-reading .intro{grid-area:intro;padding:38px 22px 28px 43px}
+#cern-reading .ctitle,#cern-reading h3,#cern-reading h4{font-weight:400;text-wrap:balance}
+#cern-reading .ctitle{font-size:clamp(3.25rem,7cqw,5.125rem);line-height:1.04;letter-spacing:-.045em;margin:0.8125rem 0}
+#cern-reading h3{font-size:clamp(2rem,4.4cqw,2.9375rem);line-height:1.1;letter-spacing:-.034em;margin:0.75rem 0 1.5rem}
+#cern-reading h4{font-size:1.8125rem;line-height:1.16;letter-spacing:-.022em;margin-bottom:0.8125rem}
+#cern-reading .intro h3{font-size:clamp(1.875rem,3.5cqw,2.375rem);color:var(--gold);font-style:italic;line-height:1.09;margin-bottom:1.25rem}
+#cern-reading .intro p{font-size:1.1875rem;line-height:1.5}
+#cern-reading .intro p+p{margin-top:16px}
+#cern-reading .lead .kicker,#cern-reading .night .kicker{color:var(--teal)}
+#cern-reading .air{grid-area:pic;padding:30px 30px 14px 12px}
+#cern-reading .photo{position:relative}
+#cern-reading .picture{display:block;position:relative;overflow:hidden;width:100%;padding:0;border:none;border-radius:8px;cursor:zoom-in;background:transparent}
+#cern-reading .picture img{width:100%;height:auto;display:block}
+#cern-reading .picture:hover{background:transparent;box-shadow:0 0 0 2px var(--gold)}
+#cern-reading .enlarge{position:absolute;bottom:0.625rem;right:0.625rem;color:white;background:#091e2bef;border:1px solid #b0c7d69c;border-radius:1.25rem;padding:7px 0.6875rem;font:650 0.8125rem var(--ui)}
+#cern-reading #c68-marker{position:absolute;width:7%;aspect-ratio:1;border:2px solid white;box-shadow:0 0 0 3px #e39833,0 0 0 1200px #08172721;pointer-events:none;border-radius:100%;transform:translate(-50%,-50%)}
+#cern-reading .photo{overflow:hidden;border-radius:8px}
+#cern-reading .photo:focus-within{outline:3px solid var(--gold)}
+#cern-reading figcaption,#cern-reading .tip,#cern-reading .muted,#cern-reading .refs,#cern-reading .bar,#cern-reading .marks{font:0.875rem/1.55 var(--ui)}
+#cern-reading figcaption{margin-top:0.625rem;font-size:0.8125rem;color:#d2e2e4}
+#cern-reading .tip{color:#d2e2e4;margin-bottom:12px}
+#cern-reading .det{grid-area:det;display:grid;grid-template-columns:1fr 1.6fr;column-gap:36px;align-items:center;margin:0 32px;padding:20px 10px 28px;border-top:1px solid #7392957a}
+#cern-reading .det .tip{grid-area:1/1}
+#cern-reading .det .controls{grid-area:2/1}
+#cern-reading .readout{grid-area:1/2/3/3;align-self:center;font:1.0625rem/1.5 Georgia,serif}
+#cern-reading .readout b{color:var(--gold)}
+#cern-reading .night button:not(.picture),#cern-reading .det button{border-color:#7096a2;border-radius:24px}
+#cern-reading .night button[aria-pressed=true],#cern-reading .det button[aria-pressed=true]{background:var(--gold);border-color:transparent;color:#0b2634}
+#cern-reading .flow,#cern-reading .close,#cern-reading .lab{padding:52px max(40px,calc((100% - 730px)/2))}
+#cern-reading .maps{padding:44px 6%}
+#cern-reading .flow>p,#cern-reading .sheet p,#cern-reading .night>p{margin:17px 0}
+#cern-reading .flow>p:last-child,#cern-reading .night>p:last-child{margin-bottom:0}
+#cern-reading a{color:#0b605b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#cern-reading a:hover{text-decoration-thickness:2px}
+#cern-reading .night a,#cern-reading .lead a{color:#a7e3dc}
+#cern-reading .refs{margin-top:18px;line-height:1.9}
+#cern-reading .muted{color:var(--dim)}
+#cern-reading .maps{background:#102f3c}
+#cern-reading .sheet{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;margin-top:25px}
+#cern-reading .sheet p{font-size:1.125rem;line-height:1.5}
+#cern-reading .sheet h4{font-size:2rem;color:var(--gold);margin-top:9px}
+#cern-reading .sheet .picture img{max-height:420px;object-fit:contain}
+#cern-reading .sheet .picture{background:#0a212d}
+#cern-reading .scale{border-top:1px solid #73929599;margin-top:30px;padding-top:24px}
+#cern-reading .scalehead,#cern-reading .bar>div,#cern-reading .marks{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#cern-reading .scalehead{flex-wrap:wrap;gap:9px;margin-bottom:8px}
+#cern-reading .scalehead h4{margin:0}
+#cern-reading .bar{margin-top:15px}
+#cern-reading .bar b{color:var(--gold)}
+#cern-reading .track{background:#35535e;margin-top:5px;height:8px;border-radius:4px}
+#cern-reading .track i{background:#88d2c3;border-radius:4px;height:8px}
+#cern-reading .bar:nth-last-child(4) i{background:var(--gold)}
+#cern-reading .bar:last-child i{background:repeating-linear-gradient(90deg,#9ab9bb,#9ab9bb 6px,transparent 6px,transparent 10px)}
+#cern-reading blockquote{margin:1.75rem 0 1.625rem;border-left:4px solid #cf8b37;padding:4px 0 5px 1.5625rem;font-size:clamp(1.5625rem,3.1cqw,2.0625rem);line-height:1.32;font-style:italic;color:#154847}
+#cern-reading blockquote.verse{font-size:1.5625rem}
+#cern-reading .symbols{background:#ecf0e8;border-top:1px solid #cedbd4}
+#cern-reading .lab{background:linear-gradient(160deg,#0c2837,#103e49)}
+#cern-reading .instrument{margin:26px 0;border:1px solid #537382;border-radius:12px;padding:22px;background:#0b2634}
+#cern-reading .diagram{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#cern-reading .diagram h5{font:600 0.9375rem/1.4 var(--ui);color:var(--teal);text-align:center}
+#cern-reading .diagram svg{display:block;width:100%;font-family:var(--ui)}
+#cern-reading .instrument label{display:block;color:var(--gold);font:700 1rem/1.5 var(--ui)}
+#cern-reading input[type=range]{width:100%;margin:3px 0;display:block;height:34px;cursor:pointer;accent-color:#ffc479}
+#cern-reading .marks{color:var(--teal);font-size:0.8125rem}
+#cern-reading #c68-status{margin:1.125rem 0 0.8125rem;font:1.0625rem/1.5 var(--ui)}
+#cern-reading details{border-top:1px solid #c1d0c9;padding:15px 0}
+#cern-reading summary{cursor:pointer;color:var(--sea);font:650 1rem/1.5 var(--ui)}
+#cern-reading details p{margin:14px 0}
+#cern-reading details ul,#cern-reading ol{padding-left:24px}
+#cern-reading details li{margin:9px 0;font:0.9375rem/1.52 var(--ui)}
+#cern-reading aside{padding:23px 26px;background:#e0ece5;border-radius:9px;margin:24px 0 28px}
+#cern-reading aside h4{font-size:1.625rem}
+#cern-reading aside p{font-size:1.125rem;margin:0.75rem 0}
+#cern-reading aside a{font:650 0.9375rem var(--ui)}
+#cern-reading .citations{padding-bottom:10px}
+#cern-reading .citations h3{font-size:2.125rem}
+#cern-reading .citations .muted{margin-bottom:24px}
+#cern-reading dialog{background:#061822;color:#f6f5ee;padding:13px 14px;border:1px solid #73909a;border-radius:12px;width:97cqw;max-width:1550px;max-height:96dvh}
+#cern-reading dialog::backdrop{background:#041722e6}
+#cern-reading dialog .row{justify-content:space-between;margin-bottom:10px}
+#cern-reading #c68-pan{overflow:auto;max-height:68dvh}
+#cern-reading #c68-pan img{display:block;width:100%;max-height:68dvh;object-fit:contain;cursor:zoom-in}
+#cern-reading #c68-pan.expanded img{width:175%;min-width:1100px;max-height:none;cursor:zoom-out}
+#cern-reading #c68-which{font:0.875rem/1.45 var(--ui);margin:0.625rem auto 0}
+@container (max-width:810px){
+#cern-reading .lead{display:block}
+#cern-reading .intro{padding:32px 7% 10px}
+#cern-reading .air{padding:16px 7%}
+#cern-reading .det{display:block;padding:15px 0 28px;margin:0 7%}
+#cern-reading .readout{margin-top:12px}
+#cern-reading .lead .ctitle{font-size:3.75rem}
+#cern-reading .sheet{display:block}
+#cern-reading .sheet figure{margin-bottom:24px}
+#cern-reading .sheet .picture{max-width:630px;margin:auto}
+#cern-reading .sheet .picture img{max-height:500px}
+#cern-reading .sheet h4{font-size:1.75rem}
+}
+@container (max-width:625px){
+#cern-reading .flow,#cern-reading .close,#cern-reading .lab,#cern-reading .maps{padding:32px 6%}
+#cern-reading .lead .ctitle{font-size:3.125rem}
+#cern-reading .intro h3{font-size:2rem}
+#cern-reading .intro p{font-size:1.125rem}
+#cern-reading .kicker{font-size:0.6875rem}
+#cern-reading .controls{gap:5px}
+#cern-reading .controls button{font-size:0.8125rem;padding:9px 0.75rem}
+#cern-reading .mapctrl button{font-size:0.8125rem;padding:8px 0.625rem}
+#cern-reading .air{padding:10px 3% 16px}
+#cern-reading .air figcaption{margin:10px 4% 0}
+#cern-reading .det .controls button{flex:1;padding:8px 5px}
+#cern-reading .sheet .picture img{max-height:none}
+#cern-reading .diagram{gap:6px}
+#cern-reading .diagram h5{font-size:0.8125rem}
+#cern-reading .instrument{padding:17px 10px}
+#cern-reading .instrument label{font-size:0.875rem;margin-top:8px}
+#cern-reading .bar{font-size:0.8125rem}
+#cern-reading .citations{padding-bottom:6px}
+#cern-reading .bar b{white-space:nowrap}
+#cern-reading .enlarge{font-size:0.75rem}
+}
+@media print{
+#cern-reading dialog,#cern-reading .controls,#cern-reading .enlarge,#cern-reading #c68-marker,#cern-reading .tip,#cern-reading input,#cern-reading .marks,#cern-reading .instrument label{display:none!important}
+#cern-reading .lead,#cern-reading .night,#cern-reading .lab,#cern-reading .symbols,#cern-reading .sheet .picture,#cern-reading .instrument,#cern-reading .paper,#cern-reading .close,#cern-reading .scale{display:block;background:white!important;color:#132b30!important;padding:0;margin:12px 0}
+#cern-reading .lead .kicker,#cern-reading .night .kicker,#cern-reading .night a,#cern-reading .lead a,#cern-reading .intro h3,#cern-reading .sheet h4,#cern-reading .bar b,#cern-reading figcaption{color:#17564f}
+#cern-reading .intro,#cern-reading .air,#cern-reading .det{padding:0;margin:12px 0}
+#cern-reading .det{display:block}
+#cern-reading figure,#cern-reading .sheet,#cern-reading .diagram,#cern-reading .scale,#cern-reading blockquote,#cern-reading .instrument{break-inside:avoid}
+#cern-reading .ctitle,#cern-reading h3,#cern-reading h4,#cern-reading summary{break-after:avoid}
+#cern-reading .sheet[hidden],#cern-reading .readout p[hidden]{display:block!important}
+#cern-reading .sheet{display:block!important}
+#cern-reading .sheet img,#cern-reading .photo img{height:auto;max-height:89mm!important;object-fit:contain}
+#cern-reading .sheet .picture{margin:0}
+#cern-reading .flow>p,#cern-reading .sheet p,#cern-reading .night>p,#cern-reading .intro p,#cern-reading .readout p{font-size:11.5pt;line-height:1.45;margin:8px 0}
+#cern-reading .lead .ctitle{font-size:38pt}
+#cern-reading h3,#cern-reading .intro h3{font-size:23pt;margin:0.875rem 0}
+#cern-reading h4{font-size:18pt}
+#cern-reading .diagram{margin:auto;max-width:440px;background:#0b2634;print-color-adjust:exact}
+#cern-reading .track{print-color-adjust:exact}
+#cern-reading .refs,#cern-reading figcaption,#cern-reading .muted{font-size:9pt}
+#cern-reading .readout b{color:#123c4b}
+#cern-reading .instrument{padding:10px}
+}
+#cern-reading .initials{margin-top:24px;padding-bottom:0}
+#cern-reading .mapintro{max-width:740px}
+#cern-reading .close p+p{margin-top:24px}
+
+#cern-reading .flow>p,#cern-reading .night>p,#cern-reading .sheet p,#cern-reading details>p{margin:1em 0}
+#cern-reading .flow>p:last-child,#cern-reading .night>p:last-child{margin-bottom:0}
+#cern-reading .initials{margin-top:1.4em}
+#cern-reading .ctitle{margin:10px 0 14px}
+#cern-reading .intro p+p{margin-top:1em}
+#cern-reading #c68-pan.expanded img{max-width:none}
+#cern-reading button.picture{margin:0;line-height:1.25}
+#cern-reading figure figcaption{margin-top:10px;color:#d2e2e4}
+#cern-reading .scale .bar b{white-space:nowrap}
+#cern-reading .diagram h5{color:var(--teal);text-align:center}
+#cern-reading .paper{background:transparent}
+#cern-reading .symbols{background:#ecf0e8}
+#cern-reading .sheet figure{margin:0}
+#cern-reading .readout p{font:inherit}
+#cern-reading .sheet div{min-width:0}
+#cern-reading .mapctrl{gap:7px}
+#cern-reading .diagram svg{max-height:310px}
+#cern-reading aside a{font-weight:bold}
+#cern-reading .maps{padding-inline:5%}
+#cern-reading .controls button{font-size:.88rem}
+#cern-reading .det .controls button{padding:10px 13px}
+@container (max-width:970px){
+ #cern-reading .det{grid-template-columns:1fr 1.22fr;margin:0 4%;padding-inline:0;column-gap:18px}
+ #cern-reading .det .controls button{padding:10px 11px}
+ #cern-reading .intro{padding-left:6cqw}
+}
+@container (max-width:810px){
+ #cern-reading .sheet figure{margin:0 auto 22px}
+ #cern-reading .intro{padding:30px 6% 9px}
+ #cern-reading .det{padding-bottom:23px;margin-inline:6%}
+}
+@container (max-width:625px){
+ #cern-reading .det .controls button{padding:8px 5px;flex:auto}
+ #cern-reading .controls button{font-size:.81rem;padding:8px 10px}
+ #cern-reading .mapctrl{gap:4px}
+ #cern-reading .mapctrl button{padding-inline:8px}
+ #cern-reading .picture img{width:100%;height:auto}
+ #cern-reading .diagram h5{font-size:.84rem}
+ #cern-reading .air figcaption{margin-inline:3%}
+ #cern-reading .diagram{gap:0}
+}
+@container (max-width:365px){
+ #cern-reading .ctitle{font-size:2.55rem}
+ #cern-reading h4,#cern-reading .sheet h4,#cern-reading aside h4{font-size:1.39rem}
+ #cern-reading .intro h3,#cern-reading h3,#cern-reading .citations h3{font-size:1.65rem}
+ #cern-reading .bar,#cern-reading .controls button{font-size:.77rem}
+ #cern-reading .instrument{padding-inline:7px}
+ #cern-reading .mapctrl button{padding:7px}
+ #cern-reading aside{padding:16px}
+}
+@media print{
+ #cern-reading{border:none;overflow:visible;container-type:normal;background:white;color:#102c31;font-size:11pt;margin:0}
+ #cern-reading figure .picture,#cern-reading button.picture{display:block!important;width:100%}
+ #cern-reading .lead,#cern-reading .night,#cern-reading .sheet,#cern-reading .lab,#cern-reading section,#cern-reading .close{background:white;color:#132b30}
+ #cern-reading .sheet[hidden],#cern-reading .readout p[hidden]{display:block!important}
+ #cern-reading .det .controls,#cern-reading .enlarge,#cern-reading .mapctrl,#cern-reading .controls{display:none!important}
+ #cern-reading figure figcaption,#cern-reading .lead a,#cern-reading .night a{color:#145650}
+ #cern-reading .diagram h5{color:white}
+ #cern-reading .diagram{background:#0b2634;print-color-adjust:exact}
+ #cern-reading .scale .tip{display:block;color:#112f35}
+ #cern-reading .ctitle{font-size:35pt}
+ #cern-reading .paper,#cern-reading .flow,#cern-reading .maps,#cern-reading .intro{padding:0}
+}

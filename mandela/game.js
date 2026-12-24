@@ -35,7 +35,7 @@ function backButton(){
 }
 function filter(){
  const q=fold($('query').value)
- pool=questions.filter(e=>local(e)&&(!category||e.cat===category)&&(!q||fold(e.search).includes(q)))
+ pool=questions.filter(e=>local(e)&&(!category||e.cat===category)&&(!q||(q==='cern'?/\bcern\b/i.test(e.search):fold(e.search).includes(q))))
  if(q&&!category&&!country.value)pool.push(...inlineReadings.filter(e=>fold(e.keywords).includes(q)))
  pool.sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
  for(let b of $('try').children)b.setAttribute('aria-pressed',String(b.dataset.category===category&&(category!==''||!country.value)))
