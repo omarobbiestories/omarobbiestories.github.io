@@ -1,0 +1,176 @@
+/* Copenhagen and the double slit, shared by both reading views. */
+#copenhagen{container-type:inline-size;display:block;max-width:100%;text-align:left}
+#copenhagen :is(header,section,nav,aside,p,h4,h5,h6,ol,li,footer,figure,figcaption,details,div,button,input){margin:0;padding:0;border:none;min-width:0;max-width:none;color:inherit;background:none;box-shadow:none;text-align:inherit;font:inherit}
+#copenhagen :is(h4,h5,h6){font-family:Georgia,serif}
+#copenhagen :is(img,svg){display:block;width:100%;margin:0;max-height:none;height:auto;cursor:default;border:none;box-shadow:none;border-radius:0}
+#copenhagen button{text-align:center;min-width:0;max-width:100%;white-space:normal}
+#copenhagen input{padding:0}
+#copenhagen [hidden]{display:none!important}
+#copenhagen p{text-indent:0}
+#copenhagen .bibliog li{list-style:decimal}
+#panel:has(#copenhagen)>h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+article#copenhagen *{box-sizing:border-box}
+article#copenhagen{--sea:#096566;--ink:#112f42;--sky:#afdcd9;--dark:#0b2334;--cream:#fbf8ef;--gold:#f8d195;--sand:#efe9dc;--line:#b8cfc6;--ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+article#copenhagen{margin:0;background:var(--cream);color:var(--ink);font:1.17rem/1.61 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+article#copenhagen,article#copenhagen figure,article#copenhagen h4,article#copenhagen h5,article#copenhagen h6,article#copenhagen p,article#copenhagen ul,article#copenhagen ol{margin:0}
+article#copenhagen a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.2em}
+article#copenhagen a:hover{text-decoration-thickness:2px}
+article#copenhagen button,article#copenhagen summary,article#copenhagen input{cursor:pointer;touch-action:manipulation}
+article#copenhagen button{font:600 1rem/1.3 var(--ui);min-height:46px;border:1px solid #82a5ae;background:transparent;color:inherit;padding:9px 14px;border-radius:7px;font-variant-numeric:tabular-nums}
+article#copenhagen button[aria-pressed=true],article#copenhagen button:hover{color:#102d3d;background:var(--gold);border-color:var(--gold)}
+article#copenhagen :focus-visible{outline:3px solid #dd7937;outline-offset:4px}
+article#copenhagen ::selection{color:#0b2334;background:#f8d195}
+article#copenhagen :target{scroll-margin-top:1.8rem}
+article#copenhagen h4,article#copenhagen h5,article#copenhagen h6{font-weight:400;letter-spacing:-.038em;line-height:1.06;text-wrap:balance}
+article#copenhagen h4{font-size:clamp(3.1rem,6.5cqw,5.75rem);margin:.25em 0 .32em}
+article#copenhagen h4 i{color:var(--gold)}
+article#copenhagen h5{font-size:clamp(2.15rem,4.5cqw,3.25rem);margin:.27em 0 .42em}
+article#copenhagen h6{font-size:clamp(1.6rem,3cqw,2rem);margin:.55em 0 .32em}
+article#copenhagen p+p{margin-top:.86em}
+article#copenhagen .wrap{width:min(1140px,100% - 3rem);margin:auto}
+article#copenhagen .text{width:min(730px,100% - 3rem);margin:auto}
+article#copenhagen .tag,article#copenhagen .mini,article#copenhagen .stepnote,article#copenhagen .steps,article#copenhagen summary,article#copenhagen figcaption,article#copenhagen .bibliog{font:500 1rem/1.52 var(--ui)}
+article#copenhagen .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.155em;font-weight:750;color:var(--sea)}
+article#copenhagen .mini,article#copenhagen figcaption{font-size:.94rem;line-height:1.53}
+article#copenhagen header,article#copenhagen footer,article#copenhagen .lab{background:var(--dark);color:var(--cream)}
+article#copenhagen header{background:radial-gradient(ellipse at 16% 16%,#164650 0,transparent 58%),#091f30}
+article#copenhagen header a,article#copenhagen .lab a,article#copenhagen footer a{color:var(--sky)}
+article#copenhagen header .tag,article#copenhagen .lab .tag,article#copenhagen footer .tag{color:var(--gold)}
+article#copenhagen .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+article#copenhagen .duo{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.18fr);gap:5%;align-items:center;padding:clamp(2.2rem,5.8cqw,5.3rem) 0}
+article#copenhagen .intro p:last-child{max-width:25em;font-size:clamp(1.22rem,2.1cqw,1.55rem);line-height:1.49}
+article#copenhagen .instrument{background:#071926;border:1px solid #456772;border-radius:16px;padding:clamp(14px,2.1cqw,26px);box-shadow:0 15px 39px #040e172e}
+article#copenhagen .counter{font:500 clamp(1.65rem,3.8cqw,2.5rem)/1.1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+article#copenhagen .steps,article#copenhagen .stepnote,article#copenhagen .instrument figcaption,article#copenhagen .lab figcaption{color:#b9d7da}
+article#copenhagen .steps{font-size:.9rem}
+article#copenhagen .viewer{overflow:hidden;position:relative;width:100%;background:black;aspect-ratio:600/268;margin:17px 0;border-radius:4px;border:1px solid #42616b}
+article#copenhagen .viewer>img{position:absolute;top:0;left:0;display:block;width:100%;max-width:none;transform:translateY(-8.31117%)}
+article#copenhagen .buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+article#copenhagen .buttons button{padding:7px 3px}
+article#copenhagen .stepnote{min-height:3.1em;margin:15px 0 10px}
+article#copenhagen .next{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+article#copenhagen .next button{border:0;background:var(--sky);color:var(--dark);padding-inline:17px}
+article#copenhagen .next button:hover{background:white}
+article#copenhagen .next,article#copenhagen .buttons,article#copenhagen .range-end,article#copenhagen .tag{font-family:var(--ui)}
+article#copenhagen .subnav{padding:17px 0 23px;display:flex;align-items:center;gap:10px 26px;flex-wrap:wrap;border-top:1px solid #8ab5b545}
+article#copenhagen section,article#copenhagen footer{padding:clamp(2.9rem,5.6cqw,5.25rem) 0}
+article#copenhagen section+section.text{border-top:1px solid var(--line)}
+article#copenhagen aside{margin-top:1.4em;padding:.15rem 0 .15rem 1.25rem;border-left:3px solid #b78742;font-style:italic;font-size:1.32em;line-height:1.32}
+article#copenhagen details{margin-top:1.5em;border-block:1px solid var(--line);padding:0}
+article#copenhagen summary{font-weight:650;color:var(--sea);padding:17px 0}
+article#copenhagen details[open]{padding-bottom:1.3rem}
+article#copenhagen details img{width:100%;height:auto;margin:auto;display:block}
+article#copenhagen .original{max-width:460px}
+article#copenhagen details figcaption{padding-top:.9rem}
+article#copenhagen .lab{background:linear-gradient(130deg,#0d3541,#0a2033 65%)}
+article#copenhagen .lab .wrap{max-width:925px}
+article#copenhagen .lab .text{margin-left:0;width:min(100%,740px)}
+article#copenhagen .scope{margin:2rem 0 1.5rem}
+article#copenhagen .strip{display:grid;align-items:center;background:#000;position:relative;border:1px solid #344954;border-radius:5px;min-height:83px;overflow:hidden;margin-bottom:18px}
+article#copenhagen .strip img{display:block;width:100%;grid-area:1/1}
+article#copenhagen .strip [hidden]{display:none}
+article#copenhagen .presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+article#copenhagen .range-end{color:#cde3e3;font-size:.88rem;font-weight:500}
+article#copenhagen input[type=range]{accent-color:var(--gold);display:block;margin:.3rem 0 0;width:100%;height:42px;direction:ltr}
+article#copenhagen output{font-variant-numeric:tabular-nums;color:var(--gold)}
+article#copenhagen .scope .row{margin-top:1.4rem;gap:7px 14px}
+article#copenhagen #c71-viewtext{margin:13px 0;min-height:3.05em}
+article#copenhagen .lab details{border-color:#56717b}
+article#copenhagen .lab summary{color:var(--sky)}
+article#copenhagen .timeline{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:8px 0 1rem}
+article#copenhagen .timeline figcaption{text-align:center;padding:.4rem 0;color:var(--ink);font-weight:650}
+article#copenhagen .timeline svg{display:block;width:100%;height:auto;border-radius:9px}
+article#copenhagen .history{background:var(--sand)}
+article#copenhagen .history details{border-color:#9caea8}
+article#copenhagen .history[open] summary{color:var(--ink)}
+article#copenhagen .note{border-block:1px solid var(--line);padding:1.2rem 0;margin:1.6rem 0}
+article#copenhagen .note b{color:var(--sea)}
+article#copenhagen .links{display:flex;align-items:center;gap:10px 26px;flex-wrap:wrap;margin-top:1.75em}
+article#copenhagen .bibliog{padding-left:1.45em;line-height:1.6}
+article#copenhagen .bibliog li{margin-bottom:1rem;padding-left:.35em}
+article#copenhagen .bibliog li::marker{color:var(--gold)}
+article#copenhagen footer h5{font-size:clamp(1.85rem,4cqw,2.65rem)}
+article#copenhagen footer .mini{color:#c4d9d9;margin-top:1rem}
+article#copenhagen footer .text{width:min(830px,100% - 3rem)}
+article#copenhagen footer .end{margin-top:2rem;padding-top:1.25rem;border-top:1px solid #53717a}
+@container (max-width:800px){
+article#copenhagen .duo{grid-template-columns:1fr;gap:2rem}
+article#copenhagen .intro p:last-child{max-width:32em}
+article#copenhagen h4{max-width:12em;font-size:clamp(2.55rem,8cqw,4.1rem)}
+article#copenhagen .wrap,article#copenhagen .text,article#copenhagen footer .text{width:min(690px,100% - 2.25rem)}
+article#copenhagen .instrument{padding:18px}
+}
+@container (max-width:560px){
+article#copenhagen .intro p:last-child{font-size:1.18rem;line-height:1.46}
+article#copenhagen .duo{padding:1.8rem 0 1.5rem;gap:1.3rem}
+article#copenhagen .tag{font-size:.72rem;letter-spacing:.12em}
+article#copenhagen .instrument{padding:13px;border-radius:11px}
+article#copenhagen .buttons{gap:5px}
+article#copenhagen .buttons button{font-size:.94rem}
+article#copenhagen .stepnote{font-size:.97rem}
+article#copenhagen .next{gap:10px}
+article#copenhagen .subnav{gap:8px 17px}
+article#copenhagen .mini,article#copenhagen figcaption,article#copenhagen .steps,article#copenhagen .range-end{font-size:.86rem}
+article#copenhagen .timeline{gap:8px}
+article#copenhagen .timeline figcaption{font-size:.87rem}
+article#copenhagen .instrument .row{gap:5px}
+article#copenhagen .viewer{margin:13px 0}
+article#copenhagen aside{font-size:1.26em}
+article#copenhagen .next button{font-size:.92rem}
+}
+@container (max-width:375px){
+article#copenhagen .wrap,article#copenhagen .text,article#copenhagen footer .text{width:calc(100% - 1.62rem)}
+article#copenhagen .buttons button{font-size:.82rem}
+article#copenhagen .instrument{padding:10px}
+article#copenhagen .steps{font-size:.8rem}
+article#copenhagen .counter{font-size:1.38rem}
+}
+@media print{
+article#copenhagen *{box-shadow:none!important;print-color-adjust:exact}
+article#copenhagen .duo{display:block;padding:1rem 0}
+article#copenhagen h4{font-size:34pt}
+article#copenhagen h5{font-size:24pt}
+article#copenhagen{font-size:12pt}
+article#copenhagen .instrument{margin-top:1rem}
+article#copenhagen .viewer{max-width:410px;margin-inline:auto}
+article#copenhagen .instrument,article#copenhagen figure,article#copenhagen aside{break-inside:avoid}
+article#copenhagen .buttons,article#copenhagen .next button,article#copenhagen input,article#copenhagen .range-end,article#copenhagen .subnav{display:none}
+article#copenhagen section,article#copenhagen footer{padding:1.2rem 0}
+}
+article#copenhagen{margin:1.6rem auto;border:1px solid #cddad6;border-radius:13px;overflow:hidden}
+article#copenhagen h4{color:var(--cream)}
+article#copenhagen :is(header,.lab,footer) a{color:var(--sky)}
+article#copenhagen .timeline figure{font-size:1rem}
+article#copenhagen .original{max-width:min(100%,460px)}
+article#copenhagen :is(.instrument,.viewer,.scope,.strip,.buttons,.counter){max-width:100%}
+article#copenhagen :is(section,details,li,footer,figure){scroll-margin-top:1rem}
+article#copenhagen input[type=range]{width:100%;display:block;max-width:100%;padding:0}
+article#copenhagen input[type=range]::-webkit-slider-runnable-track{cursor:pointer}
+article#copenhagen #c71-distance{white-space:nowrap}
+article#copenhagen .strip{aspect-ratio:697/110}
+article#copenhagen .viewer{border:0}
+article#copenhagen .viewer>img{width:100%;max-width:100%;height:auto;min-height:0}
+article#copenhagen *{min-width:0}
+article#copenhagen .bibliog a{overflow-wrap:anywhere}
+@container (max-width:32em){
+ article#copenhagen .wrap,article#copenhagen .text,article#copenhagen footer .text{width:calc(100% - 28px)}
+ article#copenhagen h4{font-size:clamp(1.85rem,9.9cqw,3rem)}
+ article#copenhagen h5{font-size:clamp(1.55rem,8cqw,2.4rem)}
+ article#copenhagen .instrument{padding:10px}
+ article#copenhagen .buttons button{font-size:clamp(.7rem,4.15cqw,.98rem);padding-inline:1px}
+ article#copenhagen .buttons{gap:4px}
+ article#copenhagen aside{font-size:1.15em;padding-left:.85rem}
+}
+@container (max-width:17em){
+ article#copenhagen .buttons:not(.presets){grid-template-columns:repeat(3,minmax(0,1fr))}
+ article#copenhagen .steps{display:none}
+ article#copenhagen .timeline{grid-template-columns:1fr}
+ article#copenhagen .wrap,article#copenhagen .text,article#copenhagen footer .text{width:calc(100% - 20px)}
+}
+@media print{
+ article#copenhagen{overflow:visible;container-type:normal;display:block;border:0}
+ article#copenhagen .instrument,article#copenhagen :is(figure,aside){break-inside:avoid}
+ article#copenhagen .strip{min-height:0}
+ article#copenhagen #c71-full{width:33%;max-height:none}
+ article#copenhagen :is(.buttons,.next button,.subnav, input[type=range], .range-end){display:none}
+}
