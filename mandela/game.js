@@ -55,7 +55,7 @@ function catalogue(e){
 }
 function locationLine(e){
  const line=make('div','','where9')
- line.append(make('span',mode+' · '+e.cat),make('span',e.inlineReading?'Illustrated essay':'Explorer page '+(cursor+1)+' of '+order.length))
+ line.append(make('span',mode+' · '+e.cat),make('span',e.inlineReading?(e.id===263?'Reading':'Illustrated essay'):'Explorer page '+(cursor+1)+' of '+order.length))
  const link=make('a','Book · Chapter '+e.chapter+' ↗')
  link.href='book.html#'+e.book;link.target='_blank';link.rel='noopener'
  link.title='Open the book at this section in a new tab'
