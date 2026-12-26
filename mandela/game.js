@@ -64,7 +64,7 @@ function exampleNav(){
 function locationLine(e){
  const line=make('div','','where9')
  line.append(make('span',mode+' · '+e.cat),make('span',e.inlineReading?([259,263].includes(e.id)?'Reading':'Illustrated essay'):'Explorer page '+(cursor+1)+' of '+order.length))
- const link=make('a','Book · Chapter '+e.chapter+' ↗')
+ const link=make('a','Book · '+(e.part||e.cat)+' ↗')
  link.href='book.html#'+e.book;link.target='_blank';link.rel='noopener'
  link.title='Open the book at this section in a new tab'
  line.append(link);return line
