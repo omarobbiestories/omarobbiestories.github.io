@@ -5,7 +5,7 @@ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’' .:–
 function make(t,txt,cls){let el=document.createElement(t);el.textContent=txt;if(cls)el.className=cls;return el}
 function btn(label,fn,cls){let b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
 const questions=D.filter(e=>e.q)
-const inlineReadings=D.filter(e=>e.inlineReading)
+const inlineReadings=D.filter(e=>e.inlineReading||e.bookOnly)
 const alphabet=new Intl.Collator('en-AU',{numeric:true,sensitivity:'base'})
 let mode='',category='',historyStack=[],selection=null
 for(let cat of ['',...new Set(questions.map(e=>e.cat))].sort(alphabet.compare)){
@@ -44,7 +44,7 @@ function filter(){
  $('grid').replaceChildren(...pool.map(e=>{let b=btn(e.title,()=>catalogue(e));b.append(make('small',e.cat+(e.q?'':' · Reading')));return b}))
 }
 function hide(){active=null;revealed=false;$('panel').replaceChildren();$('panel').hidden=true;document.body.classList.remove('playing')}
-function browse(){remember();hide();category='';country.value='';$('query').value='';filter();$('search').scrollIntoView();$('query').focus({preventScroll:true})}
+function browse(){remember();hide();if(location.hash)history.replaceState(null,'',location.pathname+location.search);category='';country.value='';$('query').value='';filter();$('search').scrollIntoView();$('query').focus({preventScroll:true})}
 function focus(){let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
 function catalogue(e){
  if(e.inlineReading){start(e.id,[e.id],'Reading');return}
@@ -52,6 +52,14 @@ function catalogue(e){
  if(!local(e))country.value=""
  const group=D.filter(x=>local(x)&&x.cat===e.cat&&!!x.q===!!e.q).sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
  start(e.id,group.map(x=>x.id),country.value||'A–Z')
+}
+function exampleNav(){
+ const nav=make('nav','','example-nav no-print');nav.setAttribute('aria-label','Example navigation');
+ const back=btn('Return to Memory Explorer',browse);nav.append(back);
+ for(const [label,href,cls] of [['Mandela Home','index.html','mandela-home'],['Oma Robbie Stories','https://omarobbiestories.com.au/','']]){
+  const a=make('a',label,cls);a.href=href;nav.append(a)
+ }
+ return nav
 }
 function locationLine(e){
  const line=make('div','','where9')
@@ -69,7 +77,7 @@ function ask(id,choice=null){
  selection=choice
  hide();active=byId.get(id);if(!active)return
  let e=active, panel=$('panel');panel.hidden=false;document.body.classList.add("playing")
- panel.append(locationLine(e),make('h2',e.title))
+ panel.append(exampleNav(),locationLine(e),make('h2',e.title))
  if(choice!==null){reveal(choice);return}
  if(!e.q){reveal(-1);return}
  if(e.cat==='Animals'&&!e.revealOnly&&$('animal54')){
@@ -90,11 +98,11 @@ function ask(id,choice=null){
  ;labels55(e).forEach((label,i)=>{let b=btn(label,()=>reveal(i),'option');b.prepend(make('b','ABCDE'[i]));b.setAttribute('aria-keyshortcuts',(i+1)+' '+'ABCDE'[i]);panel.append(b)})
  let bar=make('div','','hline no-print')
  bar.append(backButton(),btn('Skip',next),btn('Browse all',browse),make('small',e.choices?'No right or wrong answers. Choose A–'+'ABCDE'[e.choices.length-1]+' or 1–'+e.choices.length+'.':'Tap a choice or press A, B, C or 1, 2, 3.'))
- panel.append(bar);focus()
+ panel.append(bar,exampleNav());focus()
 }
 function reveal(i){
  let e=active;selection=i;revealed=true
- let panel=$('panel');panel.replaceChildren(locationLine(e),make('h2',e.title))
+ let panel=$('panel');panel.replaceChildren(exampleNav(),locationLine(e),make('h2',e.title))
  if(i>=0)panel.append(make('p','You chose “'+labels55(e)[i]+'”.','meta'))
  function actions(){
   let bar=make('div','','hline no-print')
@@ -112,7 +120,7 @@ function reveal(i){
  }
  panel.append(answer)
  if(e.inlineReading)answer.dispatchEvent(new CustomEvent('readingopened',{bubbles:true}))
- if(answer.querySelector("img,svg")||answer.textContent.length>450)panel.append(actions())
+ panel.append(actions(),exampleNav())
  answer.querySelectorAll('a[href^="#"]').forEach(a=>{let n=D.find(t=>t.alias.includes(a.getAttribute('href').slice(1)));if(n)a.onclick=ev=>{ev.preventDefault();if(e===n){let d=answer.querySelector('.extra');if(d){d.open=true;d.scrollIntoView()}}else catalogue(n)}})
  focus()
 }

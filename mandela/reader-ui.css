@@ -26,3 +26,14 @@ html{scroll-padding-top:calc(var(--toolbar-height,70px) + 65px)}
 @media(max-width:850px){#tools .brand{display:inline-flex;font-size:14px;padding:3px}#tools{gap:4px}#tools a{font-size:13px}}
 @media(max-width:560px){#tools .brand{order:2}#tools .group{order:3;flex-basis:auto}#tools{max-width:100%;display:flex}#tools a,#tools button{min-height:37px}#tools .brand{width:100px}#tools .group button{min-width:38px}#tools::before{content:'';width:100%;order:1;height:0;margin:-2px}body .bookmark{padding:7px 8px;font-size:12px;gap:.25rem}body .bookmark #location{max-width:34vw}}
 @media(max-width:355px){#tools a{padding:4px;font-size:12px}}
+
+/* Checkpoint 74 — navigation and accessible comparison table */
+#tools .brand,#tools .brand.current,.mandela-home{background:#d7e7d4!important;color:#193828!important;border:1px solid #829c85!important;padding:7px 11px!important;border-radius:6px}
+#tools .brand:hover,#tools .brand:focus-visible,.mandela-home:hover,.mandela-home:focus-visible{background:#bdd4ba!important;color:#193828!important}
+@media(max-width:850px){#tools .brand{display:inline-flex;font:inherit}}
+.example-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.example-nav button,.example-nav a,.explore-jump{font:600 .9rem/1.35 system-ui;min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #9cb6a6;border-radius:6px;background:#fffdf7;color:#153b39;text-decoration:none;cursor:pointer}
+.translation-table{overflow-x:auto;max-width:100%;margin:1rem 0}
+.translation-table table{border-collapse:collapse;width:100%;font-size:.93rem}
+.translation-table th,.translation-table td{padding:.65rem;border:1px solid #c8d4c7;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.translation-table thead th{background:#e3ede0;color:#193828}

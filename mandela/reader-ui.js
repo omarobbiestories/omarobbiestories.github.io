@@ -1,6 +1,6 @@
 (()=>{
 const tools=document.createElement('div');tools.id='tools';tools.setAttribute('role','navigation');tools.setAttribute('aria-label','Reading tools')
-tools.innerHTML='<a class="brand" href="index.html">Mandela home</a><a href="https://omarobbiestories.com.au/">Main home</a><a href="explore.html">Play &amp; search</a><a href="book.html#cp70-contents">Book</a><a href="sources.html">Sources</a><div class="group"><button aria-label="Smaller text">A−</button><button aria-label="Larger text">A+</button><button>Print</button></div>'
+tools.innerHTML='<a class="brand" href="index.html">Mandela Home</a><a href="https://omarobbiestories.com.au/">Oma Robbie Stories</a><a href="explore.html">Memory Explorer</a><a href="book.html#cp70-contents">Book</a><a href="sources.html">Sources</a><div class="group"><button aria-label="Smaller text">A−</button><button aria-label="Larger text">A+</button><button>Print</button></div>'
 document.body.prepend(tools);
 for(let a of tools.querySelectorAll('a'))if(a.getAttribute('href').split('#')[0].endsWith(document.body.dataset.page))a.className+=' current'
 let level=0;function resize(n){level=Math.min(4,Math.max(-2,level+n));let scale=1+level*.1;document.documentElement.style.fontSize=16*scale+'px';document.body.style.fontSize='1.12rem';tools.querySelector('[aria-label="Smaller text"]').disabled=level===-2;tools.querySelector('[aria-label="Larger text"]').disabled=level===4}
