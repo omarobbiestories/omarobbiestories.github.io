@@ -15,12 +15,23 @@ dialog button{margin:0;padding:10px 13px}
 dialog p{text-align:center;margin:10px 0;font-size:16px}
 dialog nav{gap:4px}
 @media(max-width:650px){.photos{grid-template-columns:1fr}dialog img{height:55dvh}}
+
+.boards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.boards img{aspect-ratio:auto;height:auto;max-height:62vh;object-fit:contain}
+.boards figure:first-child{width:100%}
+@media(max-width:650px){.boards{grid-template-columns:1fr}}
 </style>
 <header id="top"><strong><a href="index.html">Oma Robbie Stories</a></strong><nav><a href="#stories">19 stories</a><a href="#next">Still to come</a></nav></header>
 <div class="cover"><main><small>By Robin K</small><h1>Robin’s Art</h1><p>Some of my murals are still there. Others have been painted over. Here are the places, the people and the little things I remember about painting them.</p></main>
 <figure><a href="images/art1.jpg"><img src="images/art1.jpg" alt="Robin painting reeds along the shore of a blue lake beneath snowy peaks" width="442" height="739"></a><figcaption>Painting the shoreline · View full photograph</figcaption></figure></div>
-<section id="stories"><h2>The collection</h2><p>Open a title to read its story, or <a href="#bathroom-ceiling">see the seven photographs of my bathroom ceiling</a>.</p><button onclick="let all=this.textContent==='Open all stories';document.querySelectorAll('details').forEach(d=>d.open=all);this.textContent=all?'Close all stories':'Open all stories'">Open all stories</button>
-<details><summary><b>01</b>Australian landscapes and wildlife</summary><p>I sealed each 150 × 90 cm MDF board with BondCrete before painting in acrylic. In two of these landscapes, a black swan and three white cygnets glide past the gum trees. In the third, the moon hangs over blue water.</p></details>
+<section id="stories"><h2>The collection</h2><p>Open a title to read its story. You can also go straight to the photographs of <a href="#board-art">my paintings on board</a> or <a href="#bathroom-ceiling">my bathroom ceiling</a>.</p><button onclick="let all=this.textContent==='Open all stories';document.querySelectorAll('details').forEach(d=>d.open=all);this.textContent=all?'Close all stories':'Open all stories'">Open all stories</button>
+<details id="board-art"><summary><b>01</b>Australian landscapes and wildlife</summary><p>I sealed each 150 × 90 cm MDF board with BondCrete before painting in acrylic. In two of these landscapes, a black swan and three white cygnets glide past the gum trees. In the third, the moon hangs over blue water.</p><p><small>5 photographs · Select any to enlarge</small></p><div class="photos boards">
+<figure><a href="images/art/boards/moon.webp" aria-label="Enlarge photograph 1 of 5, Moonrise over the lake"><img src="images/art/boards/moon.webp" alt="A pale moon casts a narrow reflection on blue water beside a leaning gum tree"></a><figcaption>Moonrise over the lake</figcaption></figure>
+<figure><a href="images/art/boards/gum.webp" aria-label="Enlarge photograph 2 of 5, A black swan beneath the gum tree"><img src="images/art/boards/gum.webp" alt="A leafy gum stands against a red and gold sky with a swan family in the foreground"></a><figcaption>A black swan beneath the gum tree</figcaption></figure>
+<figure><a href="images/art/boards/family.webp" aria-label="Enlarge photograph 3 of 5, Detail · Three white cygnets"><img src="images/art/boards/family.webp" alt="Three cygnets follow a black swan past bare branches in purple water"></a><figcaption>Detail · Three white cygnets</figcaption></figure>
+<figure><a href="images/art/boards/sunset.webp" aria-label="Enlarge photograph 4 of 5, Sunset through the bare trees"><img src="images/art/boards/sunset.webp" alt="Dark trees frame a golden stretch of water and a family of swans"></a><figcaption>Sunset through the bare trees</figcaption></figure>
+<figure><a href="images/art/boards/reflection.webp" aria-label="Enlarge photograph 5 of 5, Detail · The last light on the water"><img src="images/art/boards/reflection.webp" alt="A black swan and three cygnets beneath a bright gold reflection"></a><figcaption>Detail · The last light on the water</figcaption></figure>
+</div></details>
 <details><summary><b>02</b>For Mum and Ron</summary><p>I painted eagles in flight against a radiant blue sky on the head and foot of my mum Ruth’s coffin. I also painted the head of the coffin for Ron, my stepfather and Mum’s husband.</p></details>
 <details><summary><b>03</b>Beyond the model railway</summary><p>Where the miniature scenery ended, my painted Australian bushland and water carried on into the distance. Among the photographs I’ve recovered is a little rocky island with trees growing on top and white ripples all around its base.</p></details>
 <details><summary><b>04</b>Strawberries at the Easter Show</summary><p>I helped give the Berry Delicious Strawberries and Cream stand a fresh coat of colour. I painted fruit on the panels and cut-outs for the carnival display.</p></details>
@@ -54,19 +65,21 @@ dialog nav{gap:4px}
 <article><h3>Two private murals</h3><p>I’ll share two more murals I painted for private clients.</p></article>
 <article><h3>Oils on canvas</h3><p>I’ll also bring together my full collection of completed oil paintings on canvas.</p></article></section></aside>
 <footer>Robin’s Art <a href="#top">Back to the top ↑</a></footer>
-<dialog aria-label="Bathroom ceiling photographs">
+<dialog aria-label="Art photographs">
 <img alt=""><p aria-live="polite"></p>
 <nav><button id="prev">← Previous</button><button id="close">Close</button><button id="forward">Next →</button></nav>
 </dialog>
 <script>
-const album=document.getElementById('bathroom-ceiling');
+
 function showAlbum(){
- if(location.hash==='#bathroom-ceiling'){album.open=true; album.scrollIntoView()}
+ const album=document.getElementById(location.hash.slice(1));
+ if(album?.matches('details')){album.open=true; album.scrollIntoView()}
 }
 window.addEventListener('hashchange',showAlbum);
-document.querySelector('a[href="#bathroom-ceiling"]').onclick=()=>{album.open=true};
+document.querySelectorAll('#stories a[href^="#"]').forEach(a=>a.onclick=()=>{document.querySelector(a.hash).open=true});
 showAlbum();
-const links=[...album.querySelectorAll('.photos a')], viewer=document.querySelector('dialog');
+const viewer=document.querySelector('dialog');
+let links=[];
 let current=0;
 function showPhoto(n){
  current=(n+links.length)%links.length;
@@ -74,9 +87,12 @@ function showPhoto(n){
  photo.src=link.href; photo.alt=link.firstElementChild.alt;
  viewer.querySelector('p').textContent=(current+1)+' of '+links.length+' · '+link.nextElementSibling.textContent;
 }
-if(viewer.showModal) links.forEach((link,i)=>link.onclick=e=>{
+if(viewer.showModal) document.querySelectorAll(".photos").forEach(group=>{
+ const items=[...group.querySelectorAll("a")];
+ items.forEach((link,i)=>link.onclick=e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
- e.preventDefault();showPhoto(i);viewer.showModal();
+ e.preventDefault();links=items;showPhoto(i);viewer.showModal();
+ });
 });
 viewer.querySelector('#close').onclick=()=>viewer.close();
 viewer.querySelector('#prev').onclick=()=>showPhoto(current-1);
