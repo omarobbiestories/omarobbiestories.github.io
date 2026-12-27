@@ -55,7 +55,7 @@ function catalogue(e){
 }
 function exampleNav(){
  const nav=make('nav','','example-nav no-print');nav.setAttribute('aria-label','Example navigation');
- const back=btn('Return to Memory Explorer',browse);nav.append(back);
+ const back=btn('Return to Mandela Effect Quiz',browse);nav.append(back);
  for(const [label,href,cls] of [['Mandela Home','index.html','mandela-home'],['Oma Robbie Stories','https://omarobbiestories.com.au/','']]){
   const a=make('a',label,cls);a.href=href;nav.append(a)
  }

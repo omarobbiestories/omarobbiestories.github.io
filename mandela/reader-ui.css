@@ -48,3 +48,5 @@ html{scroll-padding-top:calc(var(--toolbar-height,70px) + 65px)}
 .review-bar.alt{background:#829888}
 .review-chart p{text-align:left;font-size:.9rem;color:#435c4d}
 @media(max-width:600px){.review-bar-row{grid-template-columns:1fr 1.3fr 2.5em;font-size:.78rem}.part-heading{font-size:1rem}}
+
+.ani55:has(.swap58[open]) .art58{display:none!important}.cp76-art-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;margin:1.25em 0}.cp76-art-pair .plate{margin:0;max-width:100%;min-width:0}.cp76-art-pair .plate img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#eeeae1}.cp76-animal-group{margin:2em 0 1em;padding:.55em .75em;border-left:4px solid #527461;background:#edf2eb}.cp76-animal-group#animal-group-pink{border-color:#c48a9b}.cp76-animal-group#animal-group-blue{border-color:#6489ad}.cp76-animal-group#animal-group-markings{border-color:#7f8985}@media(max-width:640px){.cp76-art-pair{grid-template-columns:1fr}}
