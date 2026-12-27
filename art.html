@@ -2,11 +2,24 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbf7ed;color:#183739;font:19px/1.55 Georgia,serif}header,nav,footer,button,small,figcaption,b{font:15px/1.45 system-ui}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header,footer{padding:22px 6%;border-bottom:1px solid #cfc9b7}a{color:inherit;text-underline-offset:5px}header strong,small,b{letter-spacing:.13em;text-transform:uppercase}h1,h2,h3{font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(62px,10vw,145px);letter-spacing:-.06em}h2{font-size:clamp(38px,5vw,70px);letter-spacing:-.04em}h3{font-size:27px}main,section{padding:55px 6%;max-width:1450px;margin:auto}main{text-align:center;padding-bottom:0}main p{max-width:620px;margin:18px auto 34px}figure{margin:0}img{display:block;width:100%;aspect-ratio:4.38;object-fit:cover}figcaption{padding:12px 6%;color:#535f57}small,b{color:#9b421f}section p{max-width:650px}details{border-top:1px solid #ccc7b7}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:20px;padding:19px 0;font-size:clamp(21px,3vw,32px);line-height:1.2}summary:after{content:'+';margin-left:auto}details[open] summary:after{content:'−'}summary::-webkit-details-marker{display:none}details p{margin:0 0 28px 45px}button{padding:10px 18px;border-radius:30px;border:1px solid;background:none;color:inherit;cursor:pointer;margin:22px 0}button:hover{background:#183739;color:white}aside{background:#183739;color:#fbf7ed}aside small{color:#ffb97b}article{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;border-top:1px solid #607879;padding:22px 0}article p{margin:0}aside h2{margin:10px 0 34px}footer{border:0}@media(max-width:650px){article{display:block}h3{margin-bottom:10px}main,section{padding-top:32px}nav{gap:16px}details p{margin-left:0}summary{gap:12px}}
 .cover{display:flex;align-items:center;justify-content:center;background:#e9eee4;padding:42px 6%;gap:6%}.cover main{padding:0;margin:0;max-width:650px}.cover h1{font-size:clamp(55px,8vw,112px)}.cover figure{width:min(30%,300px)}.cover img{height:auto;aspect-ratio:auto;border-radius:3px}.cover figcaption{padding:8px 0 0;font-size:13px}summary{list-style:none}summary::-webkit-details-marker{display:none}summary b{flex-shrink:0}header strong a{text-decoration:none}summary:hover,nav a:hover{color:#904423}@media(max-width:730px){.cover{flex-direction:column}.cover figure{width:220px}.cover figcaption{text-align:center}.cover main p{margin-bottom:22px}} 
+
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 auto 30px;max-width:1040px}
+.photos figure:first-child{grid-column:1/-1;max-width:690px;margin:auto}
+.photos img{aspect-ratio:4/3;cursor:zoom-in}
+.photos a{display:block}
+.photos figcaption{text-align:center;padding:8px 0}
+dialog{background:#fbf7ed;color:inherit;width:min(96vw,1150px);border:0;padding:12px}
+dialog::backdrop{background:#081619e8}
+dialog img{object-fit:contain;height:65vh;height:65dvh;aspect-ratio:auto}
+dialog button{margin:0;padding:10px 13px}
+dialog p{text-align:center;margin:10px 0;font-size:16px}
+dialog nav{gap:4px}
+@media(max-width:650px){.photos{grid-template-columns:1fr}dialog img{height:55dvh}}
 </style>
 <header id="top"><strong><a href="index.html">Oma Robbie Stories</a></strong><nav><a href="#stories">19 stories</a><a href="#next">Still to come</a></nav></header>
 <div class="cover"><main><small>By Robin K</small><h1>Robin’s Art</h1><p>Some of my murals are still there. Others have been painted over. Here are the places, the people and the little things I remember about painting them.</p></main>
 <figure><a href="images/art1.jpg"><img src="images/art1.jpg" alt="Robin painting reeds along the shore of a blue lake beneath snowy peaks" width="442" height="739"></a><figcaption>Painting the shoreline · View full photograph</figcaption></figure></div>
-<section id="stories"><h2>The collection</h2><p>This first edition brings together the stories. More photographs will follow. Open a title to read its story.</p><button onclick="let all=this.textContent==='Open all stories';document.querySelectorAll('details').forEach(d=>d.open=all);this.textContent=all?'Close all stories':'Open all stories'">Open all stories</button>
+<section id="stories"><h2>The collection</h2><p>Open a title to read its story, or <a href="#bathroom-ceiling">see the seven photographs of my bathroom ceiling</a>.</p><button onclick="let all=this.textContent==='Open all stories';document.querySelectorAll('details').forEach(d=>d.open=all);this.textContent=all?'Close all stories':'Open all stories'">Open all stories</button>
 <details><summary><b>01</b>Australian landscapes and wildlife</summary><p>I sealed each 150 × 90 cm MDF board with BondCrete before painting in acrylic. In two of these landscapes, a black swan and three white cygnets glide past the gum trees. In the third, the moon hangs over blue water.</p></details>
 <details><summary><b>02</b>For Mum and Ron</summary><p>I painted eagles in flight against a radiant blue sky on the head and foot of my mum Ruth’s coffin. I also painted the head of the coffin for Ron, my stepfather and Mum’s husband.</p></details>
 <details><summary><b>03</b>Beyond the model railway</summary><p>Where the miniature scenery ended, my painted Australian bushland and water carried on into the distance. Among the photographs I’ve recovered is a little rocky island with trees growing on top and white ripples all around its base.</p></details>
@@ -24,7 +37,15 @@
 <details><summary><b>15</b>A couple of bowsers in the desert</summary><p>In 1984 we had a pub, a general store and a petrol station on the Grawin opal fields. Well, a couple of petrol bowsers in the desert! In 2008 I painted the scene in oils on canvas. I have no idea where that painting ended up. I also tried my hand at three oil studies of the colours in opals.</p></details>
 <details><summary><b>16</b>Soldiers Beach</summary><p>I was commissioned to paint a sweeping coastal scene for a Thai restaurant in Toukley. There are little figures along the path below the red-roofed building. I painted my children and other family members into that landscape. I’m glad we also took a family photograph in front of the mural.</p></details>
 <details><summary><b>17</b>By the pool</summary><p>At the same home as the Irish golf mural I painted a poolside courtyard with a man in a sombrero sitting on the steps. The finished scene included plants in the recess and ferns in pots. Only the early photographs have turned up. Decades later, I still use those same containers and that bucket.</p></details>
-<details><summary><b>18</b>Looking up</summary><p>Gloss paint showed up every poor join in my renovated bathroom ceiling. I tried to disguise them with interlocking circles, geometric designs and yin and yang symbols. Years later I could still see the joins, so I repaired the ceiling and painted over the lot. Sometimes I wonder why we paint over our art. I certainly remember the sore neck!</p></details>
+<details id="bathroom-ceiling"><summary><b>18</b>Looking up at my bathroom ceiling</summary><p>Gloss paint showed up every poor join in my renovated bathroom ceiling. I tried to disguise them with interlocking circles, geometric designs and yin and yang symbols. Years later I could still see the joins, so I repaired the ceiling and painted over the lot. Sometimes I wonder why we paint over our art. I certainly remember the sore neck!</p><p><small>7 photographs · Select any to enlarge</small></p><div class="photos">
+<figure><a href="images/art/ceiling/1.webp" aria-label="Enlarge photograph 1 of 7, Looking up at my bathroom ceiling"><img src="images/art/ceiling/1.webp" alt="Two geometric patterns and three yin and yang symbols on the glossy ceiling" width="1600" style="height:auto"></a><figcaption>Looking up at my bathroom ceiling</figcaption></figure>
+<figure><a href="images/art/ceiling/2.webp" aria-label="Enlarge photograph 2 of 7, A spiral with curled edges"><img src="images/art/ceiling/2.webp" alt="Black panels and fine curls radiate from a central spiral" width="1600" style="height:auto"></a><figcaption>A spiral with curled edges</figcaption></figure>
+<figure><a href="images/art/ceiling/3.webp" aria-label="Enlarge photograph 3 of 7, A flower of overlapping circles"><img src="images/art/ceiling/3.webp" alt="Rows of black petals surround a single outlined flower" width="1600" style="height:auto"></a><figcaption>A flower of overlapping circles</figcaption></figure>
+<figure><a href="images/art/ceiling/4.webp" aria-label="Enlarge photograph 4 of 7, Six petals"><img src="images/art/ceiling/4.webp" alt="Seven intersecting circles form six black petals at the centre" width="1600" style="height:auto"></a><figcaption>Six petals</figcaption></figure>
+<figure><a href="images/art/ceiling/5.webp" aria-label="Enlarge photograph 5 of 7, Circles and straight lines"><img src="images/art/ceiling/5.webp" alt="A bold hexagon surrounded by circles and intersecting triangles" width="1600" style="height:auto"></a><figcaption>Circles and straight lines</figcaption></figure>
+<figure><a href="images/art/ceiling/6.webp" aria-label="Enlarge photograph 6 of 7, An unfolded cube"><img src="images/art/ceiling/6.webp" alt="Six squares in a cross with faint pencil marks still visible" width="1600" style="height:auto"></a><figcaption>An unfolded cube</figcaption></figure>
+<figure><a href="images/art/ceiling/7.webp" aria-label="Enlarge photograph 7 of 7, Yin and yang"><img src="images/art/ceiling/7.webp" alt="Two yin and yang symbols painted in different sizes" width="1600" style="height:auto"></a><figcaption>Yin and yang</figcaption></figure>
+</div></details>
 <details><summary><b>19</b>Palm trees and handprints</summary><p>For a tropical theme at a hospital where I worked, I painted palm trees and a sunset for the ward. At my friend Rosie’s home in Cessnock, I painted a simple landscape across the doors and we had all the children add their handprints. There’s even a rare photo of me in front of the doors, paint all over my trousers.</p></details>
 </section><aside id="next"><section><small>Still to come</small><h2>Five murals and my oils on canvas</h2>
 <article><h3>Wallarah Bay Club</h3><p>I had to climb scaffolding to paint this commissioned mural, roughly 16 metres long. I based it on Somersby Falls near Gosford.</p></article>
@@ -32,4 +53,36 @@
 <article><h3>An ashram in India</h3><p>I’ll share photographs of the mural I painted as a volunteer at an ashram in India. It was about 10 metres long.</p></article>
 <article><h3>Two private murals</h3><p>I’ll share two more murals I painted for private clients.</p></article>
 <article><h3>Oils on canvas</h3><p>I’ll also bring together my full collection of completed oil paintings on canvas.</p></article></section></aside>
-<footer>Robin’s Art <a href="#top">Back to the top ↑</a></footer></html>
+<footer>Robin’s Art <a href="#top">Back to the top ↑</a></footer>
+<dialog aria-label="Bathroom ceiling photographs">
+<img alt=""><p aria-live="polite"></p>
+<nav><button id="prev">← Previous</button><button id="close">Close</button><button id="forward">Next →</button></nav>
+</dialog>
+<script>
+const album=document.getElementById('bathroom-ceiling');
+function showAlbum(){
+ if(location.hash==='#bathroom-ceiling'){album.open=true; album.scrollIntoView()}
+}
+window.addEventListener('hashchange',showAlbum);
+document.querySelector('a[href="#bathroom-ceiling"]').onclick=()=>{album.open=true};
+showAlbum();
+const links=[...album.querySelectorAll('.photos a')], viewer=document.querySelector('dialog');
+let current=0;
+function showPhoto(n){
+ current=(n+links.length)%links.length;
+ const link=links[current], photo=viewer.querySelector('img');
+ photo.src=link.href; photo.alt=link.firstElementChild.alt;
+ viewer.querySelector('p').textContent=(current+1)+' of '+links.length+' · '+link.nextElementSibling.textContent;
+}
+if(viewer.showModal) links.forEach((link,i)=>link.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();showPhoto(i);viewer.showModal();
+});
+viewer.querySelector('#close').onclick=()=>viewer.close();
+viewer.querySelector('#prev').onclick=()=>showPhoto(current-1);
+viewer.querySelector('#forward').onclick=()=>showPhoto(current+1);
+viewer.onkeydown=e=>{
+ if(e.key==='ArrowRight')showPhoto(current+1);
+ if(e.key==='ArrowLeft')showPhoto(current-1);
+};
+</script></html>
