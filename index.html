@@ -65,6 +65,34 @@
       max-width: 100%;
     }
     .home-page .covid-feature .book-subtitle { font:600 1.08rem/1.38 Georgia,serif; color:#385443; margin:.5rem 0; }
+    /* HC-19 to HC-21: homepage card colours and Storytime */
+.home-page .home-dad-heritage-card{--home-frame:#DCE6F5;--card-title:#21468B;background:white;border:1px solid var(--border-muted);color:var(--text-main)}
+.home-page .home-dad-heritage-card img,.home-page .home-dad-heritage-card:hover img{border:0;background:var(--home-frame)}
+.home-page .home-dad-heritage-card .coming-soon{border:0;padding-top:0;color:var(--home-muted)}
+.home-page .home-crystal-card{--home-frame:#D3EAE6;--card-title:#225857}
+.home-page .card-children{--home-frame:#FAE7B3;--card-title:#784408}
+.home-page #art-photography .card{--home-frame:#D4E7F1;--card-title:#23546B}
+.home-page .card h3,.home-page .card h3 a{color:var(--card-title)}
+.home-page .covid-feature{--shade:#F4E6DB;--ink:#773E2C}
+.home-page .mandela-feature{--shade:#E2E3F7;--ink:#192E59}
+.home-page .home-research-feature{background:linear-gradient(90deg,var(--shade) 40%,white 40%)}
+.home-page .home-research-feature h3 a,.home-page .home-research-feature .read-link,.home-page .covid-feature .book-subtitle{color:var(--ink)}
+@media(max-width:700px){
+.home-page .home-research-feature{background:white}
+.home-page .home-research-feature .cover-link{background:var(--shade);padding:1rem;width:calc(100% + 2rem);margin:-1rem -1rem 0;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+}
+.home-page #storytime{background:linear-gradient(115deg,#FFF1BC,#FFDFD7 72%,#F8D6E6);display:grid;grid-template-columns:1fr 30%;align-items:center;gap:1rem;color:#482842}
+#storytime h2{color:#652657;line-height:1.12;text-wrap:balance;margin:.5rem 0;font-size:clamp(2rem,4vw,3rem)}
+#storytime .label{font:700 .88rem/1.5 system-ui;color:#88304B;letter-spacing:.09em;text-transform:uppercase}
+#storytime p{font-size:1.16rem;margin:1rem 0;max-width:48ch}
+#storytime a{font:700 1rem/1.4 system-ui;padding:.85rem 1.2rem;border-radius:30px;color:white;background:#AF193B;text-decoration:none;gap:.6rem;justify-content:center;text-align:center}
+#storytime a:hover{background:#81162F;text-decoration:underline}
+#storytime small{font:500 .91rem/1.5 system-ui;display:block;margin-top:.5rem}
+#storytime svg{width:100%;max-width:280px;justify-self:center}
+@media(max-width:650px){.home-page #storytime{grid-template-columns:1fr;text-align:center}#storytime svg{grid-row:1;width:155px}#storytime p{margin:1rem auto}}
+#storytime .play{border-left:12px solid white;border-block:7px solid transparent}
+#storytime .out{width:10px;height:10px;border-top:2px solid white;border-right:2px solid white;position:relative}
+#storytime .out:after{content:'';position:absolute;top:-1px;right:0;width:14px;height:2px;background:white;transform-origin:right center;transform:rotate(-45deg)}
   </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 </head>
@@ -174,11 +202,20 @@
     </section>
 
     <section class="home-section home-storytime" id="storytime" aria-labelledby="storytime-title">
-      <h2 id="storytime-title">Oma Robbie Storytime</h2>
-      <p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p>
-      <a href="https://youtube.com/@OmaRobbieStorytime" target="_blank" rel="noopener">
-        ▶ Oma Robbie Storytime
-      </a>
+<div><span class="label">My YouTube channel</span><h2 id="storytime-title">Oma Robbie Storytime</h2>
+<p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p>
+<a href="https://youtube.com/@OmaRobbieStorytime" target="_blank" rel="noopener" aria-describedby="new-tab"><span class="play" aria-hidden="true"></span> Listen on YouTube <span class="out" aria-hidden="true"></span></a>
+<small id="new-tab">Opens YouTube in a new tab.</small></div>
+<svg viewBox="0 0 300 225" aria-hidden="true">
+<circle cx="150" cy="114" r="104" fill="#fff7db"/>
+<g fill="#dc811b"><path id="star" d="M0-17Q2-2 14 0Q2 2 0 17Q-2 2-14 0Q-2-2 0-17" transform="translate(48 53)"/><use href="#star" x="200" y="-18"/><use href="#star" x="19" y="34"/></g>
+<g fill="#ac3056"><circle cx="25" cy="85" r="4"/><circle cx="85" cy="35" r="4"/><circle cx="220" cy="66" r="5"/></g>
+<path d="M25 113Q90 112 150 139Q205 112 275 113L287 194Q217 182 150 210Q90 182 13 194Z" fill="#314454" stroke="#314454" stroke-width="8" stroke-linejoin="round"/>
+<path d="M35 105Q95 103 150 135Q199 105 265 105L275 185Q210 176 150 201Q85 176 25 185Z" fill="#f4ba48" stroke="#f4ba48" stroke-width="6"/>
+<path d="M150 135Q100 89 42 94L33 174Q89 165 150 197Q210 165 267 174L258 94Q201 89 150 135Z" fill="white" stroke="#693658" stroke-width="4"/>
+<path d="M150 135V197" stroke="#693658" stroke-width="3"/>
+<g fill="none" stroke="#66a6a0" stroke-linecap="round" stroke-width="5"><path d="M57 117Q95 117 128 140M55 134Q95 134 128 157M243 117Q205 117 172 140M245 134Q205 134 172 157"/></g>
+<rect x="100" y="34" width="100" height="70" rx="19" fill="#C51E3B"/><path d="M140 51V87L172 69Z" fill="white"/></svg>
     </section>
 
     <section class="home-section home-reading" id="about" aria-labelledby="welcome-title">
