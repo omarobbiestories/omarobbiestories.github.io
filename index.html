@@ -53,6 +53,17 @@
       transform: scale(1.45);
       transform-origin: 33% 50%;
     }
+    /* HC-11–13: responsive homepage line breaks */
+    .home-crystal-card h3 { text-wrap: balance; }
+    @media (min-width: 1024px) {
+      .home-page :is(.home-crystal-card, .card-children) p:not(.coming-soon) {
+        text-wrap: balance;
+      }
+    }
+    .home-research-feature .research-subtitle {
+      display: inline-block;
+      max-width: 100%;
+    }
   </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 </head>
@@ -81,7 +92,7 @@
           <img src="/covid-19/the-human-cost.webp" width="1670" height="942" alt="The Human Cost — AI-generated cover illustration for COVID-19 — A System Under Scrutiny" />
         </a>
         <div>
-          <h3><a href="/covid-19/?v=26">COVID-19 — A System Under Scrutiny</a></h3>
+          <h3><a href="/covid-19/?v=26">COVID-19 — <wbr><span class="research-subtitle">A System Under Scrutiny</span></a></h3>
           <p>An independent investigation into the scientific evidence, ethical questions and human cost of the COVID-19 response.</p>
           <a class="read-link" href="/covid-19/?v=26#contents">Read the working edition →</a>
         </div>
@@ -91,7 +102,7 @@
           <img src="/mandela/art/gallery-of-remembered-things.webp" alt="The Gallery of Remembered Things — AI illustration of a grandmother and child viewing two Mona Lisa portraits while a man studies paired VW and Ford badges." width="1672" height="941" loading="lazy" />
         </a>
         <div>
-          <h3><a href="/mandela/">The Mandela Effect — Memory and Mystery</a></h3>
+          <h3><a href="/mandela/">The Mandela Effect — <wbr><span class="research-subtitle">Memory and Mystery</span></a></h3>
           <p>What if you remember something perfectly well, but reality disagrees?</p>
           <a class="read-link" href="/mandela/explore.html">Mandela Effect Quiz →</a>
         </div>
@@ -120,7 +131,7 @@
             A lifetime of observations, laughter, love and loss — and a few poems that probably should have stayed in the drawer.
           </p>
         </div>
-        <div class="card">
+        <div class="card card-children">
           <img src="images/storybook-monarch.webp" alt="A green tree frog watching a monarch butterfly among wildflowers on an open storybook" width="1080" height="720" loading="lazy" />
           <h3>Children’s Stories</h3>
           <p>
