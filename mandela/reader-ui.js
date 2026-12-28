@@ -5,7 +5,7 @@ tools.className='collection-nav';tools.style.cssText='--home-tint:#ffd684;--home
 tools.innerHTML='<a class="site-return" href="../index.html">← Oma Robbie Stories</a><div class="section-links"><a href="index.html">Mandela Home</a><a href="explore.html">Mandela Effect Quiz</a><a href="book.html#cp70-contents">Book</a><a href="sources.html">Sources</a></div><div class="reading-controls"><button aria-label="Smaller text">A−</button><button aria-label="Larger text">A+</button><button>Print</button></div>'
 document.body.prepend(tools);
 for(let a of tools.querySelectorAll('a'))if(!a.classList.contains('site-return')&&a.getAttribute('href').split('#')[0].endsWith(document.body.dataset.page))a.className+=' current'
-let level=0;function resize(n){level=Math.min(4,Math.max(-2,level+n));let scale=1+level*.1;document.documentElement.style.fontSize=16*scale+'px';document.body.style.fontSize='1.12rem';tools.querySelector('[aria-label="Smaller text"]').disabled=level===-2;tools.querySelector('[aria-label="Larger text"]').disabled=level===4}
+let level=0;function resize(n){level=Math.min(4,Math.max(-2,level+n));let scale=1+level*.1;document.documentElement.style.fontSize=16*scale+'px';document.body.style.fontSize=level?'1.12rem':'';tools.querySelector('[aria-label="Smaller text"]').disabled=level===-2;tools.querySelector('[aria-label="Larger text"]').disabled=level===4}
 let [less,more,pr]=tools.querySelectorAll('button');less.onclick=()=>resize(-1);more.onclick=()=>resize(1);pr.onclick=()=>window.print()
 if(document.body.dataset.page!='book.html')return
 const nodes=[...document.querySelectorAll('h2,h3[id],figure')];let count=0

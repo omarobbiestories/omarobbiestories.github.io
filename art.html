@@ -60,6 +60,17 @@ dialog button{margin:0;border-radius:6px}
 @media(max-width:650px){body{font-size:18px}.albums{grid-template-columns:1fr}.stage{height:50dvh}dialog button{padding:7px}#stories{padding-inline:5%}.cover h1{font-size:49px}}
 #ashram-india .boards figure.ashram-small{align-self:center;justify-self:center;width:100%;max-width:320px}
 #ashram-india .boards figure.ashram-small img{width:auto;max-width:100%;margin:auto;display:block}
+/* MOB-02: mobile viewer controls */
+@media(max-width:650px){
+dialog[aria-label="Enlarge artwork"] {padding:8px;max-width:96vw}
+dialog[aria-label="Enlarge artwork"] nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;max-width:370px;margin:auto;align-items:center}
+dialog nav button{min-width:44px;min-height:44px;padding:4px;font:600 15px system-ui}
+dialog #minus,dialog #level,dialog #plus,dialog #fit{grid-row:1;grid-column:span 3;text-align:center}
+dialog #prev,dialog #forward,dialog #close{grid-row:2;grid-column:span 4}
+dialog #close{background:#563d57;color:white}
+dialog .stage{height:min(50dvh,calc(94dvh - 224px))}
+}
+@media(max-height:500px) and (min-width:651px){dialog nav button{min-width:44px;min-height:44px}dialog .stage{height:calc(96dvh - 154px)}}
 </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 <body><header class="collection-nav" id="top" style="--home-tint:#dbc8da;--home-text:#443d45"><a class="site-return" href="index.html">← Oma Robbie Stories</a><nav aria-label="Section links"><a href="#stories">22 stories</a><a href="#bristol-paints">Acknowledgement</a><a href="#next">Still to come</a></nav><div class="reading-controls"><button data-step="-1" aria-label="Smaller text">A−</button><button data-step="1" aria-label="Larger text">A+</button><button id="zoom">Zoom art +</button></div></header><div id="art"><div class="cover"><main><small>By Robin K</small><h1>Robin’s Art</h1><p>Some of my murals are still there. Others have been painted over. Here are the places, the people and the little things I remember about painting them.</p></main>
@@ -413,17 +424,19 @@ many('details').forEach(d=>d.ontoggle=()=>all.textContent=many('details').every(
 many('#stories a[href^="#"]').forEach(a=>a.onclick=()=>{const d=document.getElementById(a.hash.slice(1));if(d?.tagName==='DETAILS')d.open=true});
 const viewer=$('dialog'),stage=$('.stage'),image=$('.stage img');
 let photos=[],index=0,mag=1;
-function zoom(z){
+// MOB-03: retain the centre of the visible detail after a pan.
+function zoom(z,reset=false){
+ const x=reset ? 0.5 : (stage.scrollLeft+stage.clientWidth/2)/stage.scrollWidth,y=reset ? 0.5 : (stage.scrollTop+stage.clientHeight/2)/stage.scrollHeight;
  mag=Math.max(1,Math.min(5,z));image.style.cursor=mag===1?'zoom-in':'grab';image.style.width=image.style.height=100*mag+'%';
  $('#level').textContent=100*mag+'%';$('#minus').disabled=mag===1;$('#plus').disabled=mag===5;
- stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2;
+ stage.scrollLeft=stage.scrollWidth*x-stage.clientWidth/2;stage.scrollTop=stage.scrollHeight*y-stage.clientHeight/2;
 }
 function display(i,z=1){
  index=(i+photos.length)%photos.length;const a=photos[index],orig=a.querySelector('img');
  image.alt=orig.alt;image.src=orig.src;
  $('dialog p').textContent=(index+1)+' of '+photos.length+' · '+a.closest('figure').querySelector('figcaption').textContent;
  $('#prev').disabled=$('#forward').disabled=photos.length<2;
- if(!viewer.open)viewer.showModal();zoom(z);image.onload=()=>zoom(mag);
+ if(!viewer.open)viewer.showModal();zoom(z,true);image.onload=()=>zoom(mag,true);
 }
 function openPhoto(a,z=1){
  const group=a.closest('.photos');photos=group?.classList.contains('family-murals')?many('.family-murals figure a'):group?Array.from(group.querySelectorAll('figure a')):[a];

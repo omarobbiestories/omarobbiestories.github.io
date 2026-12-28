@@ -43,8 +43,19 @@
   :is(#tools,header).collection-nav .reading-controls{max-width:108px}
   :is(#tools,header).collection-nav .reading-controls button:nth-child(3){width:100%}
   :is(#tools,header).collection-nav :is(nav,.section-links){gap:0 10px}
-  :is(#tools,header).collection-nav :is(nav,.section-links) a{min-height:38px}
+  :is(#tools,header).collection-nav :is(nav,.section-links) a{min-height:44px}
 }
 @media(max-height:500px){:is(#tools,header).collection-nav{position:relative}body .bookmark{position:static}}
 }
 @media print{.collection-nav{display:none!important}}
+
+/* MOB-01: keep the return link and controls together where space allows. */
+@media screen and (max-width:490px){
+:is(#tools,header).collection-nav .site-return{align-self:start}
+}
+@media screen and (min-width:390px) and (max-width:490px){
+:is(#tools,header).collection-nav{gap:4px}
+:is(#tools,header).collection-nav .reading-controls{max-width:none;gap:4px}
+:is(#tools,header).collection-nav .reading-controls button:nth-child(3){width:auto;padding-inline:5px}
+:is(#tools,header).collection-nav .site-return{padding-inline:4px}
+}
