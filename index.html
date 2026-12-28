@@ -23,6 +23,12 @@
     @media (max-width: 700px) {
       .home-page .home-research-feature:is(.covid-feature, .mandela-feature) { grid-template-columns: minmax(0, 1fr); }
     }
+    /* Option A: tint the picture area and title only. */
+    .home-page .card-art { --home-frame: #DBC8DA; --card-title: #443D45; }
+    .home-page .card-poetry { --home-frame: #F3DCD4; --card-title: #665866; }
+    .home-page .card-reflections { --home-frame: #E2EEDB; --card-title: #24563C; }
+    .home-page .card:is(.card-art, .card-poetry, .card-reflections) { background: white; }
+    .home-page .card:is(.card-art, .card-poetry, .card-reflections) h3 a { color: var(--card-title); }
   </style>
 </head>
 
@@ -83,7 +89,7 @@
     <section class="home-section" id="literary-works" aria-labelledby="literary-title">
       <h2 id="literary-title">Creative Works &amp; Family History</h2>
       <div class="home-grid">
-        <div class="card">
+        <div class="card card-art">
           <img src="images/art1.jpg" alt="Art" width="442" height="739" loading="lazy" />
           <h3><a href="art.html">Art</a></h3>
           <p>Explore my artwork, murals and some of the stories behind my creative flair.</p>
@@ -93,7 +99,7 @@
           <h3><a href="crystal-journey.html">A Crystal Journey of Faith and Intuition</a></h3>
           <p>A personal journey through water, nature, faith, intuition and unexpected encounters.</p>
         </div>
-        <div class="card">
+        <div class="card card-poetry">
           <img src="images/poetry.jpg" alt="Poetry collection" width="1544" height="1019" loading="lazy" />
           <h3><a href="poetry.html">Poetry</a></h3>
           <p>
@@ -109,7 +115,7 @@
           </p>
           <p class="coming-soon">Currently under editorial review</p>
         </div>
-        <div class="card">
+        <div class="card card-reflections">
           <img src="images/personal-reflections.jpg" alt="Personal Reflections artwork" width="1536" height="1024" loading="lazy" />
           <h3><a href="personal-reflections.html">Personal Reflections</a></h3>
           <p>
