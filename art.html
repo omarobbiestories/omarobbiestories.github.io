@@ -92,6 +92,20 @@ dialog .stage{height:min(50dvh,calc(94dvh - 224px))}
 #stories .mural-gallery > figure.mural-centred{grid-column:1/-1;justify-self:center;width:100%;max-width:690px}
 #stories #ashram-india figure.mural-portrait{max-width:500px}
 #stories #ashram-india .mural-gallery > #kailash-panorama + .mural-story h3{margin-left:0}
+
+/* MOB-07. Keep the photograph inside the viewer without blank scrollable margins. */
+dialog .stage{display:grid;grid-template-columns:max-content;grid-template-rows:max-content;justify-content:safe center;align-content:safe center;overscroll-behavior:contain;overflow-anchor:none}
+dialog .stage img{display:block;margin:0;max-height:none}
+@media(max-height:500px){
+ dialog .stage + p{margin:5px 0;font:14px/1.25 system-ui}
+ dialog .stage + p + div{display:none}
+ dialog .stage{height:max(60px,calc(96dvh - 178px))}
+}
+@media(max-height:500px) and (min-width:510px){
+ dialog[aria-label="Enlarge artwork"] nav{display:flex;max-width:none;flex-wrap:nowrap;gap:5px;justify-content:center}
+ dialog nav button{padding:3px 8px;min-width:44px;min-height:44px;font:600 15px system-ui;white-space:nowrap}
+ dialog .stage{height:calc(96dvh - 138px)}
+}
 </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 <body><header class="collection-nav" id="top" style="--home-tint:#dbc8da;--home-text:#443d45"><a class="site-return" href="index.html">← Oma Robbie Stories</a><nav aria-label="Section links"><a href="#stories">23 stories</a><a href="#bristol-paints">Acknowledgement</a><a href="#next">Still to come</a></nav><div class="reading-controls"><button data-step="-1" aria-label="Smaller text">A−</button><button data-step="1" aria-label="Larger text">A+</button><button id="zoom">Zoom art +</button></div></header><div id="art"><div class="cover"><main><small>By Robin K</small><h1>Robin’s Art</h1><p><em>Give me a paintbrush and almost any surface will do.</em></p><p>From small canvases to enormous walls, these are some of my creations and the stories that go with them.</p></main>
@@ -491,27 +505,79 @@ many('details').forEach(d=>d.ontoggle=()=>all.textContent=many('details').every(
 many('#stories a[href^="#"]').forEach(a=>a.onclick=()=>{const d=document.getElementById(a.hash.slice(1));if(d?.tagName==='DETAILS')d.open=true});
 const viewer=$('dialog'),stage=$('.stage'),image=$('.stage img');
 let photos=[],index=0,mag=1;
-// MOB-03: retain the centre of the visible detail after a pan.
+// MOB-05 and MOB-07. Remember the centre in photograph coordinates.
+let centre=[.5,.5], bounds=[], ratio=1;
+function remember(){
+ if(!viewer.open || bounds[0]!==stage.clientWidth || bounds[1]!==stage.clientHeight)return;
+ centre=[(stage.scrollLeft+stage.clientWidth/2)/stage.scrollWidth,
+         (stage.scrollTop+stage.clientHeight/2)/stage.scrollHeight];
+}
+stage.addEventListener('scroll',remember);
+function layout(){
+ if(!viewer.open)return;
+ stage.style.height='';
+ const limit=stage.clientHeight, w=stage.clientWidth;
+ const width=Math.round(Math.min(w,limit*ratio)*mag);
+ const height=Math.round(width/ratio);
+ image.style.width=width+'px';
+ image.style.height=height+'px';
+ stage.style.height=Math.min(limit,height)+'px';
+ bounds=[stage.clientWidth,stage.clientHeight];
+ stage.scrollLeft=width*centre[0]-bounds[0]/2;
+ stage.scrollTop=height*centre[1]-bounds[1]/2;
+}
+window.addEventListener('resize',layout);
 function zoom(z,reset=false){
- const x=reset ? 0.5 : (stage.scrollLeft+stage.clientWidth/2)/stage.scrollWidth,y=reset ? 0.5 : (stage.scrollTop+stage.clientHeight/2)/stage.scrollHeight;
- mag=Math.max(1,Math.min(5,z));image.style.cursor=mag===1?'zoom-in':'grab';image.style.width=image.style.height=100*mag+'%';
+ if(reset)centre=[.5,.5];else remember();
+ mag=Math.max(1,Math.min(5,z));image.style.cursor=mag===1?'zoom-in':'grab';
  $('#level').textContent=100*mag+'%';$('#minus').disabled=mag===1;$('#plus').disabled=mag===5;
- stage.scrollLeft=stage.scrollWidth*x-stage.clientWidth/2;stage.scrollTop=stage.scrollHeight*y-stage.clientHeight/2;
+ layout();
 }
 function display(i,z=1){
  index=(i+photos.length)%photos.length;const a=photos[index],orig=a.querySelector('img');
+ ratio=orig.naturalWidth/orig.naturalHeight || Number(orig.getAttribute('width'))/Number(orig.getAttribute('height')) || 1;
+ image.onload=()=>{ratio=image.naturalWidth/image.naturalHeight;layout()};
  image.alt=orig.alt;image.src=orig.src;
  const caption=a.closest('figure').querySelector('figcaption').textContent;
  $('dialog p').textContent=(index+1)+' of '+photos.length+(caption?' · '+caption:'');
  $('#prev').disabled=$('#forward').disabled=photos.length<2;
- if(!viewer.open)viewer.showModal();zoom(z,true);image.onload=()=>zoom(mag,true);
+ if(!viewer.open)viewer.showModal();zoom(z,true);
 }
 function openPhoto(a,z=1){
  const group=a.closest('.photos');photos=group?.classList.contains('family-murals')?[...many('#ballybunion .family-murals figure a'),...many('#poolside .family-murals figure a')]:group?Array.from(group.querySelectorAll('figure a')):[a];
  display(photos.indexOf(a),z)
 }
 many('#art figure a').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openPhoto(a)});
-$('#zoom').onclick=()=>openPhoto($('details[open] figure a')||$('#soldiers-beach figure a'),2);
+// MOB-06. Keep the last gallery in view when returning to the header.
+let recent,scrollTimer;
+function visibleGallery(){
+ if(scrollY<1)return;
+ const middle=innerHeight/2;
+ let best,distance=Infinity;
+ for(const group of many('details[open] .photos')){
+  const r=group.getBoundingClientRect();
+  if(r.bottom<=0||r.top>=innerHeight||!r.height)continue;
+  const gap=Math.max(0,r.top-middle,middle-r.bottom);
+  if(gap<distance){best=group.querySelector('figure a');distance=gap}
+ }
+ return best;
+}
+function trackGallery(){
+ if(!viewer.open)recent=visibleGallery()||recent;
+}
+window.addEventListener('scrollend',trackGallery);
+window.addEventListener('scroll',()=>{
+ clearTimeout(scrollTimer);scrollTimer=setTimeout(trackGallery,120);
+},{passive:true});
+document.addEventListener('click',e=>{
+ const story=e.target.closest('details');
+ if(story)recent=e.target.closest('.photos')?.querySelector('figure a')||story.querySelector('figure a');
+});
+$('#zoom').onclick=()=>{
+ const last=recent?.closest('details[open]') && recent;
+ const a=visibleGallery()||last||$('details[open] figure a')||$('#soldiers-beach figure a');
+ openPhoto(a,2);
+};
 $('#close').onclick=()=>viewer.close();$('#prev').onclick=()=>display(index-1);$('#forward').onclick=()=>display(index+1);
 $('#plus').onclick=()=>zoom(mag+.5);$('#minus').onclick=()=>zoom(mag-.5);$('#fit').onclick=()=>zoom(1);
 
