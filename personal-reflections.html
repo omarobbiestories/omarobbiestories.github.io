@@ -4,32 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Personal Reflections — Robin K</title>
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+*{box-sizing:border-box}
+body{margin:0;color:#24372C;background:#E2EEDB;font:19px/1.68 Georgia,serif}
+header,nav,aside,small,footer,summary{font:15px/1.5 system-ui}
+header,footer{text-align:center;padding:14px}
+header{background:#24563C;color:white}
+a,summary{color:#24563C;text-underline-offset:4px;cursor:pointer}
+header a{color:white;margin:0 8px}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor}
+h1,h2,h3{text-align:center;color:#24563C;font-weight:400;margin:0;line-height:1.18}
+h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.04em}
+h2{font-size:42px}
+h3{font-size:28px}
+figure{margin:32px auto 0;text-align:center;padding:0 16px}
+figure p{font-style:italic;margin:10px auto 20px}
+figure:before{content:'';display:block;width:64px;height:32px;border-radius:50px 50px 0 0;background:#FFE18A;border-bottom:2px solid #24563C;margin:0 auto 14px}
+nav{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+main{background:#FFFEF6;max-width:820px;margin:28px auto 0;padding:clamp(20px,6vw,70px);border-top:5px solid #FFE18A}
+section{max-width:620px;margin:auto}
+
+.intro,.back-link,.center-text,.closing-lines{text-align:center}
+.intro{max-width:570px;margin:0 auto 38px;font-style:italic}
+.closing-lines{margin-top:40px}
+.closing-lines p{margin:0}
+section+section:before{content:'';display:block;width:86px;border-top:2px solid #FFE18A;margin:40px auto}
+@media(max-width:680px){body{font-size:18px}header a{display:inline-block}}
+  </style>
 </head>
-
 <body id="top">
-
-<div class="article-page">
-
-  <a href="index.html" class="nav-link">← Back to Home</a>
-
-  <h1 class="page-title">Personal Reflections</h1>
-
-  <p class="page-subtitle">
-    Moments of thought and feeling — written as they came, shaped lightly for clarity.
-  </p>
-  
+<header><a href="index.html">← Back to Home</a> <a href="poetry.html">Poetry</a></header>
+<figure>
+  <h1>Personal Reflections</h1>
+  <p>Moments of thought and feeling — written as they came, shaped lightly for clarity.</p>
+  <nav aria-label="Contents">
+    <a href="#reflections">Reflections</a>
+    <a href="#live">Live</a>
+    <a href="#love">Love</a>
+  </nav>
+</figure>
+<main>
   <p class="intro">
   These reflections sit somewhere between diary and prose — written in moments,
   shaped lightly, and left mostly as they were.
 </p>
-
-    <h2>Contents</h2>
-  <ul>
-    <li><a href="#reflections">Reflections</a></li>
-    <li><a href="#live">Live</a></li>
-    <li><a href="#love">Love</a></li>
-  </ul>
 
   <section id="reflections" class="text-section">
     <h2 class="section-heading">Reflections</h2>
@@ -206,7 +224,6 @@
 
   <p class="back-link"><a href="#top">↑ Back to Top</a></p>
 
-</div>
-
+</main>
 </body>
 </html>
