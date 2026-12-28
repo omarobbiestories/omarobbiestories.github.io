@@ -6,6 +6,13 @@
   <title>Photography | Oma Robbie Stories</title>
   <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
+  <style>
+    .story-grid {grid-template-columns:minmax(0, 31rem);justify-content:center}
+    .story-card:hover {transform:none}
+    .camera-frame {display:grid;place-items:center;aspect-ratio:1.6;background:#D4E7F1}
+    .camera-frame svg {width:36%;height:auto}
+    .story-card h3 {color:#23546B}
+  </style>
 </head>
 
 <body>
@@ -17,6 +24,7 @@
 
   <p class="intro">
   A collection of my amateur photography over the years
+  </p>
 
   <div class="notice-box">
     This webpage is still growing — more images and story pages will appear soon.
@@ -24,20 +32,16 @@
 
   <div class="story-grid">
 
-    <a href="skies" class="story-card">
-      <img src="images/photogrphy/sky.jpg" alt="Mt Kailash">
-      <div class="story-card-content">
-        <h3>Photography Mt Kailash</h3>
-    
-      </div>
-    </a>
-
     <div class="story-card">
-      <img src="images/photography/photos-coming-soon.jpg" alt="Coming soon">
+      <div class="camera-frame">
+        <svg viewBox="0 0 180 140" aria-hidden="true"><g fill="none" stroke="#23546b" stroke-width="5" stroke-linejoin="round"><path d="M22 40H52L64 21H114L126 40H158Q170 40 170 52V112Q170 124 158 124H22Q10 124 10 112V52Q10 40 22 40Z" fill="#f8fcff"/><circle cx="90" cy="81" r="32" fill="#d4e7f1"/><path d="M63 97L81 75L92 87L103 79L117 97"/><circle cx="144" cy="57" r="5" fill="#e8b24b"/></g></svg>
+      </div>
       <div class="story-card-content">
         <h3>More Photos Coming</h3>
         <p>Waiting on the time to upload more images.</p>
       </div>
+    </div>
+  </div>
 </body>
 </html>
   
