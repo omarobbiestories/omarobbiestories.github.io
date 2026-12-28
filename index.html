@@ -30,22 +30,12 @@
     .home-page .card:is(.card-art, .card-poetry, .card-reflections) { background: white; }
     .home-page .card:is(.card-art, .card-poetry, .card-reflections) h3 a { color: var(--card-title); }
   </style>
+<link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 </head>
 
 <body class="home-page" data-zoom-home="true">
   <a class="home-skip" href="#main">Skip to main content</a>
-  <header class="home-header">
-    <nav aria-label="Primary">
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#literary-works">Creative Works</a></li>
-        <li><a href="#art-photography">Photography</a></li>
-        <li><a href="#storytime">Storytime</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header class="collection-nav"  style="--home-tint:#d9e3da;--home-text:#234d57"><a class="site-return" href="#home">← Oma Robbie Stories</a><nav aria-label="Section links"><a href="#about">About</a><a href="#research">Research</a><a href="#literary-works">Creative Works</a><a href="#art-photography">Photography</a><a href="#storytime">Storytime</a></nav><div class="reading-controls"><button data-step="-1" aria-label="Smaller text">A−</button><button data-step="1" aria-label="Larger text">A+</button></div></header>
 
   <main id="main" tabindex="-1">
     <section class="home-masthead" id="home" aria-labelledby="home-title">
@@ -91,7 +81,7 @@
       <div class="home-grid">
         <div class="card card-art">
           <img src="images/art1.jpg" alt="Art" width="442" height="739" loading="lazy" />
-          <h3><a href="art.html">Art</a></h3>
+          <h3><a href="art.html">Robin’s Art</a></h3>
           <p>Explore my artwork, murals and some of the stories behind my creative flair.</p>
         </div>
         <div class="card home-crystal-card">
