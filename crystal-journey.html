@@ -9,6 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="crystal-journey.css">
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
+<style>
+/* Keep pictures in the narrative small. Leave the separate gallery at full size. */
+#main .memoir-photos{max-width:36rem!important;margin:.8rem auto 1.1rem;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+#main .memoir-photos img{max-height:160px;width:auto;max-width:100%;height:auto;object-fit:contain;margin:auto}
+#main .memoir-photos figcaption{font-size:.9rem;line-height:1.4;overflow-wrap:anywhere;margin:.35rem 0 0}
+#main .memoir-photos figure:only-child{grid-column:1/-1;display:grid;grid-template-columns:40% 1fr;gap:.85rem;align-items:center}
+#main .memoir-photos figure:only-child figcaption{margin:0}
+#main .memoir-photos figure:has(img[src$="hastings-river.png"]){display:block}
+#main .memoir-photos img[src$="hastings-river.png"]{max-width:min(100%,25rem);margin-bottom:.4rem}
+@media(max-width:600px){
+ #main .memoir-photos{grid-template-columns:1fr;gap:.65rem}
+ #main .memoir-photos figure,#main .memoir-photos figure:only-child{display:grid;grid-template-columns:36% 1fr;align-items:start;gap:.65rem}
+ #main .memoir-photos img{max-height:118px;margin:0 auto}
+ #main .memoir-photos figcaption{margin:0}
+ #main .memoir-photos figure:has(img[src$="hastings-river.png"]){display:block}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
