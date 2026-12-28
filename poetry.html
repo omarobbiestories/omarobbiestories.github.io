@@ -1,52 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poetry | Oma Robbie Stories</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
+<!doctype html><html lang="en-AU"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poetry | Oma Robbie Stories</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#443D45;background:#F3DCD4;font:19px/1.68 Georgia,serif}
+header,.byline,footer{font:15px/1.5 system-ui}
+header,footer{text-align:center;padding:14px}
+header{background:#665866;color:white}
+a{color:#665866;text-underline-offset:4px;cursor:pointer}
+header a{color:white;margin:0 8px}
+a:focus-visible{outline:3px solid currentColor}
+h1,h2,h3{text-align:center;color:#665866;font-weight:400;margin:0;line-height:1.18}
+h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.04em}
+h2{font-size:42px}
+h3{font-size:28px}
+figure{margin:32px auto 0;text-align:center;padding:0 16px}
+figure p{font-style:italic;margin:10px auto 20px}
 
+.byline{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+main{background:#FFFCF7;max-width:820px;margin:28px auto 0;padding:clamp(20px,6vw,70px);border-top:5px solid #C5AFDA}
+section{max-width:620px;margin:auto}
+
+.intro{text-align:center}
+.intro{max-width:570px;margin:0 auto 38px;font-style:italic}
+
+
+section+section:before{content:'';display:block;width:86px;border-top:2px solid #C5AFDA;margin:40px auto}
+@media(max-width:680px){body{font-size:18px}header a{display:inline-block}}
+  
+svg{width:64px;height:32px;display:block;margin:0 auto 14px}
+main{text-align:center}
+.collection{position:relative;display:flex;align-items:center;gap:clamp(18px,3vw,32px);text-align:left}
+.collection img{width:52%;height:auto;display:block;border-radius:4px}
+.collection h2{text-align:left;font-size:clamp(32px,4vw,42px)}
+.collection p,.future p{margin:10px 0 0}
+.collection a{text-decoration-thickness:1px;text-underline-offset:7px}
+.collection a::after{content:"";position:absolute;inset:0}
+.collection a:hover{color:#443D45}
+.future h2{font-size:28px}
+.note{font:15px/1.5 system-ui;margin:32px 0 0;color:#665866}
+@media(max-width:680px){.collection{flex-direction:column;text-align:center}.collection h2{text-align:center}.collection img{width:100%;max-width:390px}}
+</style>
 <body>
-
-  <a href="index.html" class="nav-link">← Back to Home</a>
-
-  <h1 class="page-title">Robin's Poetic Perspective</h1>
-  <p class="page-subtitle">A lifetime of observation</p>
-  <p class="page-author">By Robin K</p>
-
-  <p class="intro">
-    A collection of poems shaped by reflection, loss, self realization, joy and the journey of life.
-    Each collection opens into its own body of work.
-  </p>
-
-  <div class="notice-box">
-    This poetry page is still growing — more collections will appear over time.
-  </div>
-
-  <div class="story-grid">
-
-    <!-- ACTIVE COLLECTION -->
-   <a href="poetry/releasing.html" class="story-card">
-        <img src="images/poetry/releasing/hero.jpg" alt="Releasing: A poetry collection" />
-        <h3>Releasing</h3>
-        <p>
-          A reflective collection on letting go of grief, change and healing
-        </p>
-    </a>
-
-    <!-- COMING SOON CARD (NOT CLICKABLE) -->
-    <div class="story-card coming-soon-card">
-      <img src="images/poetry/releasing/coming-soon.jpg" alt="Coming soon poetry collections" />
-      <h3>More Collections Coming</h3>
-      <p>
-        Future poetry sections will include Love, War, and other reflections —
-        these collections will be available soon.
-      </p>
-    </div>
-    </div>
-  <p class="page-footer">Oma Robbie Stories</p>
-
-</body>
-</html>
-
+<header><a href="index.html">← Back to Home</a> <a href="personal-reflections.html">Personal Reflections</a></header>
+<figure><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 11Q18 8 32 26Q46 8 62 11V28Q46 24 32 31Q18 24 2 28Z" fill="#C5AFDA"/><path d="M8 3Q22 3 32 17Q42 3 56 3V22Q44 21 32 30Q20 21 8 22Z" fill="#FFFCF7" stroke="#665866" stroke-width="1.5"/><path d="M32 17V30" stroke="#665866"/></svg>
+<h1>Robin's Poetic Perspective</h1><p>A lifetime of observation</p>
+<div class="byline">By Robin K</div></figure>
+<main><p class="intro">A collection of poems shaped by reflection, loss, self realization, joy and the journey of life. Each collection opens into its own body of work.</p>
+<section class="collection"><img alt="Releasing · Birds flying towards the light above the water" src="images/poetry/releasing/hero.jpg" width="1536" height="1024">
+<div><h2><a href="poetry/releasing.html">Releasing</a></h2><p>A reflective collection on letting go of grief, change and healing</p></div></section>
+<section class="future"><h2>More Collections Coming</h2><p>Future poetry sections will include Love, War, and other reflections — these collections will be available soon.</p></section>
+<p class="note">This poetry page is still growing — more collections will appear over time.</p></main>
+<footer>Oma Robbie Stories</footer>
+</body></html>
