@@ -29,6 +29,30 @@
     .home-page .card-reflections { --home-frame: #E2EEDB; --card-title: #24563C; }
     .home-page .card:is(.card-art, .card-poetry, .card-reflections) { background: white; }
     .home-page .card:is(.card-art, .card-poetry, .card-reflections) h3 a { color: var(--card-title); }
+    .home-page .card-art .mount-frame {
+      display: grid;
+      place-items: center;
+      height: clamp(11rem, 24vw, 16rem);
+      grid-template-rows: 100%;
+      box-sizing: border-box;
+      padding: .65rem;
+      background: var(--home-frame);
+    }
+    .mount-frame span {
+      display: block;
+      height: 100%;
+      max-width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+    }
+    .home-page .card-art .mount-frame img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      padding: 0;
+      transform: scale(1.45);
+      transform-origin: 33% 50%;
+    }
   </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 </head>
@@ -78,7 +102,9 @@
       <h2 id="literary-title">Creative Works &amp; Family History</h2>
       <div class="home-grid">
         <div class="card card-art">
-          <img src="images/art1.jpg" alt="Art" width="442" height="739" loading="lazy" />
+          <a class="mount-frame" href="images/robin-kailash-ladder.webp">
+            <span><img src="images/robin-kailash-ladder.webp" alt="Robin painting Mount Kailash from a stepladder at the ashram in India" width="1280" height="960" loading="lazy" /></span>
+          </a>
           <h3><a href="art.html">Robin’s Art</a></h3>
           <p>Canvases, walls, ceilings, cracked mirrors and just about anything else that stood still long enough.</p>
         </div>
@@ -96,7 +122,7 @@
           </p>
         </div>
         <div class="card">
-          <img src="images/childrens-stories.jpg" alt="Children’s stories" width="1024" height="1024" loading="lazy" />
+          <img src="images/storybook-monarch.webp" alt="A green tree frog watching a monarch butterfly among wildflowers on an open storybook" width="1080" height="720" loading="lazy" />
           <h3>Children’s Stories</h3>
           <p>
             Stories for little ones, with warmth, imagination, and a bit of fun.
