@@ -122,6 +122,28 @@
   border-top: .24em solid transparent;
   border-bottom: .24em solid transparent;
 }
+
+/* HC-22 — Storytime invitation */
+#storytime-channel {--art:url(images/storytime-watercolour.webp);margin:32px auto 0;max-width:1036px;color:#434d43;font:18px/1.55 Georgia,serif;position:relative;isolation:isolate;overflow:hidden;background:#fffaf0;border-radius:20px;box-shadow:0 5px 22px #324e3810;border:1px solid #dedfd2}
+#storytime-channel:before {content:"";position:absolute;z-index:-1;inset:0 0 0 39%;background:linear-gradient(90deg,#fffaf0,transparent 35%),var(--art) 50% 36%/cover no-repeat}
+#storytime-channel .invitation {width:44%;padding:clamp(26px,4vw,55px) 0 clamp(26px,4vw,55px) clamp(22px,4vw,52px)}
+#storytime-channel small {font:700 12px/1.4 system-ui;color:#85432b;letter-spacing:.16em;text-transform:uppercase}
+#storytime-channel h2 {font:700 clamp(40px,5.8vw,66px)/1.02 Georgia,serif;letter-spacing:-.035em;color:#344f41;margin:16px 0}
+#storytime-channel h2 em {font-weight:400;color:#85432b;display:block}
+#storytime-channel p {font:inherit;color:inherit;max-width:34ch;margin:20px 0 24px}
+#storytime-channel a {color:#234e3c;text-underline-offset:4px}
+#storytime-channel .invitation a {display:inline-flex;gap:11px;align-items:center;font:600 16px/1.45 system-ui;text-decoration:none;border-bottom:1px solid;padding:9px 0}
+#storytime-channel a:focus-visible {outline:3px solid #80412d;outline-offset:5px}
+#storytime-channel .invitation a:hover {color:#85432b}
+#storytime-channel svg {width:29px}
+
+@media(max-width:720px){#storytime-channel:before {inset:0 0 auto;height:auto;aspect-ratio:1.42;background-position:center,center 34%;mask-image:linear-gradient(180deg,black 72%,transparent);background-image:linear-gradient(transparent,transparent),var(--art)}
+#storytime-channel {padding-top:65%}
+#storytime-channel .invitation {width:auto;padding:0 18px 26px;text-align:center}
+#storytime-channel p {margin:16px auto}
+#storytime-channel h2 {font-size:39px}
+}
+
   </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 </head>
@@ -274,6 +296,11 @@
     <div class="notice-box">
       This webpage is still growing — more stories, artwork, and creative projects will appear here over time.
     </div>
+
+    <section id="storytime-channel" aria-labelledby="channel-heading">
+      <div class="invitation"><small>My YouTube channel</small><h2 id="channel-heading">Oma Robbie <em>Storytime</em></h2><p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p>
+<a href="https://youtube.com/@OmaRobbieStorytime" target="_blank" rel="noopener" aria-label="Listen on YouTube (opens in a new tab)"><svg viewBox="0 0 30 21" aria-hidden="true"><rect fill="#ad392a" width="30" height="21" rx="6"/><path d="M12 5.5V15.5L21 10.5Z" fill="white"/></svg>Listen on YouTube <span aria-hidden="true">↗︎</span></a></div>
+    </section>
   </main>
 
   <footer class="home-footer">
