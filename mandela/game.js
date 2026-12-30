@@ -59,8 +59,8 @@ function catalogue(e,preferred=category){
 function exampleNav(){
  const nav=make('nav','','example-nav no-print');nav.setAttribute('aria-label','Example navigation');
  const back=btn('Return to Mandela Effect Quiz',browse);nav.append(back);
- for(const [label,href,cls] of [['Mandela Home','index.html','mandela-home'],['Oma Robbie Stories','https://omarobbiestories.com.au/','']]){
-  const a=make('a',label,cls);a.href=href;nav.append(a)
+ for(const [label,href,cls] of [['Mandela Effect overview','/mandela/','mandela-home'],['Oma Robbie Stories','https://omarobbiestories.com.au/','']]){
+  const a=make('a',label,cls);a.href=href;if(label==='Oma Robbie Stories'){a.setAttribute('aria-label','Oma Robbie Stories — Home');a.innerHTML='<span aria-hidden="true">←</span> Oma Robbie Stories'}nav.append(a)
  }
  return nav
 }
