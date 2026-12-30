@@ -1429,6 +1429,9 @@ main a.text480.zoom-link::after,main a:is(.text480,.detail480)>img[hidden]{displ
  details:has(>summary[aria-label^="Reveal"])::before{content:"Comparison available in the online book";display:block;font-style:italic}
  details[open]:has(>summary[aria-label^="Reveal"])::before{content:"The comparison";font-weight:bold;font-style:normal;break-after:avoid}
  .mw51 .gal52 figure{break-inside:avoid!important;max-width:150mm!important;margin:3mm auto!important}
+ #memory-58>h4:has(+p+div>figure){break-before:page!important;break-after:avoid!important}
+ #memory-58>h4+p:has(+div>figure){break-after:avoid!important}
+ #memory-58>h4+p+div:has(>figure),#subject-72,#chevron-logo,#cola-script{break-inside:avoid!important}
  #memory-58{break-before:page!important}
  .mw51 .gal52 figure:first-of-type,#memory-58>strong:first-child,#memory-58>p:nth-child(-n+3){break-after:avoid!important}
  #memory-58>figure:first-of-type{break-before:avoid!important;break-inside:avoid!important}
