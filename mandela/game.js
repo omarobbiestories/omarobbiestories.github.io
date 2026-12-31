@@ -96,6 +96,8 @@ function ask(id,choice=null){
  const pic=$('answer-'+id).content.querySelector('.ani55>figure')
  if(pic){let box=make('div','','portrait55');box.append(pic.cloneNode(true));panel.append(box)}
  }
+ const scene=$('scene-'+e.id)
+ if(scene)panel.append(scene.content.cloneNode(true))
  panel.append(make('p',e.q,'question'))
  if(e.id===54&&$('maps54'))panel.append($('maps54').content.cloneNode(true))
  ;labels55(e).forEach((label,i)=>{let b=btn(label,()=>reveal(i),'option');b.prepend(make('b','ABCDE'[i]));b.setAttribute('aria-keyshortcuts',(i+1)+' '+'ABCDE'[i]);panel.append(b)})
