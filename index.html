@@ -123,25 +123,21 @@
   border-bottom: .24em solid transparent;
 }
 
-/* HC-22 — Storytime invitation */
-#storytime-channel {--art:url(images/storytime-watercolour.webp);margin:32px auto 0;max-width:1036px;color:#434d43;font:18px/1.55 Georgia,serif;position:relative;isolation:isolate;overflow:hidden;background:#fffaf0;border-radius:20px;box-shadow:0 5px 22px #324e3810;border:1px solid #dedfd2}
-#storytime-channel:before {content:"";position:absolute;z-index:-1;inset:0 0 0 39%;background:linear-gradient(90deg,#fffaf0,transparent 35%),var(--art) 50% 36%/cover no-repeat}
-#storytime-channel .invitation {width:44%;padding:clamp(26px,4vw,55px) 0 clamp(26px,4vw,55px) clamp(22px,4vw,52px)}
-#storytime-channel small {font:700 12px/1.4 system-ui;color:#85432b;letter-spacing:.16em;text-transform:uppercase}
-#storytime-channel h2 {font:700 clamp(40px,5.8vw,66px)/1.02 Georgia,serif;letter-spacing:-.035em;color:#344f41;margin:16px 0}
-#storytime-channel h2 em {font-weight:400;color:#85432b;display:block}
-#storytime-channel p {font:inherit;color:inherit;max-width:34ch;margin:20px 0 24px}
-#storytime-channel a {color:#234e3c;text-underline-offset:4px}
-#storytime-channel .invitation a {display:inline-flex;gap:11px;align-items:center;font:600 16px/1.45 system-ui;text-decoration:none;border-bottom:1px solid;padding:9px 0}
-#storytime-channel a:focus-visible {outline:3px solid #80412d;outline-offset:5px}
-#storytime-channel .invitation a:hover {color:#85432b}
-#storytime-channel svg {width:29px}
-
-@media(max-width:720px){#storytime-channel:before {inset:0 0 auto;height:auto;aspect-ratio:1.42;background-position:center,center 34%;mask-image:linear-gradient(180deg,black 72%,transparent);background-image:linear-gradient(transparent,transparent),var(--art)}
-#storytime-channel {padding-top:65%}
-#storytime-channel .invitation {width:auto;padding:0 18px 26px;text-align:center}
-#storytime-channel p {margin:16px auto}
-#storytime-channel h2 {font-size:39px}
+/* HC-23 — Storytime invitation */
+#storytime-channel {scroll-margin-top:120px;margin:32px auto 0;max-width:1036px;font:18px/1.5 Georgia,serif;color:#334d40;--art:url(images/storytime-watercolour.webp);background:linear-gradient(90deg,#fff9ebfa 0%,#fff9ebf2 26%,#fff9ebcc 39%,transparent 57%),var(--art) right 34% / 73% auto no-repeat,var(--art) left center / cover;border-radius:20px;box-shadow:0 6px 28px #20321a12;overflow:hidden}
+#storytime-channel .invitation {padding:5% 0 5% 5%;width:46%}
+#storytime-channel small {font:700 12px system-ui;color:#84371e;text-transform:uppercase;letter-spacing:.16em}
+#storytime-channel h2 {font:bold clamp(38px,5.7vw,66px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:18px 0 0}
+#storytime-channel em {display:block;font-weight:400;color:#8a3d23}
+#storytime-channel p {font:inherit;max-width:31ch;color:#2e3d34;margin:21px 0 26px}
+#storytime-channel a {display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 21px;border-radius:30px;background:#843822;color:white;text-decoration:none;font:650 16px system-ui;box-shadow:0 3px 10px #702e1a20}
+#storytime-channel a:hover {background:#274c3d}
+#storytime-channel a:focus-visible {outline:3px solid #204636;outline-offset:4px}
+@media(max-width:760px){#storytime-channel {background:linear-gradient(transparent 0%,#fff9eb00 48vw,#fff9eb 68vw),var(--art) center -6vw/100% auto no-repeat,#fff9eb;padding-top:63vw}
+#storytime-channel .invitation {width:auto;text-align:center;padding:0 12px 30px}
+#storytime-channel p {margin:16px auto 22px;font-size:17px}
+#storytime-channel h2 {font-size:40px;margin-top:12px}
+#storytime-channel a {font-size:15px;padding:14px 17px}
 }
 
   </style>
@@ -150,7 +146,7 @@
 
 <body class="home-page" data-zoom-home="true">
   <a class="home-skip" href="#main">Skip to main content</a>
-  <header class="collection-nav"  style="--home-tint:#d9e3da;--home-text:#234d57"><a class="site-return" href="#home" aria-label="Oma Robbie Stories — Home"><span aria-hidden="true">←</span> Oma Robbie Stories</a><nav aria-label="Section links"><a href="#about">About</a><a href="#research">Research</a><a href="#literary-works">Creative Works</a><a href="#art-photography">Photography</a><a href="#storytime">Storytime</a></nav><div class="reading-controls"><button data-step="-1" aria-label="Smaller text">A−</button><button data-step="1" aria-label="Larger text">A+</button></div></header>
+  <header class="collection-nav"  style="--home-tint:#d9e3da;--home-text:#234d57"><a class="site-return" href="#home" aria-label="Oma Robbie Stories — Home"><span aria-hidden="true">←</span> Oma Robbie Stories</a><nav aria-label="Section links"><a href="#about">About</a><a href="#research">Research</a><a href="#literary-works">Creative Works</a><a href="#art-photography">Photography</a><a href="#storytime-channel">Storytime</a></nav><div class="reading-controls"><button data-step="-1" aria-label="Smaller text">A−</button><button data-step="1" aria-label="Larger text">A+</button></div></header>
 
   <main id="main" tabindex="-1">
     <section class="home-masthead" id="home" aria-labelledby="home-title">
@@ -299,7 +295,7 @@
 
     <section id="storytime-channel" aria-labelledby="channel-heading">
       <div class="invitation"><small>My YouTube channel</small><h2 id="channel-heading">Oma Robbie <em>Storytime</em></h2><p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p>
-<a href="https://youtube.com/@OmaRobbieStorytime" target="_blank" rel="noopener" aria-label="Listen on YouTube (opens in a new tab)"><svg viewBox="0 0 30 21" aria-hidden="true"><rect fill="#ad392a" width="30" height="21" rx="6"/><path d="M12 5.5V15.5L21 10.5Z" fill="white"/></svg>Listen on YouTube <span aria-hidden="true">↗︎</span></a></div>
+<a href="https://youtube.com/@OmaRobbieStorytime" target="_blank" rel="noopener" aria-label="Listen on YouTube (opens in a new tab)"><svg width="27" height="19" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="white"/><path d="M12 5.5V15.5L21 10.5Z" fill="#843822"/></svg>Listen on YouTube <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12L12 2M3 2H12V11" stroke="white" fill="none" stroke-width="2"/></svg></a></div>
     </section>
   </main>
 
@@ -309,7 +305,7 @@
       <ul>
         <li><a href="#home" aria-label="Oma Robbie Stories — Home"><span aria-hidden="true">←</span> Oma Robbie Stories</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#storytime">Storytime</a></li>
+        <li><a href="#storytime-channel">Storytime</a></li>
       </ul>
     </nav>
   </footer>
