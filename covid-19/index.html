@@ -764,7 +764,7 @@ document.title=(end?'':n+' · ')+t+' | Robin K';
 const label=v=>v[0].length>2?v[1]:'Chapter '+v[0];
 const pre=i?'<a href="#'+book[i-1][0]+'">← '+label(book[i-1])+'</a>':'<a href="#home">← Cover</a>';
 const next=book[i+1]?'<a href="#'+book[i+1][0]+'">'+label(book[i+1])+' →</a>':'<a href="#home">Return to cover ↑</a>';
-const kicker=end?(n==='looking-back'?'Author’s reflection':'Closing words'):'Chapter '+n+' &nbsp; / &nbsp; Working edition';
+const kicker=end?(n==='looking-back'?'Reflection':'Closing words'):'Chapter '+n+' &nbsp; / &nbsp; Working edition';
 {page.dataset.chapter=n;page.innerHTML='<div class="k">'+kicker+'</div><h1>'+t+'</h1><div id="outline"></div><div class="body">'+a+'</div>'+(b?'<details id="sources"><summary>Sources and references</summary>'+b+'</details>':'')+'<nav>'+pre+(end?'':'<a href="#'+n+'" onclick="window.scrollTo(0,0)">Top ↑</a>')+next+'</nav>';
 
 let pics=[...page.querySelectorAll('.body .figure img')];
