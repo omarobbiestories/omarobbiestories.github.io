@@ -75,7 +75,7 @@
  const hero=document.querySelector('.hero');
  if(book==='poetry'&&hero){
    const b=document.createElement('button');b.className='expand';b.textContent='⤢ Enlarge';hero.append(b);
-   register(b,getComputedStyle(hero).getPropertyValue('--moon').trim().slice(4,-1).replace(/["']/g,''),'Releasing — Moonlit lagoon');
+   register(b,getComputedStyle(hero).getPropertyValue('--moon').trim().slice(4,-1).replace(/["']/g,''),hero.dataset.artTitle || 'Releasing — Moonlit lagoon');
    hero.addEventListener('click',e=>{if(!e.target.closest('a,button'))b.click()});
  }
  const selector=book==='poetry'?'.cover img,.single-image img':book==='crystal'?'.cg07-title-art,figure img':'a[href] img,figure > img,header > img';
