@@ -45,7 +45,7 @@ function filter(){
  $('results').textContent=pool.length?pool.length+' '+(pool.length===1?'subject':'subjects')+' · A–Z':'No matches. Try another subject or clear the search.'
  $('grid').replaceChildren(...pool.map(e=>{let b=btn(e.title,()=>catalogue(e));b.append(make('small',(e.q?(category&&inCat(e,category)?category:cats(e).join(' · ')):e.cat+' · Reading')));return b}))
 }
-function hide(){active=null;revealed=false;$('panel').replaceChildren();$('panel').hidden=true;document.body.classList.remove('playing')}
+function hide(){document.body.classList.remove('compact79');active=null;revealed=false;$('panel').replaceChildren();$('panel').hidden=true;document.body.classList.remove('playing')}
 function browse(){remember();hide();if(location.hash)history.replaceState(null,'',location.pathname+location.search);category='';country.value='';$('query').value='';filter();$('search').scrollIntoView();$('query').focus({preventScroll:true})}
 const resumeKey='mandela.quiz.1054'
 function checkpoint(){
@@ -55,13 +55,20 @@ function checkpoint(){
 function resumeQuiz(){
  try{
  const saved=JSON.parse(sessionStorage.getItem(resumeKey))
- if(!saved||!Array.isArray(saved.order)||!saved.order.every(id=>byId.get(id)?.q)||!saved.order[saved.cursor])return
- const run=()=>{order=saved.order;cursor=saved.cursor;mode=saved.mode;ask(order[cursor],saved.open?-1:null)}
+ if(!Array.isArray(saved?.order)||!Number.isInteger(saved.cursor))return
+ const valid=id=>!!byId.get(id)?.q
+ const before=saved.order.slice(0,saved.cursor).filter(valid).length
+ saved.order=saved.order.filter(valid)
+ if(!saved.order.length)return
+ saved.cursor=Math.min(before,saved.order.length-1)
+ const run=()=>{order=saved.order;cursor=saved.cursor;mode=saved.mode
+ historyStack=order.slice(0,cursor).map((_,cursor)=>({order,cursor,mode,selection:null}))
+ ask(order[cursor],saved.open?-1:null)}
  if(location.hash==='#resume'){history.replaceState(null,'',location.pathname+location.search);run()}
- else if(!location.hash){const a=btn('Resume quiz · '+byId.get(saved.order[saved.cursor]).title,run,'solid no-print');$('mandela-main').prepend(a);a.onclick=()=>{a.remove();run()}}
+ else if(!location.hash){const a=btn('Continue where you left off · '+byId.get(saved.order[saved.cursor]).title,run,'solid no-print');$('mandela-main').prepend(a);a.onclick=()=>{a.remove();run()}}
  }catch{}
 }
-function focus(){checkpoint();let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
+function focus(){checkpoint();mobileNav();let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
 function catalogue(e,preferred=category){
  if(e.inlineReading){start(e.id,[e.id],'Reading');return}
  if(!e.q){location.replace('book.html#'+e.book);return}
@@ -70,6 +77,37 @@ function catalogue(e,preferred=category){
  const group=questions.filter(x=>local(x)&&inCat(x,selected)).sort((a,b)=>alphabet.compare(a.title.trim(),b.title.trim()))
  start(e.id,group.map(x=>x.id),country.value||'A–Z')
 }
+function mobileNav(){
+ if(!active?.q)return
+ const panel=$('panel')
+ if(panel.querySelector('.phone79'))return
+ const nav=make('nav','','phone79 no-print')
+ nav.setAttribute('aria-label','Quiz controls')
+ const prev=btn('Previous',previous)
+ prev.disabled=!historyStack.length
+ const more=btn('More ☰',()=>{
+  const d=document.createElement('dialog')
+  d.className='more79'
+  d.setAttribute('aria-label','More quiz options')
+  d.append(btn('Close ×',()=>d.close()),btn('Find another question',()=>{d.close();browse()}))
+  for(const [name,path] of [['Book · this section','book.html#'+active.book],['Sources','sources.html'],['Mandela Effect overview','/mandela/'],['Home · Oma Robbie Stories','/']]){
+   const a=make('a',name);a.href=path;d.append(a)
+  }
+  const controls=document.querySelectorAll('#tools button')
+  ;['Smaller text','Larger text','Print'].forEach((label,i)=>d.append(btn(label,()=>{if(i===2)d.close();controls[i]?.click()})))
+  d.onclose=()=>d.remove()
+  document.body.append(d);d.showModal()
+ })
+ more.setAttribute('aria-haspopup','dialog')
+ nav.append(btn('Quiz menu',browse),prev,btn(cursor+1<order.length?'Next →':'Finish',next,'solid'),more)
+ panel.prepend(nav)
+ const end=make("div","","phoneEnd79 no-print")
+ if(revealed)end.append(btn("Back to question",()=>ask(active.id)))
+ end.append(btn("Find another question",browse))
+ panel.append(end)
+ document.body.classList.add('compact79')
+}
+
 function exampleNav(){
  const nav=make('nav','','example-nav no-print');nav.setAttribute('aria-label','Example navigation');
  const back=btn('Quiz menu',browse);nav.append(back);
@@ -116,7 +154,7 @@ function ask(id,choice=null){
  if(e.id===54&&$('maps54'))panel.append($('maps54').content.cloneNode(true))
  ;labels55(e).forEach((label,i)=>{let b=btn(label,()=>reveal(i),'option');b.prepend(make('b','ABCDE'[i]));b.setAttribute('aria-keyshortcuts',(i+1)+' '+'ABCDE'[i]);panel.append(b)})
  let bar=make('div','','hline no-print')
- bar.append(backButton(),btn('Skip',next),btn('Browse all',browse),make('small',e.choices?'No right or wrong answers. Choose A–'+'ABCDE'[e.choices.length-1]+' or 1–'+e.choices.length+'.':'Tap a choice or press A, B, C or 1, 2, 3.'))
+ bar.append(backButton(),btn('Skip',next),btn('Find another question',browse),make('small',e.choices?'No right or wrong answers. Choose A–'+'ABCDE'[e.choices.length-1]+' or 1–'+e.choices.length+'.':'Tap a choice or press A, B, C or 1, 2, 3.'))
  panel.append(bar,exampleNav());focus()
 }
 function reveal(i){
@@ -128,7 +166,7 @@ function reveal(i){
   bar.append(backButton())
   if(cursor+1<order.length){let forward=btn('Next →',next,'solid');forward.title='Next · '+byId.get(order[cursor+1]).title;bar.append(forward)}
   if(e.q)bar.append(btn('Try again',()=>ask(e.id)))
-  bar.append(btn('Browse all',browse));return bar
+  bar.append(btn('Find another question',browse));return bar
  }
  panel.append(actions())
  let answer=make('div');answer.id='reveal'
@@ -144,7 +182,7 @@ function reveal(i){
  if(e.q){
   const rail=make('nav','','quizRail no-print')
   rail.setAttribute('aria-label','Continue the quiz')
-  rail.append(btn('↑ Back to quiz',focus),btn('Quiz menu',browse))
+  rail.append(btn('↑ Back to question',()=>ask(e.id)),btn('Quiz menu',browse))
   if(cursor+1<order.length)rail.append(btn('Next →',next,'solid'))
   panel.append(rail)
  }
