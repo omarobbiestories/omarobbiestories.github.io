@@ -48,6 +48,18 @@ h2{font:normal 1.85em/1.2 Georgia,serif;color:#24563c;margin:0 0 .7em}
 .art-credit{display:block;margin:10px 12px 0;font:italic 15px/1.5 Georgia,serif;color:#24563c}
 #releasing .prose p:has(>em:only-child){color:#24563c;text-align:center}
 @media print{main a{display:none}}
+
+#index{scroll-margin-top:130px;margin:26px auto;max-width:620px;padding:24px clamp(14px,4vw,36px);background:#fffef6;border-top:3px solid #a9883c;text-align:left}
+#index h2{text-align:center;margin-bottom:8px}
+#index ol{list-style:none;margin:0;padding:0;counter-reset:chapter}
+#index li{counter-increment:chapter;border-top:1px solid #d1decb;display:grid;grid-template-columns:2ch 1fr;column-gap:14px;align-items:baseline;padding:10px 0;color:#24563c;text-transform:uppercase;letter-spacing:.055em;font-size:.94em}
+#index li:before{content:counter(chapter,decimal-leading-zero);font: .85em Georgia;color:#52674d}
+#index a{padding:0}
+#index>a{display:block;padding:10px 0}
+#index li a{margin:-10px 0;padding:10px 0}
+#index small{display:block;font:italic .9em Georgia;color:#52674d;letter-spacing:normal;text-transform:none}
+#index li>span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
+@media print{#index{break-before:page;break-inside:avoid}#index li a{display:block}}
 </style>
 </head>
 <body id="top">
@@ -62,7 +74,20 @@ h2{font:normal 1.85em/1.2 Georgia,serif;color:#24563c;margin:0 0 .7em}
     <small class="art-credit">Illustration created by Robin K using AI.</small><p class="author">By Robin K</p>
   </article>
   <p class="status">In preparation</p>
-  <a href="#introduction">Read the introduction ↓</a> <a href="#releasing">Releasing ↓</a>
+  <nav id="index" aria-labelledby="index-heading">
+    <h2 id="index-heading">Index</h2>
+    <a href="#introduction">Introduction</a>
+    <ol>
+      <li><a href="#releasing">Releasing</a></li>
+      <li><span>War <small>In preparation</small></span></li>
+      <li><span>Love <small>In preparation</small></span></li>
+      <li><span>Life <small>In preparation</small></span></li>
+      <li><span>Environment <small>In preparation</small></span></li>
+      <li><span>Unity <small>In preparation</small></span></li>
+      <li><span>Spiritual <small>In preparation</small></span></li>
+      <li><span>Dedication <small>In preparation</small></span></li>
+    </ol>
+  </nav>
   <article id="introduction" aria-labelledby="intro-title">
     <h2 id="intro-title">Introduction</h2>
     <div class="single-image"><img width="1536" height="1024" src="images/pr-00a-eucalyptus.webp" alt="A blue fairywren rests on a weathered eucalyptus branch above still water in golden morning light."><small class="art-credit">Illustration created by Robin K using AI.</small></div>
@@ -87,6 +112,7 @@ h2{font:normal 1.85em/1.2 Georgia,serif;color:#24563c;margin:0 0 .7em}
       <p><em>An invitation to pause, reflect and rediscover the extraordinary gift of life in the garden of God’s love.</em></p>
     </div>
     <a href="#releasing">Read <em>Releasing</em> ↓</a>
+    <a href="#index">Back to the index ↑</a>
     <a href="#top">Back to the book cover ↑</a>
   </article>
   <article id="releasing" aria-labelledby="reflection-title">
@@ -125,6 +151,7 @@ h2{font:normal 1.85em/1.2 Georgia,serif;color:#24563c;margin:0 0 .7em}
       <p><em>The only moment that truly exists.</em></p>
     </div>
     <a href="poetry/releasing.html#releasing">Read the poem <em>Releasing</em> →</a>
+    <a href="#index">Back to the index ↑</a>
     <a href="#top">Back to the book cover ↑</a>
   </article>
 </main>
