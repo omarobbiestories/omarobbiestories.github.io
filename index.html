@@ -310,5 +310,18 @@
       </ul>
     </nav>
   </footer>
-<script src="image-viewer.js?v=74" defer></script></body>
+<script src="image-viewer.js?v=74" defer></script><script>
+(()=>{
+ function quizReturn(){
+  try{
+   if(!sessionStorage.getItem('mandela.quiz.1054')||document.getElementById('resume-mandela'))return
+   const a=document.createElement('a')
+   a.id='resume-mandela';a.href='/mandela/explore.html#resume';a.textContent='← Resume Mandela Effect Quiz'
+   a.style.cssText='display:block;background:#10534e;color:#fff;text-align:center;padding:14px 8px;font:600 16px/1.4 system-ui'
+   document.body.prepend(a)
+  }catch{}
+ }
+ quizReturn();addEventListener('pageshow',quizReturn)
+})()
+</script></body>
 </html>
