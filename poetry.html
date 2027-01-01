@@ -1,57 +1,63 @@
-<!doctype html><html lang="en-AU"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Robin’s Poetry | Oma Robbie Stories</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#443D45;background:#F3DCD4;font:19px/1.68 Georgia,serif}
-header,.byline,footer{font:15px/1.5 system-ui}
-header,footer{text-align:center;padding:14px}
-header{background:#665866;color:white}
-a{color:#665866;text-underline-offset:4px;cursor:pointer}
-header a{color:white;margin:0 8px}
-a:focus-visible{outline:3px solid currentColor}
-h1,h2,h3{text-align:center;color:#665866;font-weight:400;margin:0;line-height:1.18}
-h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.04em}
-h2{font-size:42px}
-h3{font-size:28px}
-figure{margin:32px auto 0;text-align:center;padding:0 16px}
-figure p{font-style:italic;margin:10px auto 20px}
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robin’s Poetry | Oma Robbie Stories</title><style>
+*{box-sizing:border-box}body{margin:0;color:#452839;background:#fffaf6;font:18px Georgia,serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;border:none;background:none;padding:0}a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header,footer{padding:0 6%;height:76px}header{position:relative}header em{position:absolute;left:50%;transform:translateX(-50%);font-size:25px;white-space:nowrap}header a,header button,footer,nav,.tools,figcaption,small{font:14px Arial,sans-serif}header button{display:flex;align-items:center;gap:10px}svg{vertical-align:middle}
+.hero{background:linear-gradient(90deg,#f7e9e6 4%,#f7e9e6f7 23%,#f7e9e600 59%),var(--moon) right 47%/74% auto no-repeat,#f7e9e6;padding:clamp(48px,5vw,95px) 9%}
+label,.label{font:600 11px Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase;color:#854d63}
+h1,h2,h3{font-weight:400;margin:0}h1{font-size:clamp(70px,8.2vw,150px);letter-spacing:-.06em;line-height:1.15;margin:14px 0 7px} .hero p{font:italic clamp(19px,1.8vw,32px) Georgia;margin:0 0 36px}.start{display:inline-block;background:#67374f;color:white;border-radius:32px;padding:15px 26px;font:15px Arial}
+main{max-width:1260px;margin:auto;padding:52px 5%;display:grid;grid-template-columns:27% 1fr;gap:5%}aside{border-right:1px solid #e2cfcf;padding-right:12%}h3{font-size:31px;margin:8px 0 22px}.list>*{display:block;padding:10px 9px;border-bottom:1px solid #eadedc}.selected{background:#f3e3e6;color:#6b314e}.list span{color:#795e69;font-style:italic;font-size:16px}.list b{font:12px Arial;color:#956176;margin-right:14px}
+article{text-align:center;scroll-margin-top:22px;min-width:0}h2{font-size:clamp(42px,5vw,75px);margin:16px 0 4px;letter-spacing:-.04em}.orn{color:#af7b78;margin:14px auto 26px}.orn:before,.orn:after{content:'';display:inline-block;vertical-align:middle;width:55px;border-top:1px solid #d9b8b5;margin:0 12px}
+#verse{font-size:var(--size,21px);line-height:1.75;color:#392d31}#verse i{display:block;color:#884f67;margin-bottom:13px}#verse p{max-width:30em;text-align:left;margin:1em auto}figure{margin:42px auto 26px;background:#f9efec;border:1px solid #e5cfca;color:#85576a;padding:35px 8px}figcaption{margin-top:10px}.tools{display:flex;justify-content:center;gap:20px;margin:30px auto}nav,footer{border-top:1px solid #dfcccc;padding-top:22px}footer{padding-bottom:22px}dialog{width:min(520px,95vw);max-height:88dvh;background:#fffaf6;border:none;color:inherit;padding:0 26px 24px}dialog::backdrop{background:#30142270}dialog .row{position:sticky;top:0;background:#fffaf6;padding-top:12px}summary{cursor:pointer;padding:15px 0;font-size:22px}details{border-bottom:1px solid #dbc5c5}details p{line-height:1.8}small{color:#785161}#menuList a{display:block;padding:9px 0}
+@media(max-width:760px){header{height:60px;padding:0 4%}header em{font-size:18px}header a,header button{font-size:13px}header svg,header a span,aside{display:none}main{display:block;padding:35px 5%}.hero{padding:28px 6% 42vw;background:linear-gradient(#f7e9e6 0%,#f7e9e6 30%,transparent 60%),var(--moon) center bottom/100% auto no-repeat,#f7e9e6}.hero h1{font-size:16vw;margin:6px 0}.hero p{font-size:4.6vw;margin-bottom:18px}.start{padding:12px 19px;font-size:14px}#verse{font-size:var(--size,18px)}}
+header.collection-nav{height:auto}header.collection-nav nav{border:0}
+body{background:#f3dcd4;color:#443d45}main{background:#fffcf7;border-top:5px solid #c5afda;margin:24px auto}h2,h3{color:#665866}
+#verse .stanza{text-align:center;margin:0 auto 1.35rem;line-height:1.95}
+#art.filled{max-width:560px;padding:0;border:0;background:none}
+#art.filled svg,#art.filled figcaption{display:none}
+#art img{width:100%;display:block;border-radius:10px;box-shadow:0 6px 18px #0001}
+#reader:focus{outline:none}
 
-.byline{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
-main{background:#FFFCF7;max-width:820px;margin:28px auto 0;padding:clamp(20px,6vw,70px);border-top:5px solid #C5AFDA}
-section{max-width:620px;margin:auto}
-
-.intro{text-align:center}
-.intro{max-width:570px;margin:0 auto 38px;font-style:italic}
-
-
-section+section:before{content:'';display:block;width:86px;border-top:2px solid #C5AFDA;margin:40px auto}
-@media(max-width:680px){body{font-size:18px}header a{display:inline-block}}
-  
-svg{width:64px;height:32px;display:block;margin:0 auto 14px}
-main{text-align:center}
-.collection{position:relative;display:flex;align-items:center;gap:clamp(18px,3vw,32px);text-align:left}
-.collection img{width:52%;height:auto;display:block;border-radius:4px}
-.collection h2{text-align:left;font-size:clamp(32px,4vw,42px)}
-.collection p,.future p{margin:10px 0 0}
-.collection a{text-decoration-thickness:1px;text-underline-offset:7px}
-.collection a::after{content:"";position:absolute;inset:0}
-.collection a:hover{color:#443D45}
-.future h2{font-size:28px}
-.note{font:15px/1.5 system-ui;margin:32px 0 0;color:#665866}
-@media(max-width:680px){.collection{flex-direction:column;text-align:center}.collection h2{text-align:center}.collection img{width:100%;max-width:390px}}
-figure .collection-name{margin:10px auto 0;color:#665866;font:normal clamp(23px,3vw,32px)/1.25 Georgia,serif;text-wrap:balance}
-</style>
-<link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
-<body>
+.opening{display:grid;grid-template-columns:1.05fr 1fr;align-items:start;gap:7%;max-width:1200px;padding:clamp(32px,5vw,75px) 5%;margin:auto}
+body{background:linear-gradient(140deg,#f5dfd9,#fbefeb 53%,#ecddd8) fixed}
+.cover{text-align:center;background:#fffbf3;color:#553444;border-left:6px solid #653e50;box-shadow:inset 8px 0 11px -9px #78534b88,1px 2px #d6c7b8,3px 4px #fff9ef,5px 6px #c9b5a6,6px 8px #fff9ef,8px 10px #714f59,12px 22px 30px #523b3826;padding:10% 0 8%;position:relative}
+.cover h1{font-size:clamp(38px,5.3vw,68px);margin:0;letter-spacing:-.055em}
+.cover p{margin:3% 0 9%;font:italic clamp(17px,1.6vw,23px) Georgia;color:#754c56}
+.cover img{width:100%;height:auto;display:block;border-block:1px solid #b78e5a}
+.cover .author{font:normal 19px Georgia;letter-spacing:.06em;margin:7% 0 0}
+.cover .author:before,.cover .author:after{content:'';display:inline-block;width:11%;height:1px;background:#b98c66;vertical-align:middle;margin:0 5%}
+#contents{scroll-margin-top:24px;padding:5px 0}
+#contents h2{font-size:clamp(40px,4vw,54px);color:#59374a;margin:0 0 16px}
+#contents details{border-color:#cdb3b3}
+#contents summary{display:flex;align-items:center;gap:15px;list-style:none;padding:12px 0;color:#512e43}
+#contents summary::-webkit-details-marker{display:none}
+#contents summary:after{content:'+';margin-left:auto;color:#895769;font:22px Georgia}
+#contents details[open]>summary:after{content:'−'}
+#contents summary:hover{color:#954058}
+#contents summary b{font:13px system-ui;letter-spacing:.12em;color:#875664}
+#contents .start{margin-top:24px}
+#contents .front{font-size:17px;padding:10px 0}
+#contents .front small{font-size:12px}
+#contents .list,#contents details p{font-size:17px;line-height:1.7;margin:0 0 12px}
+#contents .list a{padding:6px 9px}
+#contents .list span{background:#fffcf757}
+#contents .list>*{border-color:#dfc8c6}
+#contents .list a:hover{background:#fffaf6}
+.hero h2{font-size:clamp(58px,7vw,120px);color:#452839}
+@media(max-width:760px){.opening{display:block;padding:28px 7% 40px}.cover{max-width:485px;margin:0 auto 48px}.cover h1{font-size:clamp(34px,10.7vw,62px)}#contents{max-width:485px;margin:auto}.hero h2{font-size:15vw}#verse .stanza{line-height:1.65}}
+#contents summary{font-size:1.375rem}#contents .front,#contents .list,#contents details p{font-size:1.08rem}</style><link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script></head><body>
 <header class="collection-nav"  style="--home-tint:#f3dcd4;--home-text:#443d45"><a class="site-return" href="https://omarobbiestories.com.au/" aria-label="Oma Robbie Stories — Home"><span aria-hidden="true">←</span> Oma Robbie Stories</a><nav aria-label="Section links"><a href="poetry/releasing.html">Releasing</a><a href="personal-reflections.html">Personal Reflections</a></nav><div class="reading-controls"><button data-step="-1" aria-label="Smaller text">A−</button><button data-step="1" aria-label="Larger text">A+</button></div></header>
-<figure><svg viewBox="0 0 64 32" aria-hidden="true"><path d="M2 11Q18 8 32 26Q46 8 62 11V28Q46 24 32 31Q18 24 2 28Z" fill="#C5AFDA"/><path d="M8 3Q22 3 32 17Q42 3 56 3V22Q44 21 32 30Q20 21 8 22Z" fill="#FFFCF7" stroke="#665866" stroke-width="1.5"/><path d="M32 17V30" stroke="#665866"/></svg>
-<h1>Robin’s Poetry</h1><p class="collection-name">Robin’s Poetic Perspective</p><p>A lifetime of observation</p>
-<div class="byline">By Robin K</div></figure>
-<main><p class="intro">A collection of poems shaped by reflection, loss, self realization, joy and the journey of life. Each collection opens into its own body of work.</p>
-<section class="collection"><img alt="Releasing · Birds flying towards the light above the water" src="images/poetry/releasing/hero.jpg" width="1536" height="1024">
-<div><h2><a href="poetry/releasing.html">Releasing</a></h2><p>A reflective collection on letting go of grief, change and healing</p></div></section>
-<nav aria-label="Releasing poem index" style="margin:26px auto 0;padding:20px 0 0;border-top:1px solid #C5AFDA"><h3>Poem index</h3><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:10px"><a style="padding:6px 0" href="poetry/releasing.html#awaken">Awaken</a><a style="padding:6px 0" href="poetry/releasing.html#broken">Broken</a><a style="padding:6px 0" href="poetry/releasing.html#contracts">Contracts</a></div></nav>
-<section class="future" style="margin-top:36px"><h2>More Collections Coming</h2><p>Future poetry sections will include Love, War, and other reflections — these collections will be available soon.</p></section>
-<p class="note">This poetry page is still growing — more collections will appear over time.</p></main>
-<footer>Oma Robbie Stories</footer>
-</body></html>
+<div class="opening" id="cover">
+<section class="cover"><h1>Robin’s Poetry</h1><p>A lifetime of observation</p>
+<img src="images/poetry.jpg" width="1544" height="1019" alt="A figure at a waterside railing, with golden light filtering through trees beside an empty bench.">
+<div class="author">By Robin K</div></section>
+<section id="contents" aria-label="Book contents"><h2>Contents</h2>
+<div id="chapters"><p class="front">Preface <small>· Forthcoming</small></p><details><summary class="front">List of Illustrations</summary><p>Front cover — Robin’s Poetry<br>Releasing — Moonlit lagoon<br>Awaken — A figure in golden light<br>Broken — A rose beside the water<br>Contracts — Coffins on the shore</p></details>
+<details name="chapters"><summary><b>01</b>Releasing</summary><div class="list"><a href="poetry/releasing.html#awaken"><b>01</b>Awaken</a>
+<a href="poetry/releasing.html#broken"><b>02</b>Broken</a>
+<a href="poetry/releasing.html#contracts"><b>03</b>Contracts</a></div><p><small>Forthcoming</small><br>A Short Story about Releasing<br>Dreams<br>Darling<br>Desire<br>Diversity<br>Dreadful<br>Eyesight<br>Fearing<br>Feelings<br>Illusional<br>Journey<br>Maze<br>Media<br>Melancholy<br>Obsessional<br>Overload<br>Releasing<br>Time<br>On Releasing</p></details><details name="chapters"><summary><b>02</b>War</summary><p><small>Forthcoming</small><br>A Short Story about War<br>Aimlessly<br>Children<br>Die<br>Fearfully<br>Flashes of Blue<br>Imprison<br>Rubbish<br>Victorious<br>Warriors</p></details>
+<details name="chapters"><summary><b>03</b>Love</summary><p><small>Forthcoming</small><br>A Short Story about Love<br>Awesome<br>Calmness<br>Changing<br>Emotions<br>Freedom<br>Gatherers<br>Grand<br>Healers<br>Hold<br>Loving<br>Magnificent<br>Marriages<br>Memories<br>Perfect<br>Someone<br>Timeless<br>Wisdom</p></details>
+<details name="chapters"><summary><b>04</b>Life</summary><p><small>Forthcoming</small><br>A Short Story about Life<br>Accept<br>Altered<br>Awareness<br>Confusion<br>Consumerism<br>Destiny<br>Fate<br>Humanity<br>Individuality<br>Perceive<br>Reunion<br>Togetherness</p></details>
+<details name="chapters"><summary><b>05</b>Environment</summary><p><small>Forthcoming</small><br>A Short Story about Our Environment<br>Australian<br>Beauty<br>Dawn<br>Delights<br>Deliver<br>Existing<br>Families<br>Forests<br>Harmoniously<br>Joyfully<br>Living<br>Spectrums</p></details>
+<details name="chapters"><summary><b>06</b>Unity</summary><p><small>Forthcoming</small><br>A Short Story about Unity<br>Angels<br>Awaken<br>Babies<br>Connecting<br>Cosmically<br>Finally<br>Humble<br>People<br>Reunite<br>Silently</p></details>
+<details name="chapters"><summary><b>07</b>Spiritual</summary><p><small>Forthcoming</small><br>Amazing<br>Ask<br>Awe<br>Beautiful<br>Call Your Name<br>Easter<br>Fall<br>High<br>Oneness<br>Peace<br>Peaceful<br>Potter<br>Resonance<br>Sacrifice<br>Souls<br>Walks on Water<br>Words</p></details>
+<details name="chapters"><summary><b>08</b>Dedication</summary><p><small>Forthcoming</small><br>A Better Life<br>A Vision of a Dream<br>Blessing<br>Compassion<br>Divine Light<br>Heavenly Fragrance<br>Hope, I Am<br>Lord Babaji<br>Loving You<br>Meditate<br>Now<br>Oceans of Treasure<br>Our Lord Babaji<br>Peaceful White Dove<br>Pure in White<br>Rhadarani<br>Sunshine<br>Sweet Lord of Love<br>We Love You<br>We Remember<br>We Trust You<br>You<br>You Are the One<br>You’re a Dream<br>You’re Here</p></details></div><a class="start" href="poetry/releasing.html">Open Releasing &nbsp; →</a></section></div>
+<footer>© Robin K <a href="/">Oma Robbie Stories</a></footer></body></html>
