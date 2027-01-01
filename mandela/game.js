@@ -47,7 +47,21 @@ function filter(){
 }
 function hide(){active=null;revealed=false;$('panel').replaceChildren();$('panel').hidden=true;document.body.classList.remove('playing')}
 function browse(){remember();hide();if(location.hash)history.replaceState(null,'',location.pathname+location.search);category='';country.value='';$('query').value='';filter();$('search').scrollIntoView();$('query').focus({preventScroll:true})}
-function focus(){let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
+const resumeKey='mandela.quiz.1054'
+function checkpoint(){
+ if(!active?.q)return
+ try{sessionStorage.setItem(resumeKey,JSON.stringify({order,cursor,mode,open:revealed}))}catch{}
+}
+function resumeQuiz(){
+ try{
+ const saved=JSON.parse(sessionStorage.getItem(resumeKey))
+ if(!saved||!Array.isArray(saved.order)||!saved.order.every(id=>byId.get(id)?.q)||!saved.order[saved.cursor])return
+ const run=()=>{order=saved.order;cursor=saved.cursor;mode=saved.mode;ask(order[cursor],saved.open?-1:null)}
+ if(location.hash==='#resume'){history.replaceState(null,'',location.pathname+location.search);run()}
+ else if(!location.hash){const a=btn('Resume quiz · '+byId.get(saved.order[saved.cursor]).title,run,'solid no-print');$('mandela-main').prepend(a);a.onclick=()=>{a.remove();run()}}
+ }catch{}
+}
+function focus(){checkpoint();let h=$('panel').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
 function catalogue(e,preferred=category){
  if(e.inlineReading){start(e.id,[e.id],'Reading');return}
  if(!e.q){location.replace('book.html#'+e.book);return}
@@ -58,7 +72,7 @@ function catalogue(e,preferred=category){
 }
 function exampleNav(){
  const nav=make('nav','','example-nav no-print');nav.setAttribute('aria-label','Example navigation');
- const back=btn('Return to Mandela Effect Quiz',browse);nav.append(back);
+ const back=btn('Quiz menu',browse);nav.append(back);
  for(const [label,href,cls] of [['Mandela Effect overview','/mandela/','mandela-home'],['Oma Robbie Stories','https://omarobbiestories.com.au/','']]){
   const a=make('a',label,cls);a.href=href;if(label==='Oma Robbie Stories'){a.setAttribute('aria-label','Oma Robbie Stories — Home');a.innerHTML='<span aria-hidden="true">←</span> Oma Robbie Stories'}nav.append(a)
  }
@@ -123,9 +137,19 @@ function reveal(i){
  note.rows=2;note.maxLength=800;note.autocomplete='off';note.value=notes55.get(e.id)||'';note.oninput=()=>notes55.set(e.id,note.value)
  label.append(note);answer.append(label)
  }
+ answer.querySelectorAll('a[href]').forEach(a=>{
+  if(a.origin!==location.origin&&/^https?:$/.test(a.protocol)){a.target='_blank';a.rel='noopener noreferrer'}
+ })
  panel.append(answer)
+ if(e.q){
+  const rail=make('nav','','quizRail no-print')
+  rail.setAttribute('aria-label','Continue the quiz')
+  rail.append(btn('↑ Back to quiz',focus),btn('Quiz menu',browse))
+  if(cursor+1<order.length)rail.append(btn('Next →',next,'solid'))
+  panel.append(rail)
+ }
  if(e.inlineReading)answer.dispatchEvent(new CustomEvent('readingopened',{bubbles:true}))
- panel.append(actions(),exampleNav())
+ panel.insertBefore(actions(),panel.querySelector('.quizRail'));if(!e.q)panel.append(exampleNav())
  answer.querySelectorAll('a[href^="#"]').forEach(a=>{let n=D.find(t=>t.alias.includes(a.getAttribute('href').slice(1)));if(n)a.onclick=ev=>{ev.preventDefault();if(e===n){let d=answer.querySelector('.extra');if(d){d.open=true;d.scrollIntoView()}}else catalogue(n)}})
  focus()
 }
@@ -139,6 +163,7 @@ $('clear').onclick=()=>{hide();$('query').value='';category='';country.value='';
 $('play').onclick=()=>start(quick[0],quick,'Favourites')
 $('random').onclick=()=>{let ids=pool.filter(e=>e.q).map(e=>e.id);if(!ids.length)return;for(let i=ids.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}start(ids[0],ids,country.value?'Random · '+country.value:'Random')}
 
+document.addEventListener("click",ev=>{if(active&&!ev.metaKey&&!ev.ctrlKey&&ev.target.closest("#tools a.current")){ev.preventDefault();focus()}})
 function direct(){let key=location.hash.slice(1);if(key==='essays'){hide();return}let item=key&&D.find(e=>e.alias.includes(key));if(item){country.value='';catalogue(item,key==='us-states-landmarks'||key==='memory-79'||key==='answer-79'?'Landmarks':undefined)}}
 for(const link of document.querySelectorAll('#essays a[href^="#"]')){
  link.addEventListener('click',ev=>{
@@ -147,5 +172,5 @@ for(const link of document.querySelectorAll('#essays a[href^="#"]')){
   if(location.hash===link.hash){ev.preventDefault();direct()}
  })
 }
-filter();addEventListener('hashchange',direct);direct()
+filter();addEventListener('hashchange',direct);direct();resumeQuiz()
 })()
