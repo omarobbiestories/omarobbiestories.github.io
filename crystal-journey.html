@@ -32,13 +32,6 @@
 .photo-byline a{color:inherit;text-underline-offset:.15em}
 .journey-photos img[role=button]{cursor:zoom-in}
 .journey-photos img:focus-visible,.album summary:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
-#viewer{border:0;background:#faf7ef;color:var(--deep);padding:12px;border-radius:10px;max-width:96vw;max-height:96vh;max-height:96dvh}
-#viewer::backdrop{background:rgba(12,30,32,.88)}
-#viewer form{position:sticky;top:0;text-align:right;margin:0 0 8px}
-#viewer button{cursor:pointer;border:none;background:var(--deep);color:white;font:600 16px system-ui;padding:10px 18px;border-radius:6px}
-#viewer img{display:block;margin:auto;width:auto;height:auto;max-width:calc(96vw - 30px);max-height:73vh;max-height:73dvh;object-fit:contain}
-#viewer figcaption{font:16px/1.45 system-ui;max-width:min(80vw,42rem);margin:.6em auto 0;overflow-wrap:anywhere}
-html:has(#viewer[open]){overflow:hidden}
 .reader-welcome{padding:.8rem 1rem 1rem;background:var(--reflection);color:var(--deep);text-align:center;border-bottom:2px solid var(--gold)}
 .reader-welcome strong{display:block;font:700 1.12rem/1.45 "Libre Baskerville",Georgia,serif}
 .reader-welcome p{margin:.3rem auto 0;max-width:47rem;font-size:1.06rem;line-height:1.45}
@@ -995,38 +988,9 @@ And may it seal the door where evil dwells.</p>
 </div>
 </main>
 <footer><p>A Crystal Journey of Faith and Intuition · Robin K</p><p><a href="https://omarobbiestories.com.au/" aria-label="Oma Robbie Stories — Home"><span aria-hidden="true">←</span> Oma Robbie Stories</a></p></footer>
-<dialog id="viewer" aria-label="Enlarged photograph">
-  <form method="dialog"><button autofocus>Close ×</button></form>
-  <img alt="">
-  <div id="viewer-caption"></div>
-</dialog>
+<script defer src="book-zoom.js" data-book="crystal"></script>
 <script>
-(() => {
- const box=document.getElementById('viewer');
- if (!box.showModal) return;
- const photo=box.querySelector('img'), info=box.querySelector('#viewer-caption');
- document.querySelectorAll('.journey-photos figure img').forEach(img=>{
-   img.tabIndex=0;
-   img.setAttribute('role','button');
-   img.setAttribute('aria-label','Enlarge image — '+img.alt);
-   img.setAttribute('aria-haspopup','dialog');
-   function show(){
-     if(box.open)return;
-     photo.alt=img.alt;
-     photo.src=img.currentSrc || img.src;
-     const caption=img.closest('figure').querySelector('figcaption');
-     info.replaceChildren();
-     if(caption)info.append(caption.cloneNode(true));
-     box.showModal();
-   }
-   img.addEventListener('click',show);
-   img.addEventListener('keydown',e=>{
-     if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}
-   });
- });
- box.addEventListener('click',e=>{if(e.target===box)box.close();});
  const album=document.querySelector('.album');
  album.addEventListener('toggle',()=>{album.querySelector('summary').textContent=album.open?'Hide photographs':'View all 15 photographs';});
-})();
 </script>
 </body></html>
