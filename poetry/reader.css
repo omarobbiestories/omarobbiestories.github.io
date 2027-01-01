@@ -100,3 +100,8 @@
  body :is(#tools,header).collection-nav select{width:190px}
  body :is(#tools,header).collection-nav .site-return{padding-inline:4px}
 }
+/* Keep focus and scroll-into-view on toolbar buttons independent of the verse. */
+@media screen {
+ html[style*="--bar"] body{padding-top:var(--bar)}
+ html[style*="--bar"] body :is(#tools,header).collection-nav{position:fixed;inset:0 0 auto}
+}
