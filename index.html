@@ -26,6 +26,8 @@
     /* Option A: tint the picture area and title only. */
     .home-page .card-art { --home-frame: #DBC8DA; --card-title: #443D45; }
     .home-page .card-poetry { --home-frame: #F3DCD4; --card-title: #665866; }
+    .home-page .card-reflections .garden-title { margin-block: 0 .5em; color: #24563C; font-size: 1.1em; line-height: 1.35; text-wrap: balance; }
+    .home-page .card-reflections .coming-soon { color: #24563C; border: 0; padding-top: 0; }
     .home-page .card-reflections { --home-frame: #E2EEDB; --card-title: #24563C; }
     .home-page .card:is(.card-art, .card-poetry, .card-reflections) { background: white; }
     .home-page .card:is(.card-art, .card-poetry, .card-reflections) h3 a { color: var(--card-title); }
@@ -225,9 +227,9 @@
         <div class="card card-reflections">
           <img src="images/personal-reflections.jpg" alt="Personal Reflections artwork" width="1536" height="1024" loading="lazy" />
           <h3><a href="personal-reflections.html">Personal Reflections</a></h3>
-          <p>
-            Somewhere between a diary and a conversation with myself — thoughts on life, love, faith and the things I’m still trying to understand.
-          </p>
+          <p class="garden-title"><em>In the Garden of God’s Love</em></p>
+          <p>A little book about life, the lessons I’ve learnt, the questions I still ask and the love of God that has sustained me along the way.</p>
+          <p class="coming-soon">In preparation</p>
         </div>
         <div class="card home-dad-heritage-card">
           <img src="images/dad.jpg" alt="Dad’s autobiography" width="367" height="373" loading="lazy" />
