@@ -8,11 +8,14 @@
   if (poems.length) {
     const pages = document.createElement('select');
     pages.setAttribute('aria-label','Go to a poem by page');
-    pages.add(new Option('Releasing','chapter-1'));
+    const hero = document.querySelector('.hero');
+    const titleText = hero.querySelector('h1').textContent;
+    const labelText = document.querySelector('aside .label').textContent + ' · ' + titleText;
+    pages.add(new Option(titleText,hero.id));
     poems.forEach((poem,i) => {
       const title = poem.querySelector('h2').textContent;
       pages.add(new Option('Page ' + (i+1) + ' · ' + title, poem.id));
-      poem.querySelector('.label').textContent = 'Chapter 01 · Releasing';
+      poem.querySelector('.label').textContent = labelText;
       const number = document.createElement('div');
       number.className='folio';number.textContent='Page '+(i+1)+' of '+poems.length;
       poem.querySelector('h2').after(number);
@@ -67,7 +70,7 @@
   printButton.onclick=()=>window.print();
   if(!poems.length) return;
 
-  const key='robin-poetry-releasing-position';
+  const key=document.getElementById('chapter-2') ? 'robin-poetry-war-position' : 'robin-poetry-releasing-position';
   // Use a visible line as the anchor. A raw scroll offset drifts as earlier poems grow.
   function place(){
     const top=Math.max(0,bar.getBoundingClientRect().bottom);
