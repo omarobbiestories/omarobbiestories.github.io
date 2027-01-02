@@ -124,6 +124,19 @@
  #storytime-channel{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:12px}
  #storytime-channel div{align-self:center;padding-left:18px}
 }
+/* HC-31: matching horizontal features. Keep stacked cards content-sized. */
+@media(min-width:761px){
+ .home-page .home-research-feature:is(.covid-feature,.mandela-feature){
+  padding-block:1rem;
+ }
+ .home-page :is(.home-research-feature,.card-art,#storytime-channel){
+  min-height:var(--feature-depth,auto)
+ }
+ #literary-works .card-art .mount-frame{
+  background:var(--home-frame);align-self:stretch;height:auto;
+  grid-template-rows:clamp(9.7rem,calc(24vw - 1.3rem),14.7rem);align-content:center
+ }
+}
 </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 </head>
@@ -324,5 +337,28 @@
  }
  quizReturn();addEventListener('pageshow',quizReturn)
 })()
-</script></body>
+</script><script>
+(() => {
+ const main = document.querySelector('main')
+ const cards = [...main.querySelectorAll('.home-research-feature,.card-art,#storytime-channel')]
+ const horizontal = matchMedia('(min-width:761px)')
+ let frame
+ function fitCards() {
+   cancelAnimationFrame(frame)
+   frame = requestAnimationFrame(() => {
+     main.style.removeProperty('--feature-depth')
+     if (!horizontal.matches) return
+     const depth = Math.ceil(Math.max(...cards.map(card => card.getBoundingClientRect().height)))
+     main.style.setProperty('--feature-depth', depth + 'px')
+   })
+ }
+ window.addEventListener('resize', fitCards)
+ window.addEventListener('pageshow', fitCards)
+ document.fonts.ready.then(fitCards)
+ document.querySelector('.reading-controls').addEventListener('click', fitCards)
+ for (const img of main.querySelectorAll('.home-research-feature img')) img.addEventListener('load',fitCards)
+ fitCards()
+})()
+</script>
+</body>
 </html>
