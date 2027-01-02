@@ -402,7 +402,22 @@ article.reading #page[data-chapter="06"] .body.brief>:is(.u6,.pageflag){display:
 <dialog id="sourceCard" aria-labelledby="sourceTitle"><button class="dismiss" id="sourceClose">Close ×</button><div class="k">Source note</div><h2 id="sourceTitle"></h2><p id="sourceInfo"></p><div id="sourceLinks"></div></dialog>
 <script>
 const book=[];</script>
-<script src="chapters/01.js?v=cr473"></script>
+<style>
+/* Chapter 1 · shared visuals and independent reading paths */
+html body article.reading #page[data-chapter="01"] .body.brief>.rr1.rr1,article.reading #page[data-chapter="01"] .body.brief:has(.rr1)>.pageflag{display:block!important}
+#page[data-chapter="01"] .body.brief .rr1 .full,#page[data-chapter="01"] .body:not(.brief) .rr1 .short{display:none!important}
+#page .rr1 dl>div{padding:.8em 0;border-bottom:1px solid #90a4a780}
+#page .rr1 dt{font:700 .94rem/1.4 system-ui;color:inherit}
+#page .rr1 dd{margin:.32em 0}
+#page .rr1 .readnote,#page #rr1-conclusion{border-left:4px solid #248078;padding:.25em 1em;margin:1.2em 0;background:#659e9414}
+#page .rr1 .scroll table{min-width:0;width:100%;table-layout:fixed}
+#page .rr1 .scroll tr>:first-child{width:29%}
+#page .rr1 .scroll :is(td,th){white-space:normal;overflow-wrap:anywhere;padding:.5em}
+#page .rr1 td .pageflag{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0;box-sizing:border-box;font-size:.78rem;line-height:1.25;padding:.25em}
+#page .rr1 .comparisons .label{display:flex;justify-content:space-between;gap:.5em}
+#page .rr1 .comparisons .label strong{white-space:nowrap}
+#page .rr1 .info41 .context41{display:none}
+</style><script src="chapters/01.js?v=rr01-04"></script>
 <script src="chapters/02.js?v=obs02"></script>
 <script src="chapters/03.js?v=cr473"></script>
 <script src="chapters/04.js?v=cr473"></script>
@@ -502,11 +517,19 @@ function setupReader(n){
  for(const el of page.querySelectorAll('.pageflag')){markers.push(el);pick.add(new Option('Page '+el.dataset.num,el.dataset.num))}
  }else for(let [num,[j,l]] of Object.entries(data)){
   let el=blocks[j];
+ if(n==='01'&&page.querySelector('.rr1')){
+  el=page.querySelector('[data-rrpage="'+num+'"]');
+  if(+num===6)el=page.querySelector('#rr1-courts>.full');
+  if(+num>=12)el=page.querySelectorAll('#sources>p')[+num===12?10:27];
+  l=0
+ }
  if(n==='05'){el=j>=109?page.querySelectorAll('#sources > :not(summary):not(.additional-reference)')[j-109]:page.querySelector('[data-orig="'+(j===92?91:j)+'"]');l=0}
  if(!el)continue;
   const m=document.createElement('a');m.href='#'+n+'-p'+num;m.title='Go to manuscript page '+num;
   m.className='pageflag';if(l&&el.matches('p,aside'))m.classList.add('inline');m.dataset.num=num;m.textContent='Manuscript p. '+num;
-  place(el,l,m);markers.push(m);pick.add(new Option('Page '+num+' of '+Object.keys(data).at(-1),num))
+  if(n==='01'&&page.querySelector('.rr1')&&[4,11].includes(+num))el.prepend(m);
+  else place(el,l,m);
+  markers.push(m);pick.add(new Option('Page '+num+' of '+Object.keys(data).at(-1),num))
  }
  const headings=[...page.querySelectorAll('.body h2')];
  if(headings.length){
@@ -779,14 +802,17 @@ function showEvidence41(n){
   if(el.matches('button.chart'))mark.append(make41('span','context41',v.tag+'. '+limits+' '+source));
   else if(!el.matches('.outcome41,.c5chart,.c6chart,.c7chart,.c8clinical'))mark.append(make41('span','context41',limits+' '+source));
   else if(el.matches('.c5chart,.c6chart,.c7chart'))mark.append(make41('span','context41',limits));
-  mark.append(link41('#'+n+'-'+topic,'Read the section ↑','where41'));
+  if(n==='01'&&page.querySelector('.rr1')){
+   const back=link41('#01-chart1','Read the graph ↑','where41');
+   back.onclick=e=>{e.preventDefault();el.scrollIntoView({block:'start'})};mark.append(back)
+  }else mark.append(link41('#'+n+'-'+topic,'Read the section ↑','where41'));
   el.dataset.chartId=v.hash.slice(1);
   if(el.matches('button.chart'))el.after(mark);
   else if(el.matches('#allergy-1'))el.querySelector('h3,h4').after(mark);
   else el.append(mark)
  }
 }
-let brief6=false;
+let brief6=false, brief01=false;
 function openBook(){
 visualIndex.hidden=location.hash!=='#charts';
 if(!visualIndex.hidden){
@@ -811,6 +837,10 @@ if(pics.length){
  pics.forEach((img,j)=>{const tile=document.createElement('a'),thumb=img.cloneNode(),title=document.createElement('span');
  tile.href='#'+n+'-pic'+pictureId(n,j+1);thumb.alt='';title.textContent=(j+1)+' · '+img.alt;if(flagged.has(img.alt.slice(0,5))){tile.className='flagged';tile.append(title,thumb)}else tile.append(thumb,title);grid.append(tile)});
  details.append(summary,grid);$('#outline').append(details)
+}
+if(n==='01'&&brief01&&page.querySelector('.rr1')){
+ const button=page.querySelector('.quickread');button.parentElement.classList.add('brief');
+ button.setAttribute('aria-pressed','true');button.textContent='Show full chapter'
 }
 if(n==='06'&&brief6){let q6=page.querySelector('.quickread');q6.parentElement.classList.add('brief');q6.setAttribute('aria-pressed','true');q6.textContent='Show full chapter'}
 setupReader(n);
@@ -857,4 +887,4 @@ window.addEventListener('afterprint',()=>{const t=page.querySelector('#myo38[dat
 window.addEventListener('beforeprint',()=>{const d=page.querySelector('#comparison6')?.closest('details');if(d&&!d.open){d.dataset.waPrint='1';d.open=true}});
 window.addEventListener('afterprint',()=>{const d=page.querySelector('details[data-wa-print]');if(d){d.open=false;delete d.dataset.waPrint}});
 window.onhashchange=openBook;window.onscroll=progress;openBook();
-</script><script>document.addEventListener("click",e=>{if(e.target.matches(".quickread")){let b=e.target;let on=b.parentElement.classList.toggle("brief");if(page.dataset.chapter==="06")brief6=on;b.setAttribute("aria-pressed",on);b.textContent=on?(b.dataset.fullLabel||"Show full chapter"):(b.dataset.shortLabel||"Read plain-English explanations only")}})</script></html>
+</script><script>document.addEventListener("click",e=>{if(e.target.matches(".quickread")){let b=e.target;let on=b.parentElement.classList.toggle("brief");if(page.dataset.chapter==="06")brief6=on;if(page.dataset.chapter==="01")brief01=on;b.setAttribute("aria-pressed",on);b.textContent=on?(b.dataset.fullLabel||"Show full chapter"):(b.dataset.shortLabel||"Read plain-English explanations only")}})</script></html>
