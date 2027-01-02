@@ -84,8 +84,6 @@
 .home-page .home-research-feature .cover-link{background:var(--shade);padding:1rem;width:calc(100% + 2rem);margin:-1rem -1rem 0;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
 }
 .home-page .song{--home-frame:#dcecf6;--card-title:#244f71}
-.home-page .channel{--home-frame:#fff0cd;--card-title:#843822}
-.home-page .channel a{color:#843822}
 .home-page .song button,#song-player button{cursor:pointer;color:#244f71;font:inherit;padding:0;border:0;background:transparent;text-decoration:underline;text-underline-offset:4px}
 .home-page .song .still{display:block;width:100%;position:relative}
 .still span:after{content:"";border-left:15px solid white;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}.still span{display:grid;place-items:center;position:absolute;bottom:18px;right:18px;background:#173e5a;color:white;border:2px solid white;border-radius:50%;width:48px;height:48px;font-size:20px}
@@ -100,6 +98,42 @@
 @media(max-width:760px){.home-page #literary-works .home-grid{grid-template-columns:1fr}}
 
 #flashes-of-blue,#storytime-channel{scroll-margin-top:140px}
+
+/* HC-29: give the channel and children's collection their own rows. */
+#literary-works .home-grid{gap:clamp(32px,3.5vw,48px) clamp(24px,2.6vw,36px)}
+#literary-works .card-art{margin-bottom:clamp(8px,1vw,16px)}
+#literary-works .card-children,#storytime-channel{grid-column:1/-1}
+@media(min-width:761px){
+ #literary-works .card-children{display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:16px}
+ .card-children>.zoom-link{grid-row:1/5;background:#fae7b3;display:grid;align-items:center}
+ .card-children h3{align-self:end}
+ .card-children p{margin:0 0 12px}
+ .card-children #storytime{margin-bottom:18px}
+}
+#storytime-channel{position:relative;background:#fffaec;border:1px solid #e3d8c2;border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);overflow:hidden}
+#storytime-channel .butterfly{display:block;position:absolute;inset:0 0 0 auto;width:57%}
+#storytime-channel img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;mask-image:linear-gradient(90deg,transparent,#000 31%)}
+#storytime-channel div{position:relative;padding:4% 0 4% 5%;width:45%}
+#storytime-channel small{display:flex;align-items:center;gap:12px;color:#88442b;font:700 .75rem system-ui;letter-spacing:.16em}
+#storytime-channel small:before{content:"";width:34px;border-top:2px solid #cf9651}
+#storytime-channel h3{font:700 clamp(2.2rem,4.7vw,3.56rem)/1.03 Georgia,serif;letter-spacing:-.035em;margin:16px 0;color:#354f42}
+#storytime-channel em{display:block;color:#903f24;font-weight:400}
+#storytime-channel p{font:1.2rem/1.5 Georgia,serif;max-width:33ch;margin:0;color:#3d4034}
+#storytime-channel .listen{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;padding:14px 21px;background:#81381f;color:white;text-decoration:none;border-radius:40px;font:600 1rem system-ui}
+#storytime-channel .listen:hover{background:#274c3d}
+#storytime-channel svg{width:25px;flex-shrink:0}
+#storytime-channel a:focus-visible{outline:3px solid #204636;outline-offset:-4px}
+@media(max-width:760px){
+ #storytime-channel .butterfly{position:relative;width:100%;height:73vw}
+ #storytime-channel img{object-position:center 26%;mask-image:linear-gradient(#000 67%,transparent)}
+ #storytime-channel .butterfly:after{top:12px;bottom:auto}
+ #storytime-channel div{text-align:center;width:auto;margin-top:-6vw;padding:0 16px 30px}
+ #storytime-channel small{justify-content:center}
+ #storytime-channel small:before{display:none}
+ #storytime-channel h3{font-size:2.4rem;margin:12px 0}
+ #storytime-channel p{font-size:1.125rem;margin:auto}
+ #storytime-channel .listen{margin-top:18px;padding:14px 16px;gap:8px}
+}
 </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
 </head>
@@ -192,7 +226,7 @@
           <p class="coming-soon">Currently under editorial review</p>
 <p id="storytime"><a href="https://youtube.com/@OmaRobbieStorytime" rel="noopener" style="color:#784408" target="_blank">Oma Robbie Storytime on YouTube ↗</a></p>
         </div>
-<div class="card channel" id="storytime-channel"><img alt="Monarch butterfly above a path through wildflowers" src="images/storytime-watercolour.webp"/><h3><a href="https://youtube.com/@OmaRobbieStorytime" rel="noopener" target="_blank">Oma Robbie Storytime</a></h3><p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p><p><a href="https://youtube.com/@OmaRobbieStorytime" rel="noopener" target="_blank">Listen on YouTube ↗</a></p></div>
+<section aria-labelledby="storytime-heading" id="storytime-channel"><a class="butterfly" href="images/storytime-watercolour.webp"><img alt="Monarch butterfly above a path through wildflowers" src="images/storytime-watercolour.webp"/></a><div><small>MY YOUTUBE CHANNEL</small><h3 id="storytime-heading">Oma Robbie <em>Storytime</em></h3><p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p><a class="listen" href="https://youtube.com/@OmaRobbieStorytime" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 28 20"><rect fill="white" height="20" rx="6" width="28"></rect><path d="M11 5L19 10L11 15Z" fill="#81381f"></path></svg>Listen on YouTube <svg aria-hidden="true" style="width:14px" viewbox="0 0 16 16"><path d="M2 14L14 2M4 2H14V12" fill="none" stroke="white" stroke-width="2"></path></svg></a></div></section>
         <div class="card home-dad-heritage-card">
           <img src="images/dad.jpg" alt="Dad’s autobiography" width="367" height="373" loading="lazy" />
           <h3>Dad’s Autobiography</h3>
