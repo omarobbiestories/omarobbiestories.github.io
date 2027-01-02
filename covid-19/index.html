@@ -489,7 +489,15 @@ html body article.reading #page[data-chapter="01"] .body.brief>.rr1.rr1,article.
 #page .rr05 .vizNav,#page .rr05 [data-chart-id]{scroll-margin-top:calc(var(--top,100px) + 1em)}
 #page[data-chapter="05"] .rr05.brief>.pageflag{display:block!important}
 </style><script src="chapters/05.js?v=rr05-33"></script>
-<script src="chapters/06.js?v=ch06r1"></script>
+<style>#page[data-chapter="06"] .u6 .explain{background:#eef7f0;border-left:4px solid #297363;color:#153c36;padding:.85em 1em;margin:1.1em 0;border-radius:4px;text-align:left}
+#page[data-chapter="06"] .u6 .explain p{margin:.45em 0;color:inherit;text-align:left;line-height:1.55}
+#page[data-chapter="06"] .u6 .explain h3,#page[data-chapter="06"] .summary06 summary{font:700 1rem/1.45 system-ui;color:#11564b;margin:0 0 .45em}
+#page[data-chapter="06"] .summary06 summary{cursor:pointer;padding:.65em;background:#eef7f0}
+#page[data-chapter="06"] .cue06{display:none;font:600 .88rem/1.45 system-ui;color:#11564b;margin:1em 0 .4em}
+#page[data-chapter="06"] .cue06.wide06{display:block}
+#page[data-chapter="06"] .scroll:focus-visible{outline:3px solid #297363;outline-offset:2px}
+#page[data-chapter="06"] .body.brief .u6:empty{display:none}
+</style><script src="chapters/06.js?v=rr06-37"></script>
 <script src="chapters/07.js?v=obs07"></script>
 <script src="chapters/08.js?v=cr473"></script>
 <script src="chapters/09.js?v=c26r24"></script>
@@ -1114,6 +1122,21 @@ function prepare05(){
  body.classList.toggle('brief',brief05);opening05()
 }
 
+let tableWatch06;
+function observeTables06(n){
+ tableWatch06?.disconnect();
+ if(n!=='06')return;
+ const boxes=[...page.querySelectorAll('.u6 .scroll')];
+ const update=()=>{for(const box of boxes){
+  const own=box.previousElementSibling?.matches('.tableOpen')?box.previousElementSibling.previousElementSibling:box.previousElementSibling;
+  if(own?.matches('.cue06'))own.classList.toggle('wide06',box.scrollWidth>box.clientWidth+1);
+ }};
+ update();
+ if(typeof ResizeObserver==='undefined')return;
+ tableWatch06=new ResizeObserver(update);
+ for(const box of boxes){tableWatch06.observe(box);tableWatch06.observe(box.querySelector('table'))}
+}
+
 function openBook(){
 document.getElementById('nextChapterTop')?.remove();
 visualIndex.hidden=location.hash!=='#charts';
@@ -1151,7 +1174,7 @@ if(n==='01'&&brief01&&page.querySelector('.rr1')){
 }
 if(n==='06'&&brief6){let q6=page.querySelector('.quickread');q6.parentElement.classList.add('brief');q6.setAttribute('aria-pressed','true');q6.textContent='Show full chapter'}
 if(n==='06')for(const m of page.querySelectorAll('.pageflag'))m.textContent=m.textContent.replace(/^Manuscript p\. /,'Page ');
-setupReader(n);
+setupReader(n);observeTables06(n);
 if(n==='24')page.querySelectorAll('a.figure').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();enlarge(a)}});
 outcome41(n);chapterVisuals(n);glance41(n);showEvidence41(n);
 if(n==='02')prepare02();if(n==='03'&&page.querySelector('.full03'))prepare03();if(n==='04'&&page.querySelector('.trial04'))prepare04();if(n==='05'&&page.querySelector('[data-rr05]'))prepare05();
