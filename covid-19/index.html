@@ -391,7 +391,7 @@ article.reading #page[data-chapter="06"] .body.brief>:is(.u6,.pageflag){display:
 
 @media(max-width:600px){#page[data-chapter="06"] :is(td,th){min-width:60px;font-size:14px;padding:8px 5px}#page[data-chapter="06"] .c6chart{padding:12px}#page[data-chapter="06"] .barline{font-size:12px}}
 </style><header class="collection-nav"  style="--home-tint:#ffe18a;--home-text:#172e31"><a class="site-return" href="https://omarobbiestories.com.au/" aria-label="Oma Robbie Stories — Home"><span aria-hidden="true">←</span> Oma Robbie Stories</a><nav aria-label="Section links"><a id="book-return" href="#home">Book cover</a><a href="#contents">All chapters</a><a href="#search">Search</a><select hidden id="pages" aria-label="Go to manuscript page"></select></nav><div class="reading-controls"><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button></div></header>
-<main><section id="charts" hidden aria-labelledby="vizTitle"><div class="k">Robin K &nbsp; / &nbsp; Visual index</div><h1 id="vizTitle" tabindex="-1">Browse charts</h1><p>Choose a chart to open it in the chapter. Use Previous and Next to browse all charts in book order. Scroll up or down for the surrounding evidence and sources.</p><div id="chartGuide41" class="reader41"></div><div class="vizQuery"><input type="search" id="chartQuery" aria-label="Search charts" placeholder="Search charts, e.g. heart or NSW"><select id="chartChapter" aria-label="Filter by chapter"><option value="">All chapters</option></select><button type="button" id="clearCharts">Reset</button></div><div id="chartCount" role="status"></div><div id="chartList" class="vizGrid"></div><a href="#contents">← All chapters</a></section><section id="shelf"><aside id="editing-notice" style="background:#fff4d8;color:#372f20;border-left:6px solid #ac6310;padding:1em 1.3em;margin:1rem auto;max-width:65rem;box-sizing:border-box;line-height:1.55;font-size:1.05rem"><strong style="font-size:1.2em">Welcome · Review in progress</strong><br>We’re reviewing this book chapter by chapter and adding short, plain-English summaries alongside the full text and references. <strong>Chapter 4 is complete. Final checks are underway for Chapter 5 — Employment Mandates, Exemptions and Discrimination.</strong> You’re welcome to read along as the work continues.</aside><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p><p class="byline">An independent scientific and humanitarian investigation<strong>Written by Robin K</strong></p>
+<main><section id="charts" hidden aria-labelledby="vizTitle"><div class="k">Robin K &nbsp; / &nbsp; Visual index</div><h1 id="vizTitle" tabindex="-1">Browse charts</h1><p>Choose a chart to open it in the chapter. Use Previous and Next to browse all charts in book order. Scroll up or down for the surrounding evidence and sources.</p><div id="chartGuide41" class="reader41"></div><div class="vizQuery"><input type="search" id="chartQuery" aria-label="Search charts" placeholder="Search charts, e.g. heart or NSW"><select id="chartChapter" aria-label="Filter by chapter"><option value="">All chapters</option></select><button type="button" id="clearCharts">Reset</button></div><div id="chartCount" role="status"></div><div id="chartList" class="vizGrid"></div><a href="#contents">← All chapters</a></section><section id="shelf"><aside id="editing-notice" style="background:#fff4d8;color:#372f20;border-left:6px solid #ac6310;padding:1em 1.3em;margin:1rem auto;max-width:65rem;box-sizing:border-box;line-height:1.55;font-size:1.05rem"><strong style="font-size:1.2em">This book is a work in progress.</strong></aside><div class="hero"><div class="k">Working edition &nbsp; / &nbsp; December 2026</div><h1>COVID-19 — A System <i>Under Scrutiny</i></h1><p class="intro">Evidence, Ethics, Human Rights and Accountability</p><p class="byline">An independent scientific and humanitarian investigation<strong>Written by Robin K</strong></p>
 <figure><a href="the-human-cost.webp" target="_blank" rel="noopener"><img src="the-human-cost.webp" width="1670" height="942" alt="A fractured clock above a closed business, a child being swabbed, an older person at a window and an empty playground."></a><figcaption><em>The Human Cost</em> &nbsp; · &nbsp; AI-generated illustration</figcaption></figure>
 <div class="entry"><a class="btn" href="#01">Begin reading &nbsp; →</a><a href="#contents">Explore chapters</a><a href="#charts">Browse charts</a></div><p class="free41">Free to read online. The forthcoming eBook will also be free.</p></div><div id="homeGuide41" class="reader41"></div>
 <section id="principles" aria-labelledby="principles-title"><h2 id="principles-title">Our responsibility as researchers</h2><p>Our responsibility is to preserve the historical record faithfully, investigate without prejudice, distinguish evidence from interpretation, acknowledge the limitations of our own research and remain willing to correct the record whenever further reliable evidence becomes available.</p><p><strong>Accountability must extend to our own work as much as it does to the institutions and individuals whose conduct we examine.</strong></p></section>
@@ -420,10 +420,18 @@ html body article.reading #page[data-chapter="01"] .body.brief>.rr1.rr1,article.
 </style><script src="chapters/01.js?v=rr01-04"></script>
 <style>#page .rr02:not(.brief) .rr2short,#page .rr02.brief .rr2full,
 #page .rr02.brief>p,#page .rr02.brief>.clinical-intro>p,
-#page .rr02 .read02 h3[hidden],#page .rr02.brief .read02 .lead02{display:none!important}
-#page .rr02 .read02{padding:0;background:transparent;border:0;box-shadow:none;color:inherit;margin:1em 0}
-#page .rr02 .read02 p{margin:.65em 0}
-#page .rr02 .read02 .lead02,#page .rr02 .read02 .topic{font:650 1rem/1.4 system-ui;color:#125e59;margin:.8em 0 .35em}
+#page .rr02 .read02 h3[hidden]{display:none!important}
+/* Chapter 2 reading notes. Give a run of related paragraphs one green panel. */
+#page .rr02 .read02{background:#eef7f0;color:#153c36;border-left:4px solid #297363;border-radius:4px;padding:.85em clamp(.75em,3vw,1.2em);margin:1.2em 0;overflow-wrap:anywhere;text-align:left}
+#page .rr02 .read02:has(+.read02){margin-bottom:0;padding-bottom:.3em;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#page .rr02 .read02+.read02{margin-top:0;padding-top:.3em;border-top-left-radius:0;border-top-right-radius:0}
+#page .rr02 .read02 p{margin:.4em 0;line-height:1.55;text-align:left;color:inherit}
+#page .rr02 .read02 h3,#page .rr02 .read02 .topic{font:700 1rem/1.4 system-ui;color:#11564b;margin:0 0 .4em;text-align:left}
+#page .rr02 .read02 .topic{color:#153c36}
+#page .rr02 .read02 .topic[hidden]{display:none!important}
+#page .rr02 .read02{scroll-margin-top:var(--top,160px)}
+#page .rr02 .read02:focus-visible{outline:2px solid #297363;outline-offset:3px}
+#page .rr02 .readExplanation02{display:inline-block;margin-top:.35em;color:#11564b;font:650 1rem/1.5 system-ui;text-decoration:underline}
 #page .rr02 .read02 .rr2jump{font:600 .94rem/1.5 system-ui;display:inline-block;padding:.55em 0;color:#165e60}
 #page .rr02 .read02,#page .rr02 .scroll,#page .rr02 details{min-width:0;max-width:100%;box-sizing:border-box}
 #page .rr02 .scroll,#page .rr02 details:has(>table){overflow-x:auto}
@@ -862,6 +870,16 @@ function prepare02(){
     h.classList.add('lead02')
   }else h.hidden=true;
  }
+ // Keep the wording in each note. Use the chart or table heading only once.
+ for(const i of [10,11,14,16,20,21,22,27,28,29,34,37,38,39,44,46,64]){
+  const note=pe(i),title=note.querySelector('h3');
+  title.hidden=false;title.textContent='In plain English';
+  title.classList.add('visual02');
+  if([10,11,27,28].includes(i))note.querySelector('.topic').hidden=true;
+ }
+ const read=link41('#PE-C02-10','In plain English ↓','readExplanation02');
+ read.onclick=e=>{e.preventDefault();const note=pe(10);note.tabIndex=-1;note.focus({preventScroll:true});note.scrollIntoView({block:'center'})};
+ body.querySelector('#medical38-1 .evidence38').prepend(read);
  pe(1).classList.add('rr2short');
  // Preserve section headings in short mode when the full text spans several topics.
  for(const n of [2,3,41]){
