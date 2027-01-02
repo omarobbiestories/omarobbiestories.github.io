@@ -102,7 +102,7 @@
 /* HC-29: give the channel and children's collection their own rows. */
 #literary-works .home-grid{gap:clamp(32px,3.5vw,48px) clamp(24px,2.6vw,36px)}
 #literary-works .card-art{margin-bottom:clamp(8px,1vw,16px)}
-#literary-works .card-children,#storytime-channel{grid-column:1/-1}
+#literary-works .card-children{grid-column:1/-1}
 @media(min-width:761px){
  #literary-works .card-children{display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:16px}
  .card-children>.zoom-link{grid-row:1/5;background:#fae7b3;display:grid;align-items:center}
@@ -110,29 +110,19 @@
  .card-children p{margin:0 0 12px}
  .card-children #storytime{margin-bottom:18px}
 }
-#storytime-channel{position:relative;background:#fffaec;border:1px solid #e3d8c2;border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);overflow:hidden}
-#storytime-channel .butterfly{display:block;position:absolute;inset:0 0 0 auto;width:57%}
-#storytime-channel img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;mask-image:linear-gradient(90deg,transparent,#000 31%)}
-#storytime-channel div{position:relative;padding:4% 0 4% 5%;width:45%}
-#storytime-channel small{display:flex;align-items:center;gap:12px;color:#88442b;font:700 .75rem system-ui;letter-spacing:.16em}
-#storytime-channel small:before{content:"";width:34px;border-top:2px solid #cf9651}
-#storytime-channel h3{font:700 clamp(2.2rem,4.7vw,3.56rem)/1.03 Georgia,serif;letter-spacing:-.035em;margin:16px 0;color:#354f42}
-#storytime-channel em{display:block;color:#903f24;font-weight:400}
-#storytime-channel p{font:1.2rem/1.5 Georgia,serif;max-width:33ch;margin:0;color:#3d4034}
-#storytime-channel .listen{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;padding:14px 21px;background:#81381f;color:white;text-decoration:none;border-radius:40px;font:600 1rem system-ui}
-#storytime-channel .listen:hover{background:#274c3d}
-#storytime-channel svg{width:25px;flex-shrink:0}
-#storytime-channel a:focus-visible{outline:3px solid #204636;outline-offset:-4px}
-@media(max-width:760px){
- #storytime-channel .butterfly{position:relative;width:100%;height:73vw}
- #storytime-channel img{object-position:center 26%;mask-image:linear-gradient(#000 67%,transparent)}
- #storytime-channel .butterfly:after{top:12px;bottom:auto}
- #storytime-channel div{text-align:center;width:auto;margin-top:-6vw;padding:0 16px 30px}
- #storytime-channel small{justify-content:center}
- #storytime-channel small:before{display:none}
- #storytime-channel h3{font-size:2.4rem;margin:12px 0}
- #storytime-channel p{font-size:1.125rem;margin:auto}
- #storytime-channel .listen{margin-top:18px;padding:14px 16px;gap:8px}
+/* HC-30: final homepage card, sized like Robin’s Art. */
+#storytime-channel{--home-frame:#fff0cd;margin-block:clamp(2.5rem,5vw,4rem) 2rem;background:white;cursor:auto;transform:none}
+#storytime-channel .butterfly{display:grid;align-items:center;background:var(--home-frame)}
+#storytime-channel div{padding:1.25rem 1.125rem}
+#storytime-channel h2{margin:0 0 .45rem;font-size:1.45rem;line-height:1.25}
+#storytime-channel h2 a{color:#843822;text-decoration:underline;text-underline-offset:3px}
+#storytime-channel p{margin:0 0 .75rem;padding:0}
+#storytime-channel .listen{display:inline-flex;align-items:center;gap:.55rem;color:#843822;font-weight:600;text-underline-offset:4px;min-height:44px}
+#storytime-channel .listen:hover,#storytime-channel h2 a:hover{color:#274c3d;text-decoration:underline}
+#storytime-channel svg{width:23px;flex-shrink:0}
+@media(min-width:761px){
+ #storytime-channel{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:12px}
+ #storytime-channel div{align-self:center;padding-left:18px}
 }
 </style>
 <link rel="stylesheet" href="collection-nav.css"><script defer src="collection-nav.js"></script>
@@ -226,7 +216,6 @@
           <p class="coming-soon">Currently under editorial review</p>
 <p id="storytime"><a href="https://youtube.com/@OmaRobbieStorytime" rel="noopener" style="color:#784408" target="_blank">Oma Robbie Storytime on YouTube ↗</a></p>
         </div>
-<section aria-labelledby="storytime-heading" id="storytime-channel"><a class="butterfly" href="images/storytime-watercolour.webp"><img alt="Monarch butterfly above a path through wildflowers" src="images/storytime-watercolour.webp"/></a><div><small>MY YOUTUBE CHANNEL</small><h3 id="storytime-heading">Oma Robbie <em>Storytime</em></h3><p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p><a class="listen" href="https://youtube.com/@OmaRobbieStorytime" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 28 20"><rect fill="white" height="20" rx="6" width="28"></rect><path d="M11 5L19 10L11 15Z" fill="#81381f"></path></svg>Listen on YouTube <svg aria-hidden="true" style="width:14px" viewbox="0 0 16 16"><path d="M2 14L14 2M4 2H14V12" fill="none" stroke="white" stroke-width="2"></path></svg></a></div></section>
         <div class="card home-dad-heritage-card">
           <img src="images/dad.jpg" alt="Dad’s autobiography" width="367" height="373" loading="lazy" />
           <h3>Dad’s Autobiography</h3>
@@ -292,7 +281,7 @@
       This webpage is still growing — more stories, artwork, and creative projects will appear here over time.
     </div>
 
-    
+    <section class="card" aria-labelledby="storytime-heading" id="storytime-channel"><a class="butterfly" href="images/storytime-watercolour.webp"><img alt="Monarch butterfly above a path through wildflowers" src="images/storytime-watercolour.webp"/></a><div><h2 id="storytime-heading"><a href="https://youtube.com/@OmaRobbieStorytime" target="_blank" rel="noopener">Oma Robbie Storytime</a></h2><p>Some stories are simply better read aloud. Pull up a chair and let Oma Robbie tell you a story.</p><a class="listen" href="https://youtube.com/@OmaRobbieStorytime" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 28 20"><rect fill="#843822" height="20" rx="6" width="28"></rect><path d="M11 5L19 10L11 15Z" fill="white"></path></svg>Listen on YouTube <svg aria-hidden="true" style="width:14px" viewbox="0 0 16 16"><path d="M2 14L14 2M4 2H14V12" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div></section>
   </main>
 <dialog id="song-player" aria-label="Flashes of Blue">
  <div><strong>Flashes of Blue</strong><button autofocus>Close ×</button></div>
